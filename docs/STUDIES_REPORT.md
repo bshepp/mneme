@@ -12,12 +12,12 @@ The project's hypothesis is that tissue stores pattern memory as attractors of i
 
 | Study | Question | Answer |
 |---|---|---|
-| [Convergence](studies/convergence/RESULTS.md) | Does the published 2016 configuration have more than one stable state? | No. Six starts up to 48.8 mV apart ended within 0.32 mV of each other, with cells coupled or not. |
-| [Multistability](studies/multistability/RESULTS.md) | Does adding a mechanism give more than one? | A voltage-coupled gene network (the 2018 configuration) gives two stable patterns 31.9 mV apart. Kir2.1 plus a Na⁺ leak gives one. |
-| [Perturbation](studies/perturbation/RESULTS.md) | Do the patterns survive a disturbance? | Yes, for displacements of up to 20 mV that are not aimed at another pattern. Half way between the two patterns is a third. |
-| [Basins](studies/basins/RESULTS.md) | Which pattern does a random start reach? | Eight random starts reached six patterns. With two more found by perturbation, eight are known. |
-| [Sweep](studies/sweep/RESULTS.md) | Does the pattern count change with gap-junction coupling? | Yes, with the Anion's coupling: no pattern at a tenth of the paper's value, one at three times it. |
-| [Topology](studies/topology/RESULTS.md) | Does persistent homology tell the patterns apart better than the mean voltage? | Yes at 5 mV of per-cell noise for two patterns, and at up to 2 mV for six. Not at 10 mV and above. |
+| [Convergence](../studies/convergence/RESULTS.md) | Does the published 2016 configuration have more than one stable state? | No. Six starts up to 48.8 mV apart ended within 0.32 mV of each other, with cells coupled or not. |
+| [Multistability](../studies/multistability/RESULTS.md) | Does adding a mechanism give more than one? | A voltage-coupled gene network (the 2018 configuration) gives two stable patterns 31.9 mV apart. Kir2.1 plus a Na⁺ leak gives one. |
+| [Perturbation](../studies/perturbation/RESULTS.md) | Do the patterns survive a disturbance? | Yes, for displacements of up to 20 mV that are not aimed at another pattern. Half way between the two patterns is a third. |
+| [Basins](../studies/basins/RESULTS.md) | Which pattern does a random start reach? | Eight random starts reached six patterns. With two more found by perturbation, eight are known. |
+| [Sweep](../studies/sweep/RESULTS.md) | Does the pattern count change with gap-junction coupling? | Yes, with the Anion's coupling: no pattern at a tenth of the paper's value, one at three times it. |
+| [Topology](../studies/topology/RESULTS.md) | Does persistent homology tell the patterns apart better than the mean voltage? | Yes at 5 mV of per-cell noise for two patterns, and at up to 2 mV for six. Not at 10 mV and above. |
 
 **What is claimed.** The 2018 gene-network configuration of BETSE, on one tissue geometry at one parameter set, has at least eight stable voltage patterns. Which one the tissue reaches depends on where it starts. All six patterns that were tested return after random disturbances of up to 16 mV.
 
@@ -33,7 +33,7 @@ The [multistability protocol](MULTISTABILITY_PROTOCOL.md) was written to ask the
 
 ### Simulator and configurations
 
-All runs used [BETSE](https://github.com/betsee/betse) 1.5.0, a 2D bioelectric tissue simulator, at a time step of 0.01 s. The two starting configurations are the ones published with the BETSE papers, copied unchanged into [`studies/betse_configs/`](studies/betse_configs/README.md).
+All runs used [BETSE](https://github.com/betsee/betse) 1.5.0, a 2D bioelectric tissue simulator, at a time step of 0.01 s. The two starting configurations are the ones published with the BETSE papers, copied unchanged into [`studies/betse_configs/`](../studies/betse_configs/README.md).
 
 | | 2016 "attractors" configuration | 2018 "patterns" configuration |
 |---|---|---|
@@ -121,7 +121,7 @@ A new seeded world (254 cells) reached A and B again from the same two starts. H
 
 ![Distance from the pattern over time after each displacement of patterns A and B](figures/studies_report/return.png)
 
-*Figure 1. Largest per-cell distance from the pattern's reference state after each displacement, on a log scale. Lines of one colour are the levels of one kind of displacement. Distances below 0.001 mV are drawn at 0.001. Values: [perturbation results](studies/perturbation/RESULTS.md).*
+*Figure 1. Largest per-cell distance from the pattern's reference state after each displacement, on a log scale. Lines of one colour are the levels of one kind of displacement. Distances below 0.001 mV are drawn at 0.001. Values: [perturbation results](../studies/perturbation/RESULTS.md).*
 
 | Displacement | Runs (A + B) | Size at the first sample (mV) | Outcome |
 |---|---|---|---|

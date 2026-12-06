@@ -8,6 +8,11 @@ links between the studies therefore work unchanged. The two kinds of link that
 leave ``studies/`` are rewritten: ``../../docs/X.md`` becomes ``../../X.md``,
 and a repo-root file that is not on the site (``project_plan.md``) is linked on
 GitHub.
+
+In the other direction, a page at the top of ``docs/`` links to a study as
+``../studies/<name>/RESULTS.md``, which is the right path in the repository
+(and so on GitHub). On the site the studies sit beside the page, so that
+prefix is rewritten to ``studies/``.
 """
 
 from __future__ import annotations
@@ -49,6 +54,8 @@ _ROOT_MD_LINK = re.compile(r"\]\(\.\./\.\./([A-Za-z0-9_\-]+\.md)\)")
 
 def on_page_markdown(markdown, page, config, files):
     if not page.file.src_uri.startswith("studies/"):
+        if "/" not in page.file.src_uri:        # a page at the top of docs/
+            markdown = markdown.replace("](../studies/", "](studies/")
         return markdown
     # Repo-root files first, so that a docs/ link rewritten below is not
     # mistaken for one afterwards.

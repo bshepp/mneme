@@ -1,6 +1,6 @@
 # Multistability Experiment Protocol
 
-**Status:** all five steps done on the gene-network tissue. The published 2016 configuration has one stable state ([convergence](studies/convergence/RESULTS.md)). The 2018 gene-network configuration has two stable patterns under one parameter set ([multistability](studies/multistability/RESULTS.md)), both of which survive displacements of up to 20 mV, with a third pattern at the midpoint between them ([perturbation](studies/perturbation/RESULTS.md)); random starts bring the count to eight ([basins](studies/basins/RESULTS.md)); the count depends on the Anion's gap-junction coupling ([sweep](studies/sweep/RESULTS.md)); and persistent homology separates the patterns under moderate noise where the mean voltage cannot ([topology](studies/topology/RESULTS.md)). Overview: [Simulation Studies](studies.md). The six studies as one account, with the places where they depart from this protocol: [BETSE Studies Report](STUDIES_REPORT.md).
+**Status:** all five steps done on the gene-network tissue. The published 2016 configuration has one stable state ([convergence](../studies/convergence/RESULTS.md)). The 2018 gene-network configuration has two stable patterns under one parameter set ([multistability](../studies/multistability/RESULTS.md)), both of which survive displacements of up to 20 mV, with a third pattern at the midpoint between them ([perturbation](../studies/perturbation/RESULTS.md)); random starts bring the count to eight ([basins](../studies/basins/RESULTS.md)); the count depends on the Anion's gap-junction coupling ([sweep](../studies/sweep/RESULTS.md)); and persistent homology separates the patterns under moderate noise where the mean voltage cannot ([topology](../studies/topology/RESULTS.md)). Overview: [Simulation Studies](studies.md). The six studies as one account, with the places where they depart from this protocol: [BETSE Studies Report](STUDIES_REPORT.md).
 
 ## Question
 
@@ -89,5 +89,5 @@ A negative result is reported as such.
 | Requirement | Notes |
 |---|---|
 | BETSE | `pip install betse`. Version 1.5.0 was used for the first study. |
-| Simulation configs | Vendored in [`studies/betse_configs/`](studies/betse_configs/README.md) from BETSE 1.5.0 (`doc/yaml/paper/`). |
+| Simulation configs | Vendored in [`studies/betse_configs/`](../studies/betse_configs/README.md) from BETSE 1.5.0 (`doc/yaml/paper/`). |
 | Compute | About 4.5 hours per run on one core for 25,000 s of simulated time. |
