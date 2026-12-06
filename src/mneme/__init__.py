@@ -6,7 +6,7 @@ embedded in biological systems, beginning with planarian regeneration and
 bioelectric data.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __author__ = "Brian Sheppard"
 
 from ._status import ExperimentalWarning

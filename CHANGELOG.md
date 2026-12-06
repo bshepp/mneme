@@ -2,7 +2,40 @@
 
 All notable changes to this project will be documented in this file.
 
-- Unreleased
+- 0.2.0 (2026-12-05)
+  - First tagged release. The version had been 0.1.0 since the first commit,
+    through the period of the withdrawn results; 0.2.0 marks the corrected
+    code and the six simulation studies. Everything from here down to the
+    2026-02-14 entry is in it.
+  - ### Added (2026-12-05)
+  - `docs/STUDIES_REPORT.md`: the six BETSE studies written up as one
+    account, with the baselines each claim is read against, the places the
+    studies depart from the protocol, and their limits. Four figures, drawn
+    from the committed data by `studies/report_figures.py`. On the docs site
+    under Studies.
+  - `studies/topology/mean_accuracy.py`, `results_mean_exact.json`: the
+    exact accuracy of the mean-voltage statistic, which needs no draws.
+  - ### Fixed (2026-12-05)
+  - `studies/topology/RESULTS.md` said topology beats the mean voltage "at
+    2 to 5 mV" for two patterns. The 2 mV half rested on four misassigned
+    draws in 80; the mean's exact accuracy there is 98.8 %, and 80 correct
+    of 80 for topology cannot be told from that. The claim now stands at
+    5 mV only (the mean's exact accuracy is 81.6 %). The six-pattern result
+    is unaffected. `CLAUDE.md`, `project_plan.md` and `docs/studies.md`
+    said the same and are corrected.
+  - `CLAUDE.md` and the course overview still said no result was asserted;
+    they now agree with the README. `docs/studies.md` gave the distance
+    between patterns as 24 to 36 mV, which holds for A to F; with E2 the
+    smallest is 13.9 mV. `studies/basins/RESULTS.md`: a start spread of
+    20.2 mV was printed as 20.3.
+  - Links from `docs/studies.md` and the protocol to the study pages were
+    dead when read on GitHub. They now use the repository path, which the
+    MkDocs hook rewrites for the site.
+  - ### Changed (2026-12-05)
+  - Version 0.2.0 in `pyproject.toml`, `mneme.__version__` and
+    `config/default.yaml`.
+  - `project_plan.md`: JOSS submission is dropped for now and moved to the
+    deferred list; stage 0 is recorded as complete.
   - ### Added (2026-11)
   - `studies/betse_configs/`: the BETSE paper configurations
     (`patterns_2018.yaml`, `attractors_2016_1.yaml`, with their geometry and
@@ -15,8 +48,9 @@ All notable changes to this project will be documented in this file.
     third stable state. BETSE's scheduled interventions do nothing under the
     fast solver, so the saved state is displaced directly.
   - `studies/topology/`: persistent homology against the mean voltage for
-    telling the two patterns apart under noise. Topology wins at 2 to 5 mV;
-    both fail at 10 mV and above.
+    telling the two patterns apart under noise. Topology wins at 5 mV (first
+    reported as 2 to 5 mV; see the correction above); both fail at 10 mV and
+    above.
   - `studies/basins/`: eight random Anion starts reached six distinct stable
     patterns; fine-grained starts went to A or B, coarse starts mostly to
     patterns not seen before.

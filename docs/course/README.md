@@ -2,7 +2,7 @@
 
 Welcome to the comprehensive, hands-on course for Mneme: a system for detecting field-like memory structures in biological systems. This program takes you from foundational theory to confident, practitioner-level use of Mneme’s CLI and Python APIs—with exercises, projects, and optional advanced modules.
 
-> **Status note (2026-09).** Mneme's components are sorted into core, frozen and experimental tiers; see [Scope and Support Status](../SCOPE.md) before relying on any output. Attractor detection (Module 7) and symbolic regression (Module 11) are experimental and emit `mneme.ExperimentalWarning`. No scientific result produced with Mneme is currently asserted; the exercises here teach the tools, not findings.
+> **Status note (2026-09).** Mneme's components are sorted into core, frozen and experimental tiers; see [Scope and Support Status](../SCOPE.md) before relying on any output. Attractor detection (Module 7) and symbolic regression (Module 11) are experimental and emit `mneme.ExperimentalWarning`. The only results currently asserted are the [simulation studies](../studies.md); the exercises here teach the tools, not findings.
 
 - Audience: Scientists, ML/DS engineers, biophysicists, and curious generalists
 - Prerequisites: Python fundamentals; basic linear algebra and probability; comfort with NumPy; curiosity about fields and topology
