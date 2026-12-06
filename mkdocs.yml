@@ -74,6 +74,7 @@ nav:
     - Multistability Protocol: MULTISTABILITY_PROTOCOL.md
   - Studies:
     - Overview: studies.md
+    - Report: STUDIES_REPORT.md
     - Convergence:
       - Design: studies/convergence/README.md
       - Results: studies/convergence/RESULTS.md
