@@ -33,9 +33,30 @@ A-to-B distances: mean 0.56 mV; topology 18.6 mV (raw), 18.1 mV (≥ 2 mV), 17.1
 
 ## What this shows
 
-- **At 2 to 5 mV of noise, topology separates the patterns and the mean voltage does not reliably.** Topology stays at 100% while the mean falls to 95% and then 87.5%. The two patterns have nearly the same mean, so the mean's 0.56 mV margin is lost once the noise on the mean (σ/√254, about 0.3 mV at σ = 5) approaches it. The topological distance between the patterns is 30 times larger than their mean difference.
+- **At 5 mV of noise, topology separates the patterns and the mean voltage does not reliably.** Topology assigned all 80 samples correctly and the mean 70 of them (87.5%). The two patterns have nearly the same mean, so the mean's 0.56 mV margin is lost once the noise on the mean (σ/√254, about 0.3 mV at σ = 5) approaches it. The topological distance between the patterns is 30 times larger than their mean difference. At 2 mV the sample does not separate the two statistics (80 of 80 against 76 of 80); see [Sampling error](#sampling-error-and-the-exact-accuracy-of-the-mean-added-2026-12-05) below.
+
+  *Correction (2026-12-05):* this point first read "at 2 to 5 mV". The 2 mV half of it rested on four misassigned draws in 80, which is within sampling error of the mean's exact accuracy there.
 - **At 10 mV and above, both fail, and topology fails first.** Noise of that size creates many new features with persistence of its own order, and the Wasserstein distance counts them: the median distance of a noisy sample from its own pattern grows from 2.8 mV at σ = 0.5 to 59 mV at σ = 10, past the 18.6 mV that separates the patterns. Dropping features below 5 mV does not help there because the noise features are larger than that.
 - **The per-cell comparison beats both at every σ**, as it must: it knows which cell is which. Topology is the better summary statistic only where the cell identities are unavailable or not comparable, which is the situation the project cares about (two tissues, or one tissue imaged twice without registration).
+
+## Sampling error, and the exact accuracy of the mean (added 2026-12-05)
+
+The accuracies above come from 40 draws per pattern. For the mean voltage no sampling is needed: the mean of 254 cells with independent noise of standard deviation σ is normally distributed with standard deviation σ/√254, and a sample is assigned correctly when its mean falls nearer its own pattern's mean than any other's. **Numbers:** `results_mean_exact.json`, from `mean_accuracy.py`.
+
+| σ (mV) | Two patterns: sampled (80 draws) | exact | Six patterns: sampled (240 draws) | exact |
+|---|---|---|---|---|
+| 0.5 | 1.000 | 1.000 | 0.771 | 0.781 |
+| 1 | 1.000 | 1.000 | 0.683 | 0.688 |
+| 2 | 0.950 | 0.988 | 0.579 | 0.553 |
+| 5 | 0.875 | 0.816 | 0.408 | 0.370 |
+| 10 | 0.700 | 0.674 | 0.275 | 0.274 |
+| 20 | 0.575 | 0.589 | 0.175 | 0.221 |
+
+- **Two patterns at 2 mV: not resolved.** The mean is expected to be wrong once in 80 draws; this sample had four. Topology was right 80 times in 80, which bounds its error rate below 3.7% at 95% confidence. That bound is above the mean's exact error rate of 1.2%, so these draws cannot say which statistic is better at 2 mV.
+- **Two patterns at 5 mV: topology is better.** The same bound holds for topology (80 of 80), and the mean's error rate is exactly 18.4%.
+- **Six patterns: the sampled result stands.** Topology's 1.000, 0.996 and 0.767 at 0.5, 1 and 2 mV (64 × 64 grid) are far above the mean's exact 0.781, 0.688 and 0.553.
+- The sampled accuracies of the mean were replayed from the study's seed without the topology code and reproduced exactly, so the differences from the exact values are sampling error, not a defect.
+- No exact value exists for the topology statistic. Its accuracies carry the sampling error of 80 or 240 draws: one standard error is about 0.05 near 0.75 for 80 draws and 0.03 for 240.
 
 ## What this does not show
 
@@ -74,7 +95,7 @@ D, E and F have means within 0.06 mV of each other. Topologically, A, B and C ar
 
 ### What this adds
 
-- **Topology separates all six patterns at up to 1 mV of noise, where the mean voltage already fails.** The mean is at 77 % with almost no noise, because three of the six patterns have the same mean to 0.06 mV. Topology is at 100 %.
+- **Topology separates all six patterns at up to 1 mV of noise, where the mean voltage already fails.** The mean is at 77 % with almost no noise (78 % exactly), because three of the six patterns have the same mean to 0.06 mV. Topology is at 100 %.
 - **Topology's range shrinks with more patterns, at this grid resolution.** With two patterns it held to 5 mV of noise; with six, on the pre-stated 64 × 64 grid, it is at 77 % by 2 mV and near chance by 5 mV. The hard pairs are E–F and D–E, 5.6 and 8.7 mV apart topologically, against 18.6 mV for A–B. A statistic's useful range is set by its closest pair. On a finer grid the closest pairs move apart and the range extends; see the next section.
 - **Dropping short bars hurts here.** The 5 mV threshold removes real structure that distinguishes D, E and F (E's third-longest finite H0 feature, 4.2 mV, is dropped; F's, at 5.2 mV, is just kept, and D's is 10.3 mV, so the threshold's cost is not fully explained by that one feature), so it is worse than the raw distance at every σ below 5 mV. The 2 mV threshold is indistinguishable from raw. The threshold was fixed before these patterns existed, and this is what came of it.
 - **The per-cell comparison stays at 100 % to 20 mV**, as before.

@@ -27,7 +27,7 @@ python ../topology/compare_statistics.py <perturbation run directory> --out ../t
 python ../topology/compare_statistics.py --end-states ../basins/end_states.csv --out ../topology/results_six.json
 ```
 
-The second form takes every voltage column of the CSV as a reference pattern (here the six patterns A to F) and needs no run directory. `--resolution N` interpolates to an N × N grid instead of 64 × 64. The committed `results.json` was written by an earlier revision of the script with a different JSON layout (`A_vs_B` and `reference.A_H0` rather than `pairs` and `reference.A.H0`); the computation is the same and its numbers reproduce from the current script to 3e-4 mV, the rounding of the end-state CSV.
+The second form takes every voltage column of the CSV as a reference pattern (here the six patterns A to F) and needs no run directory. `python mean_accuracy.py --out results_mean_exact.json` computes the exact accuracy of the mean-voltage statistic, which needs no draws. `--resolution N` interpolates to an N × N grid instead of 64 × 64. The committed `results.json` was written by an earlier revision of the script with a different JSON layout (`A_vs_B` and `reference.A_H0` rather than `pairs` and `reference.A.H0`); the computation is the same and its numbers reproduce from the current script to 3e-4 mV, the rounding of the end-state CSV.
 
 ## Results
 
