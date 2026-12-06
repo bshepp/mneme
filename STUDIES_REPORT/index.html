@@ -1,0 +1,3988 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Detecting field-like memory structures in biological systems">
+      
+      
+      
+        <link rel="canonical" href="https://bshepp.github.io/mneme/STUDIES_REPORT/">
+      
+      
+        <link rel="prev" href="../studies/">
+      
+      
+        <link rel="next" href="../studies/convergence/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Report - Mneme</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#betse-studies-report" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Mneme" class="md-header__button md-logo" aria-label="Mneme" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mneme
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Report
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="deep-purple"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/bshepp/mneme" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bshepp/mneme
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Mneme" class="md-nav__button md-logo" aria-label="Mneme" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Mneme
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/bshepp/mneme" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    bshepp/mneme
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DEVELOPMENT_SETUP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROJECT_STRUCTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DATA_PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../API_DESIGN/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SCOPE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scope and Support Status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LYAPUNOV_OPERATING_RANGE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lyapunov Operating Range
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MULTISTABILITY_PROTOCOL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multistability Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Studies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Report
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Background
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methods
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Methods">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#simulator-and-configurations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulator and configurations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-gene-network-tissue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The gene-network tissue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#criteria-fixed-before-the-runs-were-analysed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Criteria, fixed before the runs were analysed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baselines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baselines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#departures-from-the-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Departures from the protocol
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-the-2016-configuration-has-one-stable-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The 2016 configuration has one stable state
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-a-gene-network-gives-two-patterns-channels-alone-give-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. A gene network gives two patterns; channels alone give one
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-both-patterns-return-from-disturbance-and-there-is-a-third-between-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Both patterns return from disturbance, and there is a third between them
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-random-starts-find-more-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Random starts find more patterns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-erasure-separates-the-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Erasure separates the patterns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-the-pattern-count-depends-on-the-anions-coupling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The pattern count depends on the Anion's coupling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-persistent-homology-against-the-mean-voltage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Persistent homology against the mean voltage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-six-studies-show-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the six studies show together
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproducing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-ends" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open ends
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Convergence
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Convergence
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studies/convergence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studies/convergence/RESULTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multistability
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Multistability
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studies/multistability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studies/multistability/RESULTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Perturbation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Perturbation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studies/perturbation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studies/perturbation/RESULTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basins
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Basins
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studies/basins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studies/basins/RESULTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sweep
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sweep
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studies/sweep/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studies/sweep/RESULTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Topology
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studies/topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studies/topology/RESULTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studies/betse_configs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BETSE Configurations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Record
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Record
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BETSE_ANALYSIS_REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Withdrawn BETSE Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Core
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/core/field_theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Field Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/core/topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/core/attractors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attractors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/core/lyapunov/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lyapunov
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/core/surrogates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surrogates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/core/classify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/core/embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embedding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Models
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Models
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/models/autoencoders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autoencoders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/models/symbolic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Symbolic Regression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/data/generators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/data/preprocessors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preprocessors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/data/betse_loader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BETSE Loader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/analysis/pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/analysis/steady_state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steady State
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/analysis/visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Course
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course/01_first_principles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. First Principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course/02_environment_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Environment Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course/03_cli_quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. CLI Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course/04_pipeline_anatomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Pipeline Anatomy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course/05_field_reconstruction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Field Reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course/06_topology_tda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Topology and TDA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course/07_attractor_detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Attractor Detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course/08_visualization_reporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course/09_experiments_reproducibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Experiments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course/10_performance_monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course/11_symbolic_regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Symbolic Regression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../code_of_conduct/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code of Conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Background
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Methods
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Methods">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#simulator-and-configurations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulator and configurations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-gene-network-tissue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The gene-network tissue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#criteria-fixed-before-the-runs-were-analysed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Criteria, fixed before the runs were analysed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baselines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baselines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#departures-from-the-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Departures from the protocol
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-the-2016-configuration-has-one-stable-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The 2016 configuration has one stable state
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-a-gene-network-gives-two-patterns-channels-alone-give-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. A gene network gives two patterns; channels alone give one
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-both-patterns-return-from-disturbance-and-there-is-a-third-between-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Both patterns return from disturbance, and there is a third between them
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-random-starts-find-more-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Random starts find more patterns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-erasure-separates-the-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Erasure separates the patterns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-the-pattern-count-depends-on-the-anions-coupling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The pattern count depends on the Anion's coupling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-persistent-homology-against-the-mean-voltage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Persistent homology against the mean voltage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-six-studies-show-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the six studies show together
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproducing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-ends" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open ends
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="betse-studies-report">BETSE Studies Report<a class="headerlink" href="#betse-studies-report" title="Permanent link">&para;</a></h1>
+<p><strong>Stable voltage patterns in a simulated gene-network tissue: what six studies found, and what they did not.</strong></p>
+<p><strong>Written:</strong> 2026-12-05. <strong>Covers:</strong> the six studies under <a href="https://github.com/bshepp/mneme/tree/main/studies"><code>studies/</code></a>, run between 2026-09-27 and 2026-11-08 in BETSE 1.5.0.</p>
+<p>This report adds no runs. It gathers the six study write-ups into one account. Every number in it comes from a study's result files and was recomputed from the committed data when the report was written (<a href="#reproducing">Reproducing</a>). Each study's own pages hold the full tables: <a href="../studies/">overview</a>.</p>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<p>The project's hypothesis is that tissue stores pattern memory as attractors of its bioelectric field. That predicts multistability: one tissue, under one parameter set, settling into different stable voltage patterns depending on its history, and returning to them after a disturbance. The six studies test that prediction in simulation.</p>
+<table>
+<thead>
+<tr>
+<th>Study</th>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../studies/convergence/RESULTS/">Convergence</a></td>
+<td>Does the published 2016 configuration have more than one stable state?</td>
+<td>No. Six starts up to 48.8 mV apart ended within 0.32 mV of each other, with cells coupled or not.</td>
+</tr>
+<tr>
+<td><a href="../studies/multistability/RESULTS/">Multistability</a></td>
+<td>Does adding a mechanism give more than one?</td>
+<td>A voltage-coupled gene network (the 2018 configuration) gives two stable patterns 31.9 mV apart. Kir2.1 plus a Na⁺ leak gives one.</td>
+</tr>
+<tr>
+<td><a href="../studies/perturbation/RESULTS/">Perturbation</a></td>
+<td>Do the patterns survive a disturbance?</td>
+<td>Yes, for displacements of up to 20 mV that are not aimed at another pattern. Half way between the two patterns is a third.</td>
+</tr>
+<tr>
+<td><a href="../studies/basins/RESULTS/">Basins</a></td>
+<td>Which pattern does a random start reach?</td>
+<td>Eight random starts reached six patterns. With two more found by perturbation, eight are known.</td>
+</tr>
+<tr>
+<td><a href="../studies/sweep/RESULTS/">Sweep</a></td>
+<td>Does the pattern count change with gap-junction coupling?</td>
+<td>Yes, with the Anion's coupling: no pattern at a tenth of the paper's value, one at three times it.</td>
+</tr>
+<tr>
+<td><a href="../studies/topology/RESULTS/">Topology</a></td>
+<td>Does persistent homology tell the patterns apart better than the mean voltage?</td>
+<td>Yes at 5 mV of per-cell noise for two patterns, and at up to 2 mV for six. Not at 10 mV and above.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What is claimed.</strong> The 2018 gene-network configuration of BETSE, on one tissue geometry at one parameter set, has at least eight stable voltage patterns. Which one the tissue reaches depends on where it starts. All six patterns that were tested return after random disturbances of up to 16 mV.</p>
+<p><strong>What is not claimed.</strong> Anything about real tissue. Anything about another geometry or parameter set. How many patterns there are in total, or how large their basins are.</p>
+<h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
+<p>A review in September 2026 found that the project's earlier BETSE report was computed on simulation frames loaded out of time order, and it was <a href="../BETSE_ANALYSIS_REPORT/">withdrawn</a>. That report had read two runs ending 18 mV apart as two basins of attraction. The runs were of two different tissues with different fixed parameters, and neither had settled.</p>
+<p>The <a href="../MULTISTABILITY_PROTOCOL/">multistability protocol</a> was written to ask the question properly: fix the tissue and the parameters, vary only the starting condition, run to steady state, and count the end states against the noise between identical runs. The six studies carry it out.</p>
+<h2 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h2>
+<h3 id="simulator-and-configurations">Simulator and configurations<a class="headerlink" href="#simulator-and-configurations" title="Permanent link">&para;</a></h3>
+<p>All runs used <a href="https://github.com/betsee/betse">BETSE</a> 1.5.0, a 2D bioelectric tissue simulator, at a time step of 0.01 s. The two starting configurations are the ones published with the BETSE papers, copied unchanged into <a href="../studies/betse_configs/"><code>studies/betse_configs/</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>2016 "attractors" configuration</th>
+<th>2018 "patterns" configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source</td>
+<td>Pietak and Levin, <em>Front. Bioeng. Biotechnol.</em> 2016</td>
+<td>Pietak and Levin, <em>Prog. Biophys. Mol. Biol.</em> 2018</td>
+</tr>
+<tr>
+<td>Used by</td>
+<td>Convergence; the channel method of multistability</td>
+<td>The gene-network method of multistability; perturbation, basins, sweep, topology</td>
+</tr>
+<tr>
+<td>Tissue</td>
+<td>42 cells</td>
+<td>246 cells (September) and 254 cells (November)</td>
+</tr>
+<tr>
+<td>Solver</td>
+<td>Full</td>
+<td>Fast (equivalent circuit)</td>
+</tr>
+<tr>
+<td>Run length</td>
+<td>25,020 s, sampled every 60 s</td>
+<td>6,000 to 18,000 s, sampled every 30 s</td>
+</tr>
+<tr>
+<td>Changed from the paper</td>
+<td>World 125 → 80 µm; lattice disorder 0.4 → 0; longer runs; one coupling value added</td>
+<td>World 1,000 → 500 µm; the tissue cut in the simulation phase disabled</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-gene-network-tissue">The gene-network tissue<a class="headerlink" href="#the-gene-network-tissue" title="Permanent link">&para;</a></h3>
+<p>In the 2018 configuration a cytosolic substance, the "Anion", inhibits a K⁺ leak channel. Cells with more Anion are depolarised. The Anion moves between cells through gap junctions, and the gap junctions are voltage sensitive. The state of the system is the Anion concentration in each cell, which is slow and carries the pattern, and the voltage in each cell, which is fast and follows the Anion.</p>
+<p>Every gene-network run in one month shares one seeded world, so a cell index means the same cell in every run and end states can be compared cell by cell. The September world has 246 cells and the November world 254. They are separate instances of the same configuration.</p>
+<h3 id="criteria-fixed-before-the-runs-were-analysed">Criteria, fixed before the runs were analysed<a class="headerlink" href="#criteria-fixed-before-the-runs-were-analysed" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Settled: rate</td>
+<td>Largest per-cell rate of change below 1e-4 mV/s over the final 20 samples</td>
+</tr>
+<tr>
+<td>Settled: remaining drift</td>
+<td>Final rate times fitted relaxation time below 0.1 mV</td>
+</tr>
+<tr>
+<td>Same state</td>
+<td>Largest per-cell voltage difference below 1.0 mV</td>
+</tr>
+<tr>
+<td>Depolarised cell</td>
+<td>Above the midpoint between the pattern's lowest and highest cell voltage</td>
+</tr>
+</tbody>
+</table>
+<h3 id="baselines">Baselines<a class="headerlink" href="#baselines" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Baseline it is read against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two end states differ</td>
+<td>Replicate noise, which is 0 mV: BETSE reproduced each of the three exactly repeated runs with no difference. Settled runs that reach the same pattern from different starts agree to 0.01 mV or better.</td>
+</tr>
+<tr>
+<td>A pattern returned after a displacement</td>
+<td>The control run, in which the saved state is written back unchanged, and the pattern's own movement over the same time</td>
+</tr>
+<tr>
+<td>The pattern count changes with coupling</td>
+<td>The two patterns reached at the paper's value from the same two starts</td>
+</tr>
+<tr>
+<td>Topology separates the patterns</td>
+<td>The mean voltage, chance, and a per-cell comparison that knows which cell is which</td>
+</tr>
+</tbody>
+</table>
+<h3 id="code">Code<a class="headerlink" href="#code" title="Permanent link">&para;</a></h3>
+<p>The analyses use BETSE loading, the steady-state and distinct-state analysis, and (for the topology study) cubical persistent homology with the Wasserstein distance. All are in the core tier of <a href="../SCOPE/">Scope and Support Status</a>. No frozen or experimental component is used.</p>
+<h3 id="departures-from-the-protocol">Departures from the protocol<a class="headerlink" href="#departures-from-the-protocol" title="Permanent link">&para;</a></h3>
+<p>The studies do not follow the protocol to the letter. The differences are these.</p>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>What was done</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Settled when the change per frame stays below 0.01 mV for 20 frames</td>
+<td>A rate of 1e-4 mV/s (0.003 to 0.006 mV per frame at the sampling used) plus a remaining-drift estimate</td>
+<td>Stricter than the protocol</td>
+</tr>
+<tr>
+<td>At least 20 initial patterns from a stated distribution</td>
+<td>Six starting conditions in the convergence study and six in the September gene-network study. In November, the two that reach A and B, and eight random fields</td>
+<td>Too few starts to estimate how often each pattern is reached, or to bound the count from above</td>
+</tr>
+<tr>
+<td>Same-state threshold of five times the replicate noise</td>
+<td>1.0 mV, since the replicate noise is 0</td>
+<td>The smallest gap between two patterns is 13.9 mV and the largest gap between runs called the same is 0.63 mV, so no outcome depends on the choice</td>
+</tr>
+<tr>
+<td>Displace the voltages</td>
+<td>The Anion was displaced. A voltage-only displacement leaves no trace by the first sample</td>
+<td>The perturbation results are about the slow variable</td>
+</tr>
+<tr>
+<td>Repeat the count at several coupling values</td>
+<td>Two starts per value</td>
+<td>A count of one means the two starts agreed, not that one state exists</td>
+</tr>
+</tbody>
+</table>
+<h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link">&para;</a></h2>
+<h3 id="1-the-2016-configuration-has-one-stable-state">1. The 2016 configuration has one stable state<a class="headerlink" href="#1-the-2016-configuration-has-one-stable-state" title="Permanent link">&para;</a></h3>
+<p>Thirteen runs of one 42-cell tissue: six starting ion concentrations at each of two couplings, and one exact repeat. All parameters were held fixed, including internal protein, which differs between the two published configurations and cannot cross the membrane.</p>
+<table>
+<thead>
+<tr>
+<th>Coupling</th>
+<th>Largest gap between runs at the start (mV)</th>
+<th>At the end (mV)</th>
+<th>Distinct end states</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Off (as published)</td>
+<td>48.83</td>
+<td>0.32</td>
+<td>1</td>
+</tr>
+<tr>
+<td>On (gap junction surface area 1e-9)</td>
+<td>48.05</td>
+<td>0.17</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>The runs did not meet the settling criterion: each had 0.20 to 0.32 mV still to go after 25,020 s. The gap between runs was the same size as that remaining drift and was still shrinking, so the conclusion stands, to about 0.3 mV. The exact repeat reproduced its run exactly.</p>
+<p>This configuration has no voltage-gated channels and its gene network is switched off, so it has nothing that would be expected to produce a second state. The two original runs that the withdrawn report read as two basins differ in internal protein (10 against 80 mmol/L) and in cell count (153 against 156).</p>
+<h3 id="2-a-gene-network-gives-two-patterns-channels-alone-give-one">2. A gene network gives two patterns; channels alone give one<a class="headerlink" href="#2-a-gene-network-gives-two-patterns-channels-alone-give-one" title="Permanent link">&para;</a></h3>
+<p>Two mechanisms were added, each to its own configuration, with the same design: one tissue, fixed parameters, several starts, one exact repeat.</p>
+<p><strong>Gene network (2018 configuration).</strong> Seven runs on a 246-cell tissue, all settled, with at most 0.0003 mV of drift left.</p>
+<table>
+<thead>
+<tr>
+<th>Start (Anion distribution)</th>
+<th>End state</th>
+<th>Agreement within the group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The paper's bitmap gradient, its exact repeat, an x gradient, a y gradient</td>
+<td>Pattern A</td>
+<td>0.0003 mV</td>
+</tr>
+<tr>
+<td>Uniform plus a 1 % x gradient, and plus a 0.1 % gradient</td>
+<td>Pattern B</td>
+<td>0.01 mV</td>
+</tr>
+<tr>
+<td>Perfectly uniform</td>
+<td>Uniform, −37.18 mV in every cell</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>A and B differ by 31.9 mV in the worst cell. Each depolarises about half the cells (118 and 122 of 246) to about −38.5 mV, with the rest at about −57.5 mV, in different places: 48 cells are depolarised in both. The uniform state is not stable. A start 0.007 mV from it left within 600 s and went to B.</p>
+<p><strong>Channels (2016 configuration plus Kir2.1 and a Na⁺ leak).</strong> At two leak strengths, runs from a depolarised and a polarised start ended within 0.04 and 0.09 mV of each other. At the third, one start was numerically unstable and no comparison was possible. These runs did not settle by the criterion (0.19 to 1.40 mV to go). The one-state reading rests on the two starts being closer to each other than either was to its own end point.</p>
+<h3 id="3-both-patterns-return-from-disturbance-and-there-is-a-third-between-them">3. Both patterns return from disturbance, and there is a third between them<a class="headerlink" href="#3-both-patterns-return-from-disturbance-and-there-is-a-third-between-them" title="Permanent link">&para;</a></h3>
+<p>A new seeded world (254 cells) reached A and B again from the same two starts. Here they are 35.0 mV apart and share 22 depolarised cells. Each settled state was saved, its Anion field changed, and the run continued for 3,000 s. BETSE's scheduled interventions have no effect under the fast solver, so the saved state was edited directly.</p>
+<p><img alt="Distance from the pattern over time after each displacement of patterns A and B" src="../figures/studies_report/return.png" /></p>
+<p><em>Figure 1. Largest per-cell distance from the pattern's reference state after each displacement, on a log scale. Lines of one colour are the levels of one kind of displacement. Distances below 0.001 mV are drawn at 0.001. Values: <a href="../studies/perturbation/RESULTS/">perturbation results</a>.</em></p>
+<table>
+<thead>
+<tr>
+<th>Displacement</th>
+<th>Runs (A + B)</th>
+<th>Size at the first sample (mV)</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None (control)</td>
+<td>2</td>
+<td>0.09, 0.22</td>
+<td>Back to 0.000 mV</td>
+</tr>
+<tr>
+<td>Voltage of the depolarised cells shifted 20 mV, Anion untouched</td>
+<td>2</td>
+<td>0.09, 0.22</td>
+<td>Gone before the first sample</td>
+</tr>
+<tr>
+<td>Anion of the depolarised cells erased by 25, 50, 100 %</td>
+<td>6</td>
+<td>1.6 to 20.2</td>
+<td>All returned, in 120 to 1,080 s, to within 0.008 mV</td>
+</tr>
+<tr>
+<td>Multiplicative Anion noise, three sizes, two seeds</td>
+<td>12</td>
+<td>0.9 to 13.0</td>
+<td>All returned, in 30 to 810 s, to within 0.004 mV</td>
+</tr>
+<tr>
+<td>Anion moved 25 % of the way to the other pattern</td>
+<td>2</td>
+<td>16.3, 22.4</td>
+<td>Both returned: A in 1,230 s; B was 7.3 mV away at 3,000 s and at B after 6,000 s more</td>
+</tr>
+<tr>
+<td>… 50 % (the same state from both sides)</td>
+<td>2</td>
+<td>24.9, 31.6</td>
+<td>A third pattern, <strong>C</strong>, 28.6 mV from A and 35.6 mV from B. It held for a further 6,000 s.</td>
+</tr>
+<tr>
+<td>… 75 %</td>
+<td>2</td>
+<td>29.1, 35.2</td>
+<td>Reached the other pattern</td>
+</tr>
+</tbody>
+</table>
+<p>A point 75 % of the way from one pattern is 25 % of the way from the other, so the last row is the 25 % row seen from the other side: the six runs along the line are three states, each run twice.</p>
+<p>Size does not decide the outcome. Erasing a pattern's whole depolarised region displaces it by 18.7 to 20.2 mV and it regrows. A state moved 25 to 35 mV along the line to the other pattern does not return. The basin boundary along that line lies between 25 % and 50 % on each side.</p>
+<h3 id="4-random-starts-find-more-patterns">4. Random starts find more patterns<a class="headerlink" href="#4-random-starts-find-more-patterns" title="Permanent link">&para;</a></h3>
+<p>The November tissue was started from eight random Anion fields: Gaussian-filtered noise at two correlation lengths, four seeds each.</p>
+<table>
+<thead>
+<tr>
+<th>Correlation length of the start</th>
+<th>End states</th>
+<th>Settled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25 µm (about one cell)</td>
+<td>A, A, B, B</td>
+<td>The two A runs. The two B runs were 0.63 and 0.22 mV from B and still approaching.</td>
+</tr>
+<tr>
+<td>100 µm (about five cells)</td>
+<td><strong>D</strong>, <strong>E</strong>, B, <strong>F</strong></td>
+<td>All four</td>
+</tr>
+</tbody>
+</table>
+<p>D, E and F are new. They are 30.5 to 33.9 mV from each other and 24.6 to 35.6 mV from A, B and C. Fine-grained starts were smoothed away and the tissue went to A or B. Starts with structure on the patterns' own scale left their imprint three times in four.</p>
+<p><img alt="The eight stable voltage patterns" src="../figures/studies_report/patterns.png" /></p>
+<p><em>Figure 2. The eight stable patterns known at the paper's parameters, on the 254-cell tissue. One dot per cell. Values: <code>studies/basins/end_states.csv</code> and <code>studies/perturbation/end_states.csv</code>.</em></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+<th>F</th>
+<th>D2</th>
+<th>E2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Depolarised cells, of 254</td>
+<td>111</td>
+<td>115</td>
+<td>106</td>
+<td>119</td>
+<td>112</td>
+<td>112</td>
+<td>111</td>
+<td>116</td>
+</tr>
+<tr>
+<td>Depolarised / polarised voltage (mV)</td>
+<td>−37.9 / −57.1</td>
+<td>−38.5 / −58.1</td>
+<td>−37.2 / −56.6</td>
+<td>−38.2 / −57.0</td>
+<td>−37.6 / −56.6</td>
+<td>−37.5 / −56.7</td>
+<td>−38.0 / −56.9</td>
+<td>−37.9 / −56.9</td>
+</tr>
+<tr>
+<td>Mean voltage (mV)</td>
+<td>−48.67</td>
+<td>−49.24</td>
+<td>−48.50</td>
+<td>−48.20</td>
+<td>−48.22</td>
+<td>−48.26</td>
+<td>−48.59</td>
+<td>−48.23</td>
+</tr>
+<tr>
+<td>Nearest other pattern (mV, worst cell)</td>
+<td>F, 24.6</td>
+<td>D, 32.8</td>
+<td>F, 28.4</td>
+<td>D2, 28.0</td>
+<td>E2, 13.9</td>
+<td>A, 24.6</td>
+<td>D, 28.0</td>
+<td>E, 13.9</td>
+</tr>
+</tbody>
+</table>
+<p>Every pattern depolarises 106 to 119 cells to the same two voltage levels, in a different arrangement. The means of all eight lie within 1.03 mV of each other.</p>
+<h3 id="5-erasure-separates-the-patterns">5. Erasure separates the patterns<a class="headerlink" href="#5-erasure-separates-the-patterns" title="Permanent link">&para;</a></h3>
+<p>Patterns C, D, E and F were then perturbed with a reduced set of six runs each.</p>
+<table>
+<thead>
+<tr>
+<th>Displacement</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control; noise of 1.8 to 16.2 mV (three runs)</td>
+<td>Returned</td>
+<td>Returned</td>
+<td>Returned</td>
+<td>Returned</td>
+</tr>
+<tr>
+<td>Depolarised region's Anion erased by 50 %</td>
+<td>Returned</td>
+<td>Returned</td>
+<td>Left, for a new pattern <strong>E2</strong></td>
+<td>Returned</td>
+</tr>
+<tr>
+<td>… by 100 %</td>
+<td>Returned, in 2,100 s</td>
+<td>Left, for a new pattern <strong>D2</strong></td>
+<td>Left, for E2</td>
+<td>Fell into A</td>
+</tr>
+</tbody>
+</table>
+<p>Across both rounds every control and noise run returned: 30 of 30, with displacements of up to 16.2 mV. Erasure separates the patterns. A, B and C regrow their depolarised region after it is wiped; D, E and F do not. D2 and E2 each held for a further 6,000 s. E2 is a close relative of E, 13.9 mV from it in the worst cell and sharing 107 of its depolarised cells. D2 is 28.0 mV from D.</p>
+<p>Three of the returning runs had not met the settling criterion at 3,000 s. They were 0.02 to 0.14 mV from their pattern, inside the 1.0 mV threshold and still closing.</p>
+<h3 id="6-the-pattern-count-depends-on-the-anions-coupling">6. The pattern count depends on the Anion's coupling<a class="headerlink" href="#6-the-pattern-count-depends-on-the-anions-coupling" title="Permanent link">&para;</a></h3>
+<p>Two couplings were varied, each from the two starts that reach A and B at the paper's values.</p>
+<p><img alt="End states across the Anion's gap-junction diffusion constant" src="../figures/studies_report/sweep.png" /></p>
+<p><em>Figure 3. End states from the two starts at four values of the Anion's gap-junction diffusion constant, Dgj. Voltage scale as in Figure 2. Values: <code>studies/sweep/end_states.csv</code>; the 2e-14 column is in <code>studies/perturbation/end_states.csv</code>.</em></p>
+<table>
+<thead>
+<tr>
+<th>Anion's gap-junction diffusion constant (m²/s)</th>
+<th>A start →</th>
+<th>B start →</th>
+<th>Distinct end states from the two starts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5e-15</td>
+<td>Uniform, −37.18 mV</td>
+<td>Uniform, −37.18 mV</td>
+<td>1, with no pattern</td>
+</tr>
+<tr>
+<td>2e-14</td>
+<td>179 cells depolarised</td>
+<td>179 cells depolarised, elsewhere</td>
+<td>2, 23.6 mV apart, after 18,000 s</td>
+</tr>
+<tr>
+<td>5e-14 (the paper's)</td>
+<td>A</td>
+<td>B</td>
+<td>2, 35.0 mV apart</td>
+</tr>
+<tr>
+<td>1.5e-13</td>
+<td>90 cells depolarised</td>
+<td>The same pattern, to 0.00 mV</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>With the Anion ten times less mobile, both starts end in the uniform state, which is unstable at the paper's value, and no pattern forms. With it three times more mobile, the two starts agree on one pattern. At 2e-14 the patterns are shallow, with 11 mV between the two voltage levels against 19 mV at the paper's value, and slow: both runs were still rearranging after 6,000 s and froze during a further 12,000 s.</p>
+<p>The eight patterns known at the paper's value come from ten starts and two rounds of perturbation. The other values had two starts each. The comparison across the sweep is therefore the count from the same two starts, in the last column.</p>
+<p>With the ionic coupling (gap junction surface area) ten times weaker than the paper's, the two starts still reached two patterns, 36.6 mV apart. Ten times stronger, BETSE 1.5.0 exits with an <code>IndexError</code> during initialisation, so that value has no result.</p>
+<h3 id="7-persistent-homology-against-the-mean-voltage">7. Persistent homology against the mean voltage<a class="headerlink" href="#7-persistent-homology-against-the-mean-voltage" title="Permanent link">&para;</a></h3>
+<p>The patterns have nearly the same mean voltage and different shapes. A noisy copy of a pattern (independent Gaussian noise of standard deviation σ on every cell) was assigned to the nearest reference pattern under three statistics: the mean voltage; the 2-Wasserstein distance between persistence diagrams (H0 and H1, superlevel filtration) of the field interpolated to a 64 × 64 grid; and the per-cell root-mean-square difference, which uses cell identities and is a ceiling no summary statistic can beat. There were 40 draws per pattern per σ. The grid size and the persistence thresholds were fixed before the patterns were analysed.</p>
+<p><img alt="Accuracy of each statistic against per-cell noise" src="../figures/studies_report/topology.png" /></p>
+<p><em>Figure 4. Fraction of noisy samples assigned to the pattern they came from. The per-cell comparison is at 1.0 throughout. The 128 × 128 grid was run for six patterns after the pre-stated 64 × 64. Values: <code>studies/topology/results*.json</code>.</em></p>
+<table>
+<thead>
+<tr>
+<th>σ (mV)</th>
+<th>Two patterns: mean</th>
+<th>topology</th>
+<th>Six patterns: mean</th>
+<th>topology, 64 grid</th>
+<th>topology, 128 grid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>0.771</td>
+<td>1.000</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1.000</td>
+<td>1.000</td>
+<td>0.683</td>
+<td>0.996</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.950</td>
+<td>1.000</td>
+<td>0.579</td>
+<td>0.767</td>
+<td>0.992</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.875</td>
+<td>1.000</td>
+<td>0.408</td>
+<td>0.388</td>
+<td>0.546</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.700</td>
+<td>0.613</td>
+<td>0.275</td>
+<td>0.267</td>
+<td>0.204</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0.575</td>
+<td>0.425</td>
+<td>0.175</td>
+<td>0.188</td>
+<td>0.163</td>
+</tr>
+<tr>
+<td>Chance</td>
+<td>0.5</td>
+<td>0.5</td>
+<td>0.167</td>
+<td>0.167</td>
+<td>0.167</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Two patterns.</strong> A and B differ by 0.56 mV in the mean and by 18.6 mV in the topological distance. At σ = 5 mV topology assigned all 80 samples correctly and the mean 70 of them. For this statistic the expected accuracy can be worked out exactly, because the mean of 254 noisy cells is normally distributed: it is 81.6 % at 5 mV. At σ = 2 mV the two statistics cannot be told apart from this sample: the mean was right 76 times in 80, its exact expected accuracy there is 98.8 %, and 80 correct of 80 for topology only bounds its error rate below 3.7 % at 95 % confidence. At 10 mV and above both fail, topology first, because noise of that size creates many features of its own and the Wasserstein distance counts them.</p>
+<p><strong>Six patterns.</strong> D, E and F have means within 0.06 mV of each other, so the mean voltage is at 77 % with almost no noise. Topology separates all six at up to 1 mV. How much further it reaches depends on the interpolation grid: at the pre-stated 64 × 64 it is at 77 % by 2 mV, and at 128 × 128 it is at 99 %. The persistence diagrams are not converged at 64 × 64, and 128 is not shown to be converged either. The 64 × 64 numbers stand as the pre-stated result.</p>
+<p>Persistent homology is the better summary statistic only where cell identities are unavailable. Where they are known, the per-cell comparison is right every time at every noise level tested.</p>
+<h2 id="what-the-six-studies-show-together">What the six studies show together<a class="headerlink" href="#what-the-six-studies-show-together" title="Permanent link">&para;</a></h2>
+<p>The plan's four open questions have these answers, for this model.</p>
+<ol>
+<li><strong>Does simulated tissue show more than one stable voltage pattern under the same parameters?</strong> Yes for the gene-network tissue: at least eight. No for the 2016 configuration, and no for it with Kir2.1 and a Na⁺ leak added.</li>
+<li><strong>How large a disturbance does each pattern survive?</strong> All six patterns tested survive random Anion disturbances of up to 16 mV. Erasing the depolarised region (18 to 20 mV) is survived by A, B and C and not by D, E and F. Direction matters more than size.</li>
+<li><strong>Does the number of patterns change with gap-junction coupling?</strong> Yes, with the Anion's: the paper's value sits in a window between no pattern and a single one.</li>
+<li><strong>Can persistent homology tell the patterns apart better than the mean voltage?</strong> Yes in a band of moderate noise, which is narrower with more patterns and depends on the grid. Not at 10 mV and above.</li>
+</ol>
+<p>The two-pattern result has been found twice: in the September world of 246 cells and the November world of 254, from the same two starting conditions. That is the only replication across tissue instances. Everything from the third pattern onward is from the November world alone.</p>
+<p>In the operational sense used here, an attractor is a state that is reached from more than one start, settles by the criterion, and returns after displacement. A and B meet all three. C, D, E and F were each reached from one start and meet the other two. D2 and E2 were each reached once (E2 from two runs of one pattern), held for 6,000 s, and have not been perturbed.</p>
+<h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Simulation only.</strong> The patterns are properties of a published BETSE model. Nothing here is evidence about real tissue.</li>
+<li><strong>One geometry, one parameter set.</strong> One tissue shape at half the paper's size, and the paper's parameters apart from the two swept. How general the behaviour is has not been tested.</li>
+<li><strong>A deterministic simulator.</strong> Replicate noise is exactly zero, so an exact repeat tests reproducibility of the software and nothing more. The replication that carries weight is across starts and seeds, and those counts are small: four seeds per correlation length, two starts per coupling value, one or two seeds per noise level.</li>
+<li><strong>The pattern count is a lower bound.</strong> It grew with every study that looked. Random starts found three new patterns in four coarse tries.</li>
+<li><strong>Basins are barely mapped.</strong> The boundary is located only along the line from A to B, and only to between 25 % and 50 %. Nothing is known about the basin sizes of C to F, D2 or E2.</li>
+<li><strong>Not every run settled.</strong> The convergence and channel runs stopped short of the criterion, and so did two basin runs and four returning perturbation runs (0.01 to 0.14 mV left). The study pages give the distance left in each case.</li>
+<li><strong>Topology depends on the discretisation.</strong> The tissue is a diagonal strip, so 77 % of the grid points are nearest-cell fill, and the diagrams change with the grid size. One noise model was used. The two-pattern comparison at 2 mV is not resolved by 80 draws.</li>
+<li><strong>The Anion fields are not in the repository.</strong> The committed traces hold voltages. The saved BETSE states that the perturbations were applied to are not in it either, so the perturbed runs can be checked from their voltages and repeated only by re-running the settling.</li>
+</ul>
+<h2 id="reproducing">Reproducing<a class="headerlink" href="#reproducing" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>To check</th>
+<th>Run</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>That each study's end states match the committed run traces</td>
+<td><code>python studies/write_end_states.py --check</code></td>
+<td>numpy</td>
+</tr>
+<tr>
+<td>The figures in this report</td>
+<td><code>python studies/report_figures.py</code></td>
+<td>numpy, matplotlib</td>
+</tr>
+<tr>
+<td>The topology numbers</td>
+<td><code>python studies/topology/compare_statistics.py --end-states studies/basins/end_states.csv</code></td>
+<td>Mneme with GUDHI and POT</td>
+</tr>
+<tr>
+<td>The runs themselves</td>
+<td>Each study's README, under "Reproducing"</td>
+<td>BETSE 1.5.0; about one to five hours per run on one core</td>
+</tr>
+</tbody>
+</table>
+<p>The per-cell voltage trace of every gene-network run is in <code>data/raw/betse_grn_2026-09/</code> (14 files) and <code>data/raw/betse_grn_2026-11/</code> (79 files) as gzipped CSV. The convergence and channel runs are summarised in their <code>results.json</code> files; their raw output is not in the repository.</p>
+<p>For this report, the pattern distances, cell counts, voltage levels, return times and run outcomes were recomputed from the packed traces, and the accuracy of the mean-voltage statistic was replayed from the study's seed. All agreed with the study pages. One figure there was corrected (a start spread of 20.2 mV, printed as 20.3), and the exact expected accuracy of the mean-voltage statistic was added to the topology study.</p>
+<p><strong>Provenance.</strong> The September runs were made on a Windows workstation and the November runs in a Linux container. The studies were designed, run and written up with AI assistance (Claude Code), under the rules for claims in the <a href="../SCOPE/">scope document</a>.</p>
+<h2 id="open-ends">Open ends<a class="headerlink" href="#open-ends" title="Permanent link">&para;</a></h2>
+<p>These are the gaps the studies themselves name. None is scheduled.</p>
+<ul>
+<li>More random starts at the paper's parameters, enough to estimate how often each pattern is reached.</li>
+<li>Perturbation of D2 and E2, and erasure at fractions between 50 % and 100 % for D and F.</li>
+<li>A finer sweep of the Anion's coupling between 5e-15 and 1.5e-13, with more than two starts per value.</li>
+<li>A second geometry, and a second seeded world taken past the two-pattern result.</li>
+<li>For topology: the grid size at which the diagrams converge, spatially correlated noise, and whether smoothing does what a finer grid does.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "navigation.top", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
