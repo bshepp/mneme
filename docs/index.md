@@ -69,4 +69,4 @@ pip install -e ".[pysr]"
 
 ## License
 
-MIT License. See [LICENSE](https://github.com/bshepp/mneme/blob/main/LICENSE) for details.
+Apache License 2.0. See [LICENSE](https://github.com/bshepp/mneme/blob/main/LICENSE) for details.

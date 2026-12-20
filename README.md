@@ -172,7 +172,7 @@ Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Apache-2.0. See [LICENSE](LICENSE). Copyright 2024-2026 Brian Sheppard. The BETSE configuration files under `studies/betse_configs/` keep BETSE's own licence (`LICENSE.betse` there).
 
 ## Acknowledgments
 
