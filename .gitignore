@@ -92,3 +92,6 @@ site/
 spot-options.json
 block-device-mappings.json
 *-userdata.sh
+
+# Machine-local Claude Code settings: each machine keeps its own
+.claude/settings.local.json
