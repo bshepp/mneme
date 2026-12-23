@@ -2958,14 +2958,14 @@
 </tr>
 <tr>
 <td>1e-7 (very open)</td>
-<td><strong>BETSE failed</strong>: <code>IndexError: list index out of range</code> during the init</td>
-<td>the same failure</td>
+<td>no result: the init stopped with <code>IndexError: list index out of range</code></td>
+<td>no result, same error</td>
 <td>—</td>
 <td>—</td>
 </tr>
 </tbody>
 </table>
-<p>With the ionic coupling ten times weaker the two starts still reach two distinct patterns, each with a wider voltage range (29 mV between the two levels, against 19 mV at the paper's value) and frozen: the convergence rate reached exactly zero. The open-junction value could not be run; BETSE 1.5.0 exits with an index error in both runs. The failure is BETSE's, not a simulation outcome, and is left as is.</p>
+<p>With the ionic coupling ten times weaker the two starts still reach two distinct patterns, each with a wider voltage range (29 mV between the two levels, against 19 mV at the paper's value) and frozen: the convergence rate reached exactly zero. The open-junction value gave no result: with our settings both runs stopped with an index error during the init (BETSE 1.5.0). That is not a simulation outcome and says nothing about the tissue.</p>
 <h2 id="what-this-does-and-does-not-show">What this does and does not show<a class="headerlink" href="#what-this-does-and-does-not-show" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Multistability of the gene-network tissue depends on the Anion's gap-junction coupling.</strong> Too little, and no pattern forms; too much, and the two starts agree on one pattern. The paper's value sits in a window where many patterns coexist. This answers open question 3 of the plan for one parameter, one tissue, two starts per value, three values besides the paper's.</li>
