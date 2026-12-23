@@ -47,7 +47,7 @@ B is the September reference; the rest are end states of this study. As in the N
 
 ## Fine against coarse
 
-In November, none of four fine starts and three of four coarse ones ended in a new pattern, and [studies/basins](../basins/RESULTS.md) read this as an effect of the start's spatial scale. Here most starts of both kinds ended in new patterns, and the small difference leans the other way.
+In November, none of four fine starts and three of four coarse ones ended in a new pattern, and [studies/basins](../basins/RESULTS.md) first read this as an effect of the start's spatial scale. Here most starts of both kinds ended in new patterns, and the small difference leans the other way.
 
 Seeds 1 to 4 are the same images in both studies, which allows a direct comparison:
 
