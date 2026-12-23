@@ -2,6 +2,8 @@
 
 **Run:** 2026-11-05, BETSE 1.5.0, same seeded world and parameters as [studies/perturbation](../perturbation/RESULTS.md) (254 cells). **Numbers:** `results.json`, from `analyze.py`. **Design:** [README.md](README.md).
 
+**Correction (2026-12-23):** this page first read the difference between fine and coarse starts as an effect of the start's spatial scale. Four starts of each kind do not support that (Fisher exact p = 0.14), and 24 starts on a second tissue did not repeat it ([studies/basins_second_tissue](../basins_second_tissue/RESULTS.md)). The passages below are reworded. No measurement changed.
+
 ## Findings in one table
 
 | Start: random Anion field, correlation length | Seed | Voltage spread at start (mV) | End state | Distance to A / B / C (mV) | Settled |
@@ -39,11 +41,11 @@ Every pattern depolarises 106 to 119 of the 254 cells, to the same two voltage l
 | 25 µm, four seeds | A, A, B, B |
 | 100 µm, four seeds | D, E, B, F |
 
-A start with structure finer than the pattern's own regions (about five cells across) was smoothed away and the tissue chose A or B, the two patterns the earlier gradient and near-uniform starts also reached. A start with structure on the pattern's own scale left its imprint: three of four coarse starts settled into patterns that match none seen before. The relaxation times of the coarse starts (220 to 620 s) were no longer than the fine ones (about 400 s), so the new patterns were reached as directly as A and B.
+In this tissue the four fine starts ended in A or B, the two patterns the earlier gradient and near-uniform starts also reached, and three of the four coarse starts settled into patterns that match none seen before. That is a hint of an effect of scale, not evidence for one: a split this uneven has a probability of 0.14 if scale does nothing. On the second tissue the same four fine images ended outside A and B three times in four. The relaxation times of the coarse starts (220 to 620 s) were no longer than the fine ones (about 400 s), so the new patterns were reached as directly as A and B.
 
 ## What this does and does not show
 
 - **The tissue has many stable voltage patterns under one parameter set**, at least six, and the random starts found three in four tries, so the count is not close to exhausted. Every pattern found is reached by relaxation and, where tested (A, B, C), survives displacement.
-- **Which pattern a start reaches depends on its spatial scale as well as its direction.** This is a finer statement of the earlier one that history decides the pattern.
+- **Which pattern the tissue reaches depends on the start**, as in the earlier studies. Whether the start's spatial scale matters is unresolved: the difference seen here did not repeat on the second tissue (10 of 12 fine and 8 of 12 coarse starts ended outside A and B, p = 0.64).
 - **Baselines.** Replicate noise is 0 mV in this deterministic model; the smallest distance between any two of the six patterns is 24.6 mV; the largest remaining drift of any settled run is 0.011 mV. The two unsettled runs (25 µm, seeds 3 and 4) were 0.63 and 0.22 mV from B and approaching it; B's own slow relaxation (τ about 1,400 s) is the reason, as in the perturbation study.
-- **Not shown:** the basin sizes of D, E and F, their stability under perturbation, whether any natural (gradient-like) start reaches them, or anything about a different tissue, geometry or parameter set. Four seeds per correlation length is enough to show the effect of scale, not to estimate how often each pattern is reached.
+- **Not shown:** the basin sizes of D, E and F, their stability under perturbation, whether any natural (gradient-like) start reaches them, or anything about a different tissue, geometry or parameter set. Four seeds per correlation length are too few to show an effect of scale or to estimate how often each pattern is reached. [studies/basins_second_tissue](../basins_second_tissue/RESULTS.md) takes up both on a different tissue.

@@ -87,6 +87,9 @@ nav:
     - Basins:
       - Design: studies/basins/README.md
       - Results: studies/basins/RESULTS.md
+    - Second-Tissue Basins:
+      - Design: studies/basins_second_tissue/README.md
+      - Results: studies/basins_second_tissue/RESULTS.md
     - Sweep:
       - Design: studies/sweep/README.md
       - Results: studies/sweep/RESULTS.md

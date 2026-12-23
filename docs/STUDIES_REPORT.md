@@ -1,33 +1,36 @@
 # BETSE Studies Report
 
-**Stable voltage patterns in a simulated gene-network tissue: what six studies found, and what they did not.**
+**Stable voltage patterns in a simulated gene-network tissue: what seven studies found, and what they did not.**
 
-**Written:** 2026-12-05. **Covers:** the six studies under [`studies/`](https://github.com/bshepp/mneme/tree/main/studies), run between 2026-09-27 and 2026-11-08 in BETSE 1.5.0.
+**Written:** 2026-12-05. **Updated:** 2026-12-23. **Covers:** the seven studies under [`studies/`](https://github.com/bshepp/mneme/tree/main/studies), run between 2026-09-27 and 2026-12-23 in BETSE 1.5.0.
 
-This report adds no runs. It gathers the six study write-ups into one account. Every number in it comes from a study's result files and was recomputed from the committed data when the report was written ([Reproducing](#reproducing)). Each study's own pages hold the full tables: [overview](studies.md).
+**What the update changed.** It adds the seventh study, 24 random starts on a second tissue. It also corrects a claim: the first version said that fine-grained starts are smoothed away and fall back to patterns A or B, while coarse ones leave their imprint. That rested on eight starts and did not repeat ([section 4](#4-random-starts-find-more-patterns)).
+
+This report adds no runs. It gathers the seven study write-ups into one account. Every number in it comes from a study's result files and was recomputed from the committed data when it was added ([Reproducing](#reproducing)). Each study's own pages hold the full tables: [overview](studies.md).
 
 ## Summary
 
-The project's hypothesis is that tissue stores pattern memory as attractors of its bioelectric field. That predicts multistability: one tissue, under one parameter set, settling into different stable voltage patterns depending on its history, and returning to them after a disturbance. The six studies test that prediction in simulation.
+The project's hypothesis is that tissue stores pattern memory as attractors of its bioelectric field. That predicts multistability: one tissue, under one parameter set, settling into different stable voltage patterns depending on its history, and returning to them after a disturbance. The seven studies test that prediction in simulation.
 
 | Study | Question | Answer |
 |---|---|---|
 | [Convergence](../studies/convergence/RESULTS.md) | Does the published 2016 configuration have more than one stable state? | No. Six starts up to 48.8 mV apart ended within 0.32 mV of each other, with cells coupled or not. |
 | [Multistability](../studies/multistability/RESULTS.md) | Does adding a mechanism give more than one? | A voltage-coupled gene network (the 2018 configuration) gives two stable patterns 31.9 mV apart. Kir2.1 plus a Na⁺ leak gives one. |
 | [Perturbation](../studies/perturbation/RESULTS.md) | Do the patterns survive a disturbance? | Yes, for displacements of up to 20 mV that are not aimed at another pattern. Half way between the two patterns is a third. |
-| [Basins](../studies/basins/RESULTS.md) | Which pattern does a random start reach? | Eight random starts reached six patterns. With two more found by perturbation, eight are known. |
+| [Basins](../studies/basins/RESULTS.md) | Which pattern does a random start reach? | Eight random starts reached six patterns. With two more found by perturbation, eight are known in that tissue. |
+| [Second-tissue basins](../studies/basins_second_tissue/RESULTS.md) | Does a second tissue also have many patterns, and how often is each reached? | Yes. Twenty-four random starts reached eight patterns, seven of them new; nine are known in that tissue. Three patterns took 17 of the 24 starts. |
 | [Sweep](../studies/sweep/RESULTS.md) | Does the pattern count change with gap-junction coupling? | Yes, with the Anion's coupling: no pattern at a tenth of the paper's value, one at three times it. |
 | [Topology](../studies/topology/RESULTS.md) | Does persistent homology tell the patterns apart better than the mean voltage? | Yes at 5 mV of per-cell noise for two patterns, and at up to 2 mV for six. Not at 10 mV and above. |
 
-**What is claimed.** The 2018 gene-network configuration of BETSE, on one tissue geometry at one parameter set, has at least eight stable voltage patterns. Which one the tissue reaches depends on where it starts. All six patterns that were tested return after random disturbances of up to 16 mV.
+**What is claimed.** The 2018 gene-network configuration of BETSE, on one tissue geometry at one parameter set, has many stable voltage patterns: at least eight in one seeded tissue and at least nine in another. Which one the tissue reaches depends on where it starts. All six patterns that were tested, all in the first of those tissues, return after random disturbances of up to 16 mV.
 
-**What is not claimed.** Anything about real tissue. Anything about another geometry or parameter set. How many patterns there are in total, or how large their basins are.
+**What is not claimed.** Anything about real tissue. Anything about another geometry or parameter set. How many patterns there are in total, how large their basins are, or whether the spatial scale of a start affects which one it reaches.
 
 ## Background
 
 A review in September 2026 found that the project's earlier BETSE report was computed on simulation frames loaded out of time order, and it was [withdrawn](BETSE_ANALYSIS_REPORT.md). That report had read two runs ending 18 mV apart as two basins of attraction. The runs were of two different tissues with different fixed parameters, and neither had settled.
 
-The [multistability protocol](MULTISTABILITY_PROTOCOL.md) was written to ask the question properly: fix the tissue and the parameters, vary only the starting condition, run to steady state, and count the end states against the noise between identical runs. The six studies carry it out.
+The [multistability protocol](MULTISTABILITY_PROTOCOL.md) was written to ask the question properly: fix the tissue and the parameters, vary only the starting condition, run to steady state, and count the end states against the noise between identical runs. The studies carry it out.
 
 ## Methods
 
@@ -38,8 +41,8 @@ All runs used [BETSE](https://github.com/betsee/betse) 1.5.0, a 2D bioelectric t
 | | 2016 "attractors" configuration | 2018 "patterns" configuration |
 |---|---|---|
 | Source | Pietak and Levin, *Front. Bioeng. Biotechnol.* 2016 | Pietak and Levin, *Prog. Biophys. Mol. Biol.* 2018 |
-| Used by | Convergence; the channel method of multistability | The gene-network method of multistability; perturbation, basins, sweep, topology |
-| Tissue | 42 cells | 246 cells (September) and 254 cells (November) |
+| Used by | Convergence; the channel method of multistability | The gene-network method of multistability; perturbation, basins, sweep, topology, second-tissue basins |
+| Tissue | 42 cells | 246 cells (September and December) and 254 cells (November) |
 | Solver | Full | Fast (equivalent circuit) |
 | Run length | 25,020 s, sampled every 60 s | 6,000 to 18,000 s, sampled every 30 s |
 | Changed from the paper | World 125 → 80 µm; lattice disorder 0.4 → 0; longer runs; one coupling value added | World 1,000 → 500 µm; the tissue cut in the simulation phase disabled |
@@ -48,7 +51,7 @@ All runs used [BETSE](https://github.com/betsee/betse) 1.5.0, a 2D bioelectric t
 
 In the 2018 configuration a cytosolic substance, the "Anion", inhibits a K⁺ leak channel. Cells with more Anion are depolarised. The Anion moves between cells through gap junctions, and the gap junctions are voltage sensitive. The state of the system is the Anion concentration in each cell, which is slow and carries the pattern, and the voltage in each cell, which is fast and follows the Anion.
 
-Every gene-network run in one month shares one seeded world, so a cell index means the same cell in every run and end states can be compared cell by cell. The September world has 246 cells and the November world 254. They are separate instances of the same configuration.
+Every gene-network run in one month shares one seeded world, so a cell index means the same cell in every run and end states can be compared cell by cell. The September world has 246 cells and the November world 254. The December study reuses the September world. The two are separate instances of the same configuration.
 
 ### Criteria, fixed before the runs were analysed
 
@@ -79,7 +82,7 @@ The studies do not follow the protocol to the letter. The differences are these.
 | Protocol | What was done | Consequence |
 |---|---|---|
 | Settled when the change per frame stays below 0.01 mV for 20 frames | A rate of 1e-4 mV/s (0.003 to 0.006 mV per frame at the sampling used) plus a remaining-drift estimate | Stricter than the protocol |
-| At least 20 initial patterns from a stated distribution | Six starting conditions in the convergence study and six in the September gene-network study. In November, the two that reach A and B, and eight random fields | Too few starts to estimate how often each pattern is reached, or to bound the count from above |
+| At least 20 initial patterns from a stated distribution | Six starting conditions in the convergence study and six in the September gene-network study. In November, the two that reach A and B, and eight random fields. In December, 24 random fields on the September tissue | Met in December only. For the other studies there are too few starts to estimate how often each pattern is reached. No study bounds the count from above |
 | Same-state threshold of five times the replicate noise | 1.0 mV, since the replicate noise is 0 | The smallest gap between two patterns is 13.9 mV and the largest gap between runs called the same is 0.63 mV, so no outcome depends on the choice |
 | Displace the voltages | The Anion was displaced. A voltage-only displacement leaves no trace by the first sample | The perturbation results are about the slow variable |
 | Repeat the count at several coupling values | Two starts per value | A count of one means the two starts agreed, not that one state exists |
@@ -146,7 +149,7 @@ The November tissue was started from eight random Anion fields: Gaussian-filtere
 | 25 µm (about one cell) | A, A, B, B | The two A runs. The two B runs were 0.63 and 0.22 mV from B and still approaching. |
 | 100 µm (about five cells) | **D**, **E**, B, **F** | All four |
 
-D, E and F are new. They are 30.5 to 33.9 mV from each other and 24.6 to 35.6 mV from A, B and C. Fine-grained starts were smoothed away and the tissue went to A or B. Starts with structure on the patterns' own scale left their imprint three times in four.
+D, E and F are new. They are 30.5 to 33.9 mV from each other and 24.6 to 35.6 mV from A, B and C. None of the four fine starts and three of the four coarse ones ended outside A and B, a difference that eight starts cannot tell from chance (Fisher exact p = 0.14).
 
 ![The eight stable voltage patterns](figures/studies_report/patterns.png)
 
@@ -161,9 +164,24 @@ D, E and F are new. They are 30.5 to 33.9 mV from each other and 24.6 to 35.6 mV
 
 Every pattern depolarises 106 to 119 cells to the same two voltage levels, in a different arrangement. The means of all eight lie within 1.03 mV of each other.
 
+**A second tissue.** In December the 246-cell September tissue, where only A and B were known, was started from 24 random fields of the same kind, twelve at each correlation length. The rules for settling, counting and testing were committed before the first run. All 24 runs settled, five of them after one planned extension.
+
+| Pattern (this tissue's own) | Starts, of 24 | Exact 95 % interval | 25 µm, of 12 | 100 µm, of 12 |
+|---|---|---|---|---|
+| new1 | 7 | 0.13 to 0.51 | 2 | 5 |
+| A | 6 | 0.10 to 0.47 | 2 | 4 |
+| new6 | 4 | 0.05 to 0.37 | 4 | 0 |
+| new3 | 3 | 0.03 to 0.32 | 2 | 1 |
+| new2, new4, new5, new7 | 1 each | 0.00 to 0.21 | new5, new7 | new2, new4 |
+| B | 0 | 0.00 to 0.14 | 0 | 0 |
+
+The starts reached eight patterns, and with B nine are known there. Any two of the nine are 28 to 34 mV apart in the worst cell, and their means lie within about 1.5 mV. Four patterns were seen once, which puts the chance that another start finds an unseen one at about 17 %. The shares describe this mixture of starts and are not basin volumes.
+
+Scale made no detectable difference: 10 of 12 fine starts and 8 of 12 coarse ones ended outside A and B (Fisher exact p = 0.64). The four fine images used in November all led to A or B there; on this tissue three of the same four led elsewhere. An effect of scale is not ruled out, since the test had good power only against a large one.
+
 ### 5. Erasure separates the patterns
 
-Patterns C, D, E and F were then perturbed with a reduced set of six runs each.
+Patterns C, D, E and F of the November tissue were then perturbed with a reduced set of six runs each.
 
 | Displacement | C | D | E | F |
 |---|---|---|---|---|
@@ -192,7 +210,7 @@ Two couplings were varied, each from the two starts that reach A and B at the pa
 
 With the Anion ten times less mobile, both starts end in the uniform state, which is unstable at the paper's value, and no pattern forms. With it three times more mobile, the two starts agree on one pattern. At 2e-14 the patterns are shallow, with 11 mV between the two voltage levels against 19 mV at the paper's value, and slow: both runs were still rearranging after 6,000 s and froze during a further 12,000 s.
 
-The eight patterns known at the paper's value come from ten starts and two rounds of perturbation. The other values had two starts each. The comparison across the sweep is therefore the count from the same two starts, in the last column.
+The eight patterns known in this tissue at the paper's value come from ten starts and two rounds of perturbation. The other values had two starts each. The comparison across the sweep is therefore the count from the same two starts, in the last column.
 
 With the ionic coupling (gap junction surface area) ten times weaker than the paper's, the two starts still reached two patterns, 36.6 mV apart. Ten times stronger, our runs stopped with an `IndexError` during initialisation (BETSE 1.5.0), so that value has no result.
 
@@ -220,26 +238,26 @@ The patterns have nearly the same mean voltage and different shapes. A noisy cop
 
 Persistent homology is the better summary statistic only where cell identities are unavailable. Where they are known, the per-cell comparison is right every time at every noise level tested.
 
-## What the six studies show together
+## What the studies show together
 
 The plan's four open questions have these answers, for this model.
 
-1. **Does simulated tissue show more than one stable voltage pattern under the same parameters?** Yes for the gene-network tissue: at least eight. No for the 2016 configuration, and no for it with Kir2.1 and a Na⁺ leak added.
+1. **Does simulated tissue show more than one stable voltage pattern under the same parameters?** Yes for the gene-network tissue: at least eight in the November world and nine in the September one. No for the 2016 configuration, and no for it with Kir2.1 and a Na⁺ leak added.
 2. **How large a disturbance does each pattern survive?** All six patterns tested survive random Anion disturbances of up to 16 mV. Erasing the depolarised region (18 to 20 mV) is survived by A, B and C and not by D, E and F. Direction matters more than size.
 3. **Does the number of patterns change with gap-junction coupling?** Yes, with the Anion's: the paper's value sits in a window between no pattern and a single one.
 4. **Can persistent homology tell the patterns apart better than the mean voltage?** Yes in a band of moderate noise, which is narrower with more patterns and depends on the grid. Not at 10 mV and above.
 
-The two-pattern result has been found twice: in the September world of 246 cells and the November world of 254, from the same two starting conditions. That is the only replication across tissue instances. Everything from the third pattern onward is from the November world alone.
+Two results have been found in both tissue instances, the September world of 246 cells and the November world of 254: patterns A and B from the same two starting conditions, and many further patterns from random starts. The perturbation, sweep and topology results are from the November world alone. The two worlds differ in the random placement of their cells and share their shape and parameters.
 
-In the operational sense used here, an attractor is a state that is reached from more than one start, settles by the criterion, and returns after displacement. A and B meet all three. C, D, E and F were each reached from one start and meet the other two. D2 and E2 were each reached once (E2 from two runs of one pattern), held for 6,000 s, and have not been perturbed.
+In the operational sense used here, an attractor is a state that is reached from more than one start, settles by the criterion, and returns after displacement. A and B meet all three. C, D, E and F were each reached from one start and meet the other two. D2 and E2 were each reached once (E2 from two runs of one pattern), held for 6,000 s, and have not been perturbed. Of the seven new patterns of the September world, new1, new3 and new6 were reached from more than one start and the other four from one each. All settled; none has been perturbed.
 
 ## Limits
 
 - **Simulation only.** The patterns are properties of a published BETSE model. Nothing here is evidence about real tissue.
 - **One geometry, one parameter set.** One tissue shape at half the paper's size, and the paper's parameters apart from the two swept. How general the behaviour is has not been tested.
-- **A deterministic simulator.** Replicate noise is exactly zero, so an exact repeat tests reproducibility of the software and nothing more. The replication that carries weight is across starts and seeds, and those counts are small: four seeds per correlation length, two starts per coupling value, one or two seeds per noise level.
-- **The pattern count is a lower bound.** It grew with every study that looked. Random starts found three new patterns in four coarse tries.
-- **Basins are barely mapped.** The boundary is located only along the line from A to B, and only to between 25 % and 50 %. Nothing is known about the basin sizes of C to F, D2 or E2.
+- **A deterministic simulator.** Replicate noise is exactly zero, so an exact repeat tests reproducibility of the software and nothing more. The replication that carries weight is across starts and seeds, and those counts are small: four seeds per correlation length in November and twelve in December, two starts per coupling value, one or two seeds per noise level.
+- **The pattern count is a lower bound.** It grew with every study that looked. Of the eight patterns that 24 random starts reached in the September world, four were seen only once.
+- **Basins are barely mapped.** The boundary is located only along the line from A to B, and only to between 25 % and 50 %. Nothing is known about the basin sizes of C to F, D2 or E2. The December shares say how often one mixture of random starts reaches each pattern, which is not a basin size.
 - **Not every run settled.** The convergence and channel runs stopped short of the criterion, and so did two basin runs and four returning perturbation runs (0.01 to 0.14 mV left). The study pages give the distance left in each case.
 - **Topology depends on the discretisation.** The tissue is a diagonal strip, so 77 % of the grid points are nearest-cell fill, and the diagrams change with the grid size. One noise model was used. The two-pattern comparison at 2 mV is not resolved by 80 draws.
 - **The Anion fields are not in the repository.** The committed traces hold voltages. The saved BETSE states that the perturbations were applied to are not in it either, so the perturbed runs can be checked from their voltages and repeated only by re-running the settling.
@@ -249,22 +267,24 @@ In the operational sense used here, an attractor is a state that is reached from
 | To check | Run | Needs |
 |---|---|---|
 | That each study's end states match the committed run traces | `python studies/write_end_states.py --check` | numpy |
+| The second-tissue basin results | `python studies/basins_second_tissue/analyze.py --packed data/raw/betse_grn_2026-12` | Mneme |
 | The figures in this report | `python studies/report_figures.py` | numpy, matplotlib |
 | The topology numbers | `python studies/topology/compare_statistics.py --end-states studies/basins/end_states.csv` | Mneme with GUDHI and POT |
-| The runs themselves | Each study's README, under "Reproducing" | BETSE 1.5.0; about one to five hours per run on one core |
+| The runs themselves | Each study's README, under "Reproducing" | BETSE 1.5.0; about half an hour to five hours per run on one core |
 
-The per-cell voltage trace of every gene-network run is in `data/raw/betse_grn_2026-09/` (14 files) and `data/raw/betse_grn_2026-11/` (79 files) as gzipped CSV. The convergence and channel runs are summarised in their `results.json` files; their raw output is not in the repository.
+The per-cell voltage trace of every gene-network run is in `data/raw/betse_grn_2026-09/` (14 files), `data/raw/betse_grn_2026-11/` (79 files) and `data/raw/betse_grn_2026-12/` (29 files) as gzipped CSV. The convergence and channel runs are summarised in their `results.json` files; their raw output is not in the repository.
 
 For this report, the pattern distances, cell counts, voltage levels, return times and run outcomes were recomputed from the packed traces, and the accuracy of the mean-voltage statistic was replayed from the study's seed. All agreed with the study pages. One figure there was corrected (a start spread of 20.2 mV, printed as 20.3), and the exact expected accuracy of the mean-voltage statistic was added to the topology study.
 
-**Provenance.** The September runs were made on a Windows workstation and the November runs in a Linux container. The studies were designed, run and written up with AI assistance (Claude Code), under the rules for claims in the [scope document](SCOPE.md).
+**Provenance.** The September and December runs were made on a Windows workstation and the November runs in a Linux container. The studies were designed, run and written up with AI assistance (Claude Code), under the rules for claims in the [scope document](SCOPE.md).
 
 ## Open ends
 
 These are the gaps the studies themselves name. None is scheduled.
 
-- More random starts at the paper's parameters, enough to estimate how often each pattern is reached.
+- Perturbation of the seven new patterns of the September world.
+- Whether the spatial scale of a start affects which pattern it reaches, with enough starts to find a moderate effect.
 - Perturbation of D2 and E2, and erasure at fractions between 50 % and 100 % for D and F.
 - A finer sweep of the Anion's coupling between 5e-15 and 1.5e-13, with more than two starts per value.
-- A second geometry, and a second seeded world taken past the two-pattern result.
+- A second geometry.
 - For topology: the grid size at which the diagrams converge, spatially correlated noise, and whether smoothing does what a finer grid does.

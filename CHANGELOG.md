@@ -9,6 +9,20 @@ All notable changes to this project will be documented in this file.
   - Outreach notes are removed from `docs/DATA_ACQUISITION_PLAN.md` and
     `project_plan.md`. Where a BETSE run gave no result, the study pages
     describe it in terms of our settings. No result changed.
+  - ### Added (2026-12-23)
+  - `studies/basins_second_tissue/`: 24 random Anion starts on the 246-cell
+    September tissue, with the design and counting rules committed before
+    any run. The starts reached eight stable patterns, seven of them new, so
+    the many patterns are not peculiar to the November tissue. The new
+    patterns have not been perturbed. Voltage traces in
+    `data/raw/betse_grn_2026-12/`.
+  - ### Fixed (2026-12-23)
+  - `studies/basins/RESULTS.md` said a start's spatial scale decides whether
+    it reaches a new pattern. That rested on eight starts (Fisher exact
+    p = 0.14) and did not repeat on the second tissue (10 of 12 fine and 8
+    of 12 coarse starts left A and B, p = 0.64). The page,
+    `docs/STUDIES_REPORT.md`, `docs/studies.md` and `project_plan.md` are
+    corrected. No measurement changed.
 
 - 0.2.0 (2026-12-05)
   - First tagged release. The version had been 0.1.0 since the first commit,
