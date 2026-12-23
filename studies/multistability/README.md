@@ -15,7 +15,7 @@ The [convergence study](../convergence/README.md) found one stable state in the 
 | Changed from the paper | The tissue cut in the simulation phase is disabled, so the runs are undisturbed |
 | Duration | 500 s initialisation plus 6,000 s simulation, sampled every 30 s, fast solver, time step 0.01 s |
 
-Two starting conditions were tried and dropped: a radial gradient fails inside BETSE 1.5.0 with an array-shape error, and a reversed x gradient (negative slope) is numerically unstable.
+Two starting conditions were tried and dropped: a radial gradient stopped with an array-shape error in our setup (BETSE 1.5.0), and a reversed x gradient (negative slope) was numerically unstable at our time step.
 
 ## Method VGC: voltage-gated channels
 

@@ -74,7 +74,7 @@ The original runs cannot stand in for this. They differ in cell count and in a f
 
 **Second perturbation round (2026-11-06 to 07):** patterns C to F all survive random Anion disturbances of up to 16 mV. Erasing the depolarised region separates them: A, B and C regrow it; D and E move to neighbouring new patterns (D2, E2); F falls into A. Eight stable patterns are now known under the one parameter set.
 
-**Sweep (2026-11-05 to 07), step 3.4:** [studies/sweep](studies/sweep/RESULTS.md). The Anion's gap-junction diffusion constant Dgj decides the pattern count: at a tenth of the paper's value both starts stay uniform; at three times it both reach the same single pattern; at the paper's value there are at least eight; at 2e-14 there are two, shallow ones, reached slowly. A tenfold weaker ionic coupling kept two patterns. The tenfold stronger one crashed BETSE.
+**Sweep (2026-11-05 to 07), step 3.4:** [studies/sweep](studies/sweep/RESULTS.md). The Anion's gap-junction diffusion constant Dgj decides the pattern count: at a tenth of the paper's value both starts stay uniform; at three times it both reach the same single pattern; at the paper's value there are at least eight; at 2e-14 there are two, shallow ones, reached slowly. A tenfold weaker ionic coupling kept two patterns. The tenfold stronger one is outside the range we could run.
 
 ## Deferred
 
@@ -82,7 +82,6 @@ The original runs cannot stand in for this. They differ in cell count and in a f
 |---|---|
 | JOSS submission | Dropped for now (decision of 2026-12-05). The notes on JOSS's January 2026 criteria, and where Mneme stood against them, are in git history (this file before 2026-12-05). |
 | Self-collected ECG (AD8232) | Whether healthy heart rate is chaotic is a contested question that better data has not settled. Recordings would also be too short for the surrogate test. |
-| Outreach to labs | Waits for a result that holds up. |
 | Theory development | Waits for stage 4. |
 | Coverage target | Replaced by the rule that core components are tested against known answers. |
 

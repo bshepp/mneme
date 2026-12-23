@@ -21,7 +21,7 @@ This is steps 1 to 3 of the [multistability protocol](../../docs/MULTISTABILITY_
 
 - **Protein is held fixed.** The two published configurations differ in internal protein (10 against 80 mmol/L). Protein cannot cross the membrane, so that difference changes the system, not only its starting point. Runs that differ in it are expected to end in different states.
 - **Lattice disorder is zero.** BETSE ties starting ion concentrations to the seeded world, so each run is seeded separately. With disorder at zero the seeds are identical, which `analyze.py` checks.
-- **Coupling is 1e-9, not BETSE's default of 5e-8.** The default was numerically unstable at this time step. 1e-9 was the strongest value tested that stayed stable.
+- **Coupling is 1e-9, not BETSE's default of 5e-8.** The default was numerically unstable at the time step we chose. 1e-9 was the strongest value tested that stayed stable.
 
 ## Criteria
 
