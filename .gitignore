@@ -35,6 +35,7 @@ win_venv/
 !/data/raw/physionet/
 !/data/raw/betse_grn_2026-11/
 !/data/raw/betse_grn_2026-09/
+!/data/raw/betse_grn_2026-12/
 
 # BETSE simulation output (large, regeneratable)
 **/RESULTS/

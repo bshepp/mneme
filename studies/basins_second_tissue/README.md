@@ -1,6 +1,6 @@
 # Second-tissue basin study: 24 random starts
 
-**Status:** design, written before any run of this study was started. No results yet.
+**Status:** run on 2026-12-23; the outcome is in [RESULTS.md](RESULTS.md). This page is the design, written and committed before any run was started (commit `46c5c86`). Only this line and the last section have changed since.
 
 [studies/basins](../basins/RESULTS.md) started one tissue from eight random Anion fields and reached six patterns. That left two gaps, both named in the [studies report](../../docs/STUDIES_REPORT.md): eight starts are fewer than the 20 the [protocol](../../docs/MULTISTABILITY_PROTOCOL.md) asks for, and every pattern beyond the first two was seen in one tissue only. This study runs 24 random starts on the other tissue, the 246-cell world of [studies/multistability](../multistability/RESULTS.md), where only patterns A and B are known.
 
@@ -77,6 +77,12 @@ python ../analyze.py .                          # names the runs that need exten
 python ../make_configs.py extend <run> ...      # writes extend_runs.txt
 python ../make_queue.py . --phase sim && bash ../../run_queue.sh queue.txt . 8
 python ../analyze.py . --out ../results.json
+```
+
+To check the result without BETSE, from the repository root:
+
+```bash
+python studies/basins_second_tissue/analyze.py --packed data/raw/betse_grn_2026-12
 ```
 
 After a power cut or a reboot, run the `make_queue.py` line again. It leaves out finished runs and queues the rest. A run that was cut off starts over.

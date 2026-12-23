@@ -4,6 +4,7 @@ The November basin runs were analysed by a different script
 (studies/basins/analyze.py). Its published outcome is the known answer here.
 """
 import importlib.util
+import json
 from pathlib import Path
 
 import numpy as np
@@ -53,6 +54,20 @@ def test_november_fine_against_coarse(november):
     assert november["fisher_p"] == pytest.approx(0.4)
     # Four of the six settled starts are the only one to reach their pattern.
     assert november["chance_next_start_is_unseen"] == pytest.approx(4 / 6)
+
+
+def test_committed_results_match_the_packed_traces():
+    december = ROOT / "data" / "raw" / "betse_grn_2026-12"
+    refs = {k: analyze.load_packed(analyze.SEPTEMBER / f"{f}.csv.gz")[0][-1]
+            for k, f in analyze.REFERENCES.items()}
+    got = analyze.analyse(analyze.find_runs(december, "basin2_", packed=True), refs,
+                          analyze.load_xy(december))
+    want = json.loads((STUDY / "results.json").read_text(encoding="utf-8"))
+    assert got["counts"] == want["counts"] == {"settled": 24, "unsettled": 0, "incomplete": 0}
+    assert {n: r["state"] for n, r in got["runs"].items()} == {
+        n: r["state"] for n, r in want["runs"].items()}
+    assert got["fisher_p"] == pytest.approx(want["fisher_p"])
+    assert got["smallest_between_mV"] == pytest.approx(want["smallest_between_mV"], abs=1e-3)
 
 
 def _settled(end, n=199):
