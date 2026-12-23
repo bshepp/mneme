@@ -16,7 +16,7 @@
         <link rel="prev" href="../">
       
       
-        <link rel="next" href="../../sweep/">
+        <link rel="next" href="../../basins_second_tissue/">
       
       
         
@@ -1290,7 +1290,7 @@
   <span class="md-ellipsis">
     
   
-    Sweep
+    Second-Tissue Basins
   
 
     
@@ -1303,6 +1303,121 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Second-Tissue Basins
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basins_second_tissue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basins_second_tissue/RESULTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sweep
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1395,10 +1510,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_8" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_9" >
         
           
-          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
             
   
   
@@ -1416,8 +1531,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2903,6 +3018,7 @@
 
 <h1 id="basin-mapping-results">Basin mapping: results<a class="headerlink" href="#basin-mapping-results" title="Permanent link">&para;</a></h1>
 <p><strong>Run:</strong> 2026-11-05, BETSE 1.5.0, same seeded world and parameters as <a href="../../perturbation/RESULTS/">studies/perturbation</a> (254 cells). <strong>Numbers:</strong> <code>results.json</code>, from <code>analyze.py</code>. <strong>Design:</strong> <a href="../">README.md</a>.</p>
+<p><strong>Correction (2026-12-23):</strong> this page first read the difference between fine and coarse starts as an effect of the start's spatial scale. Four starts of each kind do not support that (Fisher exact p = 0.14), and 24 starts on a second tissue did not repeat it (<a href="../../basins_second_tissue/RESULTS/">studies/basins_second_tissue</a>). The passages below are reworded. No measurement changed.</p>
 <h2 id="findings-in-one-table">Findings in one table<a class="headerlink" href="#findings-in-one-table" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3074,13 +3190,13 @@
 </tr>
 </tbody>
 </table>
-<p>A start with structure finer than the pattern's own regions (about five cells across) was smoothed away and the tissue chose A or B, the two patterns the earlier gradient and near-uniform starts also reached. A start with structure on the pattern's own scale left its imprint: three of four coarse starts settled into patterns that match none seen before. The relaxation times of the coarse starts (220 to 620 s) were no longer than the fine ones (about 400 s), so the new patterns were reached as directly as A and B.</p>
+<p>In this tissue the four fine starts ended in A or B, the two patterns the earlier gradient and near-uniform starts also reached, and three of the four coarse starts settled into patterns that match none seen before. That is a hint of an effect of scale, not evidence for one: a split this uneven has a probability of 0.14 if scale does nothing. On the second tissue the same four fine images ended outside A and B three times in four. The relaxation times of the coarse starts (220 to 620 s) were no longer than the fine ones (about 400 s), so the new patterns were reached as directly as A and B.</p>
 <h2 id="what-this-does-and-does-not-show">What this does and does not show<a class="headerlink" href="#what-this-does-and-does-not-show" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>The tissue has many stable voltage patterns under one parameter set</strong>, at least six, and the random starts found three in four tries, so the count is not close to exhausted. Every pattern found is reached by relaxation and, where tested (A, B, C), survives displacement.</li>
-<li><strong>Which pattern a start reaches depends on its spatial scale as well as its direction.</strong> This is a finer statement of the earlier one that history decides the pattern.</li>
+<li><strong>Which pattern the tissue reaches depends on the start</strong>, as in the earlier studies. Whether the start's spatial scale matters is unresolved: the difference seen here did not repeat on the second tissue (10 of 12 fine and 8 of 12 coarse starts ended outside A and B, p = 0.64).</li>
 <li><strong>Baselines.</strong> Replicate noise is 0 mV in this deterministic model; the smallest distance between any two of the six patterns is 24.6 mV; the largest remaining drift of any settled run is 0.011 mV. The two unsettled runs (25 µm, seeds 3 and 4) were 0.63 and 0.22 mV from B and approaching it; B's own slow relaxation (τ about 1,400 s) is the reason, as in the perturbation study.</li>
-<li><strong>Not shown:</strong> the basin sizes of D, E and F, their stability under perturbation, whether any natural (gradient-like) start reaches them, or anything about a different tissue, geometry or parameter set. Four seeds per correlation length is enough to show the effect of scale, not to estimate how often each pattern is reached.</li>
+<li><strong>Not shown:</strong> the basin sizes of D, E and F, their stability under perturbation, whether any natural (gradient-like) start reaches them, or anything about a different tissue, geometry or parameter set. Four seeds per correlation length are too few to show an effect of scale or to estimate how often each pattern is reached. <a href="../../basins_second_tissue/RESULTS/">studies/basins_second_tissue</a> takes up both on a different tissue.</li>
 </ul>
 
 
