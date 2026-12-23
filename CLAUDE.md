@@ -91,6 +91,7 @@ studies/convergence/       # BETSE convergence study: configs, runner, analysis,
 studies/multistability/    # gene-network and channel studies: configs, results
 studies/perturbation/      # perturbation study (protocol step 4) on the gene-network patterns
 studies/basins/            # random Anion starts on the gene-network tissue
+studies/basins_second_tissue/ # 24 random starts on the September tissue: design and scripts, no results yet
 studies/sweep/             # coupling sweep (protocol step 5)
 studies/topology/          # persistent homology vs mean voltage on the two patterns
 studies/grn_common.py      # shared GRN config setup; grn_endstates.py: shared end-state analysis
