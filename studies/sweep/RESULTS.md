@@ -21,9 +21,9 @@ The number of stable patterns changes with the Anion's coupling, and in both dir
 |---|---|---|---|---|
 | 1e-9 (nearly closed) | pattern H: 77 depolarised cells at −38.1 mV, the rest at −67.2 mV | pattern I: 79 depolarised cells at −36.8 mV, the rest at −67.2 mV | **2**, 36.6 mV apart | yes, both; no movement at all over the final 4,500 s |
 | **1e-8 (paper)** | A | B | ≥ 8 | yes | |
-| 1e-7 (very open) | **BETSE failed**: `IndexError: list index out of range` during the init | the same failure | — | — |
+| 1e-7 (very open) | no result: the init stopped with `IndexError: list index out of range` | no result, same error | — | — |
 
-With the ionic coupling ten times weaker the two starts still reach two distinct patterns, each with a wider voltage range (29 mV between the two levels, against 19 mV at the paper's value) and frozen: the convergence rate reached exactly zero. The open-junction value could not be run; BETSE 1.5.0 exits with an index error in both runs. The failure is BETSE's, not a simulation outcome, and is left as is.
+With the ionic coupling ten times weaker the two starts still reach two distinct patterns, each with a wider voltage range (29 mV between the two levels, against 19 mV at the paper's value) and frozen: the convergence rate reached exactly zero. The open-junction value gave no result: with our settings both runs stopped with an index error during the init (BETSE 1.5.0). That is not a simulation outcome and says nothing about the tissue.
 
 ## What this does and does not show
 

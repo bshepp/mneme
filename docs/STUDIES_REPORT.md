@@ -194,7 +194,7 @@ With the Anion ten times less mobile, both starts end in the uniform state, whic
 
 The eight patterns known at the paper's value come from ten starts and two rounds of perturbation. The other values had two starts each. The comparison across the sweep is therefore the count from the same two starts, in the last column.
 
-With the ionic coupling (gap junction surface area) ten times weaker than the paper's, the two starts still reached two patterns, 36.6 mV apart. Ten times stronger, BETSE 1.5.0 exits with an `IndexError` during initialisation, so that value has no result.
+With the ionic coupling (gap junction surface area) ten times weaker than the paper's, the two starts still reached two patterns, 36.6 mV apart. Ten times stronger, our runs stopped with an `IndexError` during initialisation (BETSE 1.5.0), so that value has no result.
 
 ### 7. Persistent homology against the mean voltage
 

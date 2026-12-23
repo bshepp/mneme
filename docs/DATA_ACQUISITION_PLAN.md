@@ -8,7 +8,7 @@
 >
 > See [Scope and Support Status](SCOPE.md) and [Lyapunov Operating Range](LYAPUNOV_OPERATING_RANGE.md).
 
-A comprehensive plan for acquiring and analyzing bioelectric time series data to validate Mneme's analysis capabilities before approaching academic collaborators.
+A comprehensive plan for acquiring and analyzing bioelectric time series data to validate Mneme's analysis capabilities.
 
 ---
 
@@ -238,25 +238,6 @@ record = wfdb.rdrecord('16265', pn_dir='nsrdb', sampto=100000)
 
 ---
 
-## Part 6: What This Proves to Academics
-
-When you approach the Levin Lab or other researchers, you can say:
-
-> "I've built a Lyapunov spectrum analysis pipeline and validated it on:
-> - PhysioNet ECG data (HRV chaos matches literature)
-> - Sleep EEG data (state transitions detected)
-> - My own bioelectric recordings
-> 
-> I'd like to apply these same methods to planarian bioelectric data to characterize attractor dynamics during regeneration."
-
-This demonstrates:
-1. **Working tools** - not just theory
-2. **Validation** - results match known literature
-3. **Personal investment** - you've recorded your own data
-4. **Clear application** - specific hypothesis for their data
-
----
-
 ## Appendix: Python Code for Multi-Dataset Analysis
 
 ```python
@@ -311,5 +292,5 @@ for record_name, db_name, description in DATASETS:
 | **Personal** | Arduino ECG | $50 | 1 week | Hands-on experience |
 | **Advanced** | Muse/OpenBCI | $250-500 | 2 weeks | Publication-ready data |
 
-**Recommended path:** Start with PhysioNet (free), then Arduino ECG ($50), then approach academics with validated results.
+**Recommended path:** Start with PhysioNet (free), then Arduino ECG ($50).
 
