@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- Unreleased
+  - `review_artifacts/2026-09-26/CRITICAL_REVIEW.md`: the September 2026
+    review behind the withdrawals is now in the repository, with a note on
+    what has been fixed since.
+  - Outreach notes are removed from `docs/DATA_ACQUISITION_PLAN.md` and
+    `project_plan.md`. Where a BETSE run gave no result, the study pages
+    describe it in terms of our settings. No result changed.
+
 - 0.2.0 (2026-12-05)
   - First tagged release. The version had been 0.1.0 since the first commit,
     through the period of the withdrawn results; 0.2.0 marks the corrected
@@ -45,7 +53,7 @@ All notable changes to this project will be documented in this file.
     Both patterns returned, to within 0.01 mV, from eleven displacements of
     up to 20 mV (Anion erasure, multiplicative Anion noise); displacement
     along the line between them flips the pattern, and the midpoint is a
-    third stable state. BETSE's scheduled interventions do nothing under the
+    third stable state. BETSE's scheduled interventions do not act on the
     fast solver, so the saved state is displaced directly.
   - `studies/topology/`: persistent homology against the mean voltage for
     telling the two patterns apart under noise. Topology wins at 5 mV (first
@@ -57,7 +65,8 @@ All notable changes to this project will be documented in this file.
   - `studies/sweep/` (protocol step 5): the pattern count depends on the
     Anion's gap-junction diffusion constant (none at a tenth of the paper's
     value, one at three times it); ionic coupling a tenth of the paper's
-    kept two patterns; ten times the paper's crashes BETSE.
+    kept two patterns; ten times the paper's is
+    outside the range we could run.
   - `end_states.csv` in both: the final per-cell voltages of every end state.
   - `data/raw/betse_grn_2026-11/`: the full per-cell voltage trace of every
     study run as gzipped CSV (79 files, 5 MB), with `studies/pack_runs.py`.

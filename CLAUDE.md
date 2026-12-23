@@ -167,7 +167,7 @@ Read [docs/LYAPUNOV_OPERATING_RANGE.md](docs/LYAPUNOV_OPERATING_RANGE.md) first.
 
 - The scripts in `scripts/` have not been re-run since the fixes. They compute λ₁ on multi-dimensional trajectories while testing only the first column, and they still save the exploratory spectrum and D_KY.
 - The BETSE runs on hand are 119 to 635 frames and are relaxations toward rest. They are outside the operating range of the Lyapunov tools.
-- BETSE's default gap-junction coupling is numerically unstable at a time step of 0.01 s. The convergence study used a coupling 50 times weaker. In the 2018 patterns configuration a gap junction surface area of 1e-7 makes BETSE 1.5.0 exit with an `IndexError` during the init.
+- At our time step of 0.01 s, BETSE's default gap-junction coupling is numerically unstable. The convergence study used a coupling 50 times weaker. In the 2018 patterns configuration a gap junction surface area of 1e-7 stops with an `IndexError` during the init (BETSE 1.5.0).
 - BETSE's scheduled interventions ("change K mem" and the like) have no effect under the fast solver, which fixes the leak conductance when a phase starts. The perturbation study edits the saved state instead.
 - Import order warning: import juliacall before torch to avoid a potential segfault. On Windows, PySR prints "access violation" traces during tests that still pass.
 - `mypy` runs in CI but cannot fail it.
