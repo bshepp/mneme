@@ -121,3 +121,10 @@ def test_queue_skips_finished_runs_and_requeues_cut_off_ones(tmp_path):
     assert (tmp_path / "queue.txt").read_text() == "cut|init,plot init|1\nfresh|init,plot init|1\n"
     assert (tmp_path / "logs" / "done.out").exists()
     assert not (tmp_path / "logs" / "cut.out").exists()
+
+
+def test_queue_takes_another_run_list(tmp_path):
+    (tmp_path / "logs").mkdir()
+    (tmp_path / "pert2_runs.txt").write_text("pert2_A_ctrl\n")
+    make_queue.main([str(tmp_path), "--phase", "sim", "--list", "pert2_runs.txt"])
+    assert (tmp_path / "queue.txt").read_text() == "pert2_A_ctrl|sim,plot sim|1\n"

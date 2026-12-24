@@ -1,6 +1,6 @@
 # Second-tissue perturbation study: do the nine patterns survive a disturbance?
 
-**Status:** design, written before any run of this study. No scripts and no results yet.
+**Status:** design, written before any run of this study. The scripts are written and tested; there are no results yet.
 
 [studies/basins_second_tissue](../basins_second_tissue/RESULTS.md) found nine settled voltage patterns in the 246-cell September tissue: A, B and seven new ones. None has been disturbed in this tissue. In the November tissue, all six patterns tested came back from random disturbance, and three of them did not come back after their depolarised region was erased ([studies/perturbation](../perturbation/RESULTS.md)). This study applies the same disturbances to all nine patterns here.
 
@@ -63,7 +63,7 @@ The saved states are not in the repository. The end-state voltages they must mat
 Fixed before the runs.
 
 1. **Complete.** A run counts only if its export holds all 199 frames. One that is cut off is run again from the same input.
-2. **Settled.** Rate below 1e-4 mV/s over the final 20 samples and estimated remaining drift below 0.1 mV, as in every earlier study.
+2. **Settled.** Rate below 1e-4 mV/s over the final 20 samples and estimated remaining drift below 0.1 mV, as in every earlier study. A run also counts as settled when it meets the rate limit and no cell moved by 0.01 mV or more over its final half. *(Second sentence added 2026-12-23, before any run; see below.)*
 3. **Reference.** Each pattern's reference is the last frame of its source run in the committed traces.
 4. **Outcome,** by the largest per-cell difference at the end, against a threshold of 1.0 mV:
 
@@ -78,6 +78,8 @@ Fixed before the runs.
 5. **Control first.** If a pattern's `ctrl` run does not return, its other runs are reported but not interpreted.
 6. **Clear grouping.** If the smallest gap between two states is under 5 mV, that is reported as unclear, with the gap.
 7. **All 54 are reported.** No run, seed or strength is added after seeing the results.
+
+**Why rule 2 has a second sentence.** The remaining drift comes from a decay fitted to the last movements of a run. In a run that has stopped, those movements are rounding, and the fit can return an endless decay. The test against November's traces showed this: `pert_E_ctrl`, published as settled from the full-precision export, came out unsettled from the committed trace, which is rounded to 0.0001 mV. The `ctrl` runs here start from settled states, so they are the most exposed. After a final half of 3,000 s with less than 0.01 mV of movement, more than 0.1 mV can remain only if the time constant exceeds 31,000 s; the slowest seen so far is 1,431 s. With this sentence, all November perturbation runs are judged from the committed traces as they were published.
 
 The return time is the first time after which a run stays within the threshold of its own pattern. The size of a disturbance is reported as the change in Anion and as the largest per-cell voltage difference from the reference at the first frame.
 
@@ -111,8 +113,8 @@ The return time is the first time after which a run stays within the threshold o
 | Step | Status |
 |---|---|
 | All nine saved states load in the BETSE 1.5.0 install to be used, and their voltages match the committed traces | Checked 2026-12-23: within 0.001 mV for all nine |
-| `make_configs.py`: writes the 54 changed states and configs | To write |
-| `analyze.py`: applies the rules above | To write, with a test that it reproduces the published outcomes of November's second round from the committed traces |
-| Short trial: a saved state written back unchanged, and one changed, each run for a few minutes | To do. Not part of the study |
+| `design.py`, `make_configs.py`: the set of runs, the 54 changed states and their configs | Written 2026-12-23. The noise fields reproduce the published size of November's |
+| `analyze.py`: applies the rules above | Written 2026-12-23. `tests/test_perturbation_second_tissue.py` checks that it reproduces the 24 outcomes, return times and displacements of November's second round from the committed traces. Three of the 24 were published as returned without having settled; under the rules here they count as unresolved |
+| Short trial, 600 s each, not part of the study | Done 2026-12-23. B written back unchanged stayed within 0.09 mV of its reference. A under `noise_s1p0_r1` started 20.6 mV away and was 7.2 mV away and closing at the end |
 
 **Cost, estimated from the December runs** (6,000 s in about 33 minutes, six at a time at low priority): about 5 hours for the 54 runs, plus about half an hour for every six extensions. The saved states need about 3.5 GB of disk, outside the repository.
