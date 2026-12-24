@@ -65,5 +65,5 @@ So the November account, that fine starts are smoothed away and the tissue falls
 - **Many stable patterns under one parameter set is not peculiar to the November tissue.** It now holds in two seeded worlds that differ in the random placement of their cells.
 - **The count is a lower bound.** Four of the eight patterns were seen once, which is what gives the 0.17 above. A pattern never seen, B among them, could still be reached by up to 14 % of such starts.
 - **Reached from more than one start:** A, new1, new3 and new6. The others rest on one start each.
-- **Not shown: that the new patterns survive a disturbance.** None was perturbed. They are settled end states, which is less than the November study showed for C to F.
+- **Not shown here: that the new patterns survive a disturbance.** None was perturbed in this study. [studies/perturbation_second_tissue](../perturbation_second_tissue/RESULTS.md) did that next.
 - **Not shown: anything about another geometry or parameter set, or about real tissue.** Both worlds share their shape and parameters. The patterns of the two tissues were not matched to each other, because their cells differ.

@@ -224,6 +224,25 @@ def test_november_settling_is_unchanged_otherwise():
         assert analyze.settling(v, t)[0] == want["settled"], n
 
 
+def test_committed_results_match_the_packed_traces():
+    folder = ROOT / "data" / "raw" / "betse_grn_2026-12_perturbation"
+    runs = {**analyze.find_runs(folder, "pert2_", packed=True),
+            **analyze.find_runs(folder, "cont_pert2_", packed=True)}
+    got = analyze.analyse(runs, analyze.study_references(), analyze.load_xy(folder),
+                          starts=analyze.study_starts())
+    want = json.loads((STUDY / "results.json").read_text(encoding="utf-8"))
+    for key in ("outcome", "state", "return_time_s"):
+        assert {n: r.get(key) for n, r in got["runs"].items()} == {
+            n: r.get(key) for n, r in want["runs"].items()}
+    assert [(got[k]["returned"], got[k]["of"]) for k in ("noise", "erase_f50", "erase_f100")] == [
+        (26, 27), (9, 9), (5, 8)]
+    assert got["left"] == want["left"] == {
+        "pert2_new1_erase_f100": "new4", "pert2_new2_erase_f100": "new6",
+        "pert2_new5_erase_f100": "A", "pert2_new5_noise_s1p0_r1": "A"}
+    assert got["erase_f100"]["chance"]["p_at_least_observed"] == pytest.approx(0.0002, abs=5e-5)
+    assert got["erase_f100"]["chance"]["p_with_shares_at_upper_limit"] == pytest.approx(0.044, abs=5e-4)
+
+
 def test_different_cells_are_refused():
     v, t, _ = _run(REFS["A"], REFS["A"])["sim"]
     with pytest.raises(ValueError, match="cells differ"):

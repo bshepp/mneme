@@ -75,6 +75,7 @@ nav:
   - Studies:
     - Overview: studies.md
     - Report: STUDIES_REPORT.md
+    - Related Work: RELATED_WORK.md
     - Convergence:
       - Design: studies/convergence/README.md
       - Results: studies/convergence/RESULTS.md
@@ -90,6 +91,9 @@ nav:
     - Second-Tissue Basins:
       - Design: studies/basins_second_tissue/README.md
       - Results: studies/basins_second_tissue/RESULTS.md
+    - Second-Tissue Perturbation:
+      - Design: studies/perturbation_second_tissue/README.md
+      - Results: studies/perturbation_second_tissue/RESULTS.md
     - Sweep:
       - Design: studies/sweep/README.md
       - Results: studies/sweep/RESULTS.md

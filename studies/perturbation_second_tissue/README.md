@@ -1,6 +1,6 @@
 # Second-tissue perturbation study: do the nine patterns survive a disturbance?
 
-**Status:** design, written before any run of this study. The scripts are written and tested; there are no results yet.
+**Status:** done, see [RESULTS.md](RESULTS.md). This page is the design, written before any run of this study; the table at the end says what was added before the runs.
 
 [studies/basins_second_tissue](../basins_second_tissue/RESULTS.md) found nine settled voltage patterns in the 246-cell September tissue: A, B and seven new ones. None has been disturbed in this tissue. In the November tissue, all six patterns tested came back from random disturbance, and three of them did not come back after their depolarised region was erased ([studies/perturbation](../perturbation/RESULTS.md)). This study applies the same disturbances to all nine patterns here.
 
