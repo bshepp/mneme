@@ -126,8 +126,8 @@ def analyse(runs: dict, refs: dict, xy: np.ndarray, *, starts: dict | None = Non
         v, t, _ = runs[name]["sim"]
         cont = runs.get(f"cont_{name}", {}).get("sim")
         rows[name], end = judge(own, v, t, cont, refs, frames, phase_s)
-        rows[name].update(label=label, kind=KINDS[label],
-                          **(changes or {}).get(own, {}).get("runs", {}).get(name, {}))
+        size = (changes or {}).get(own, {}).get("runs", {}).get(name, {})
+        rows[name].update({**size, "label": label, "kind": KINDS[label]})
         if end is not None and rows[name]["settled"]:
             ends[name] = end
 

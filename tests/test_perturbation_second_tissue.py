@@ -162,6 +162,14 @@ def test_everything_returning():
     assert r["left"] == {} and r["needs_extension"] == []
 
 
+def test_the_size_of_each_change_is_carried_over():
+    runs = {f"pert2_{k}_ctrl": _run(r + 5, r) for k, r in REFS.items()}
+    size = dict(kind="ctrl", parameter=None, anion_max_relative_change=0.0)      # as make_configs.py writes it
+    r = analyze.analyse(runs, REFS, np.zeros((9, 2)), changes={"A": {"runs": {"pert2_A_ctrl": size}}})
+    assert r["runs"]["pert2_A_ctrl"]["anion_max_relative_change"] == 0.0
+    assert r["runs"]["pert2_A_ctrl"]["kind"] == "ctrl"
+
+
 def test_a_perfect_split_and_the_naming_of_new_patterns():
     once = ("new2", "new4", "new5", "new7")
     r = _study(**{f"pert2_{k}_erase_f100": _run(REFS[k], ELSEWHERE) for k in once})
