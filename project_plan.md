@@ -84,6 +84,8 @@ The original runs cannot stand in for this. They differ in cell count and in a f
 
 **Direct perturbation (2026-12-25):** [studies/perturbation_direct](studies/perturbation_direct/RESULTS.md). All 33 patterns under noise of four strengths and under erasure of either half, 5,478 runs with the direct solver. Seven rarely reached patterns give way to the weakest noise; 14 of 33 regrow after erasure of the depolarised region, against a chance level of about one measured directly; the arrangement among the untouched cells carries the pattern, and the junctions carry nothing. How often random starts reach a pattern predicts how hard it is to lose.
 
+**Several tissues (design, 2026-12-25):** [studies/several_tissues](studies/several_tissues/README.md). The two direct-solver studies repeated on five new tissues of the same shape and parameters, with a rule fixed in advance for when each of seven results counts as repeated. Design only.
+
 ## Deferred
 
 | Item | Why |

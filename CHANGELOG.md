@@ -38,6 +38,8 @@ All notable changes to this project will be documented in this file.
     check against three new BETSE runs failed at first and led to one fix:
     the solver now copies the first time step BETSE takes from an edited
     saved state, in which the K+ leak still sees the Anion as it was.
+  - `studies/several_tissues`: design for repeating the two direct-solver
+    studies on five new tissues (2026-12-25). No code yet.
   - `docs/RELATED_WORK.md`: reading notes on work that bears on the studies,
     and what each suggests doing next.
   - ### Fixed (2026-12-23)

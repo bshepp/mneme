@@ -95,6 +95,7 @@ studies/basins_second_tissue/ # 24 random starts on the September tissue: config
 studies/perturbation_second_tissue/ # disturbing the nine September-tissue patterns: configs, analysis, results
 studies/direct_steady_states/ # direct solver for the gene-network steady states, checked against BETSE; 2,000 random starts
 studies/perturbation_direct/ # disturbing and erasing all 33 patterns with the direct solver: 5,478 runs
+studies/several_tissues/  # design only: the last two studies repeated on five new tissues
 studies/sweep/             # coupling sweep (protocol step 5)
 studies/topology/          # persistent homology vs mean voltage on the two patterns
 studies/grn_common.py      # shared GRN config setup; grn_endstates.py: shared end-state analysis

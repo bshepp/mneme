@@ -1,0 +1,79 @@
+# Several tissues: do the results repeat?
+
+**Status:** design, written 2026-12-25. No script of this study has been written and nothing has been run.
+
+Every gene-network result of the last four studies comes from one tissue: the September world of 246 cells. That is the first limit named on each of their results pages. It stood because a BETSE run takes half an hour. The direct solver follows a run in seconds, so the whole of the last two studies can be repeated on other tissues for a few cents.
+
+This study makes five new tissues and asks, for each, whether the main results of [studies/direct_steady_states](../direct_steady_states/RESULTS.md) and [studies/perturbation_direct](../perturbation_direct/RESULTS.md) hold there too.
+
+## What is repeated
+
+| | Result on the September tissue | Holds in a new tissue when |
+|---|---|---|
+| R1 | **Many stable patterns.** 2,000 random starts reach 33 | The same 2,000 starts reach at least 10 patterns |
+| R2 | **Erasure is survived more often than chance.** 14 of 33 patterns regrow after erasure of the depolarised region, where the measured chance level expects 1.1 | The probability of at least as many returns is below 0.05 on the harsher reading: each pattern's chance share at the upper end of its 95 % interval |
+| R3 | **The untouched cells carry the pattern.** Dealing their values out again lowers the return share by 0.36 (0.21 to 0.51) | The 95 % interval of that step lies above zero. It can be tested when the return share falls by at least 0.2 between plain erasure and the chance level |
+| R4 | **The junctions carry nothing.** Opening them all changes the return share by exactly 0 | That step is between −0.05 and 0.05 |
+| R5 | **Often reached, hard to move.** Rank correlation of 0.82 between how many random starts reach a pattern and the share of its 40 noise runs that return | The correlation is positive with p below 0.05 |
+| R6 | **Often reached, likely to regrow.** The patterns that regrow after erasure were reached by more random starts (median 47 against 8, p = 0.001) | The same direction with p below 0.05. It can be tested with at least three patterns on each side |
+| R7 | **The weakest noise removes only rarely reached patterns.** Seven patterns lose a run to it, each reached by fewer than ten of 2,000 starts | At least one pattern loses a run to the weakest noise, and those that do were reached by fewer random starts than those that do not (p below 0.05). It can be tested with at least three patterns on each side |
+
+The September numbers in R5 and R6 are those for all 33 patterns. In a new tissue every pattern is new, so all of them are used.
+
+**When a result is said to repeat.** It repeats if it holds in at least four of the five tissues, and fails to repeat if it holds in two or fewer. Three is reported as mixed. A tissue in which a result cannot be tested counts as one where it does not hold. If a result were absent, the chance of its passing in four of five tissues by luck is below 0.0001.
+
+**What we expect:** all seven repeat. We are least sure of R7, which needs several fragile patterns in each tissue, and of R6. Each can fail, and a failure would mean that the result belongs to the September tissue and not to the model.
+
+**Reported without a criterion.** For each tissue: the number of cells and junctions, the pattern count with its estimate of the total, the shares of the starts, the return share at each noise strength, and the outcome of erasing the polarised cells, which was not secure in September. The same numbers for the September tissue stand beside them.
+
+## Design
+
+| Item | Value |
+|---|---|
+| Tissues | The first five worlds that BETSE seeds from the configuration of the September tissue: the same shape, size and parameters, with the cells placed anew at random. They are called T1 to T5. None is left out for how it looks |
+| Method | The solver of `studies/direct_steady_states`, unchanged, with each tissue's own cells, neighbours, areas and volumes copied from BETSE |
+| Starts | The 2,000 images of the September study: seeds 1001 to 2000 at a correlation length of 25 µm and 2001 to 3000 at 100 µm |
+| Patterns of a tissue | The distinct stable states its starts reach, by the 1.0 mV rule. Named p01, p02 and so on, the most often reached first |
+| Disturbances | The 166 runs of `studies/perturbation_direct` for every pattern, with the same labels, seeds and start of a run |
+| Not repeated | The 198 runs without the detail of BETSE's first step, which answered a side question |
+| Replicate | None is needed: the solver is deterministic |
+
+The counting rules are those of the two studies, word for word: the end of a run, unresolved and failed runs, the 1.0 mV threshold, the outcomes, control first. A pattern is depolarised where its voltage is above the midpoint between its lowest and highest cell.
+
+## Checks before the runs
+
+| Check | Passes if |
+|---|---|
+| **a. Each tissue against BETSE.** One BETSE run per tissue: 6,000 s from a random start (100 µm, seed 1, an image outside the 2,000). The solver follows it with BETSE's own time steps | Within 0.01 mV of BETSE in every cell at each of the 199 samples, in all five tissues |
+| **b. The code against September.** The scripts of this study, given the September tissue and its committed starts | The same 33 patterns in the same order, and the committed end state for a sample of disturbance runs |
+| **c. The criteria.** Tests of R1 to R7 on made-up data with known answers | All pass |
+| **d. In the study.** As in the two studies: 200 of each tissue's starts and 14 runs of every pattern are also followed with BETSE's own time steps | Reported, with the limit it puts on the integrator's rate of different destinations |
+
+Check a is the only part that needs BETSE: five runs of about half an hour each, and the seeding of the five worlds. If it fails for a tissue, the study stops until the reason is found, and the fix and its date are written here.
+
+## What these numbers can carry
+
+- **Five tissues are a small sample of tissues.** A result that repeats in all five still says nothing about another shape, another size or other parameters.
+- **The tissues are alike by construction.** They share everything but the random placement of cells. This study tests whether a result depends on that placement, and no more.
+- **The noise fields and starting images are the same in every tissue.** A cell sits in a different place in each, so the fields act differently, but the five sets of runs are not fully independent.
+- **Within a tissue the limits of the two studies remain:** ten noise fields shared by all its patterns, 30 dealings per pattern for the chance level, and intervals that treat its patterns as the whole population.
+- **A tissue with few patterns tests little.** R3 and R5 to R7 need a spread of patterns. A tissue below ten patterns fails R1 and most likely cannot test the rest.
+
+## Not covered
+
+- Another shape, size or parameter set.
+- Real tissue, or BETSE's full solver.
+- How the untouched cells rebuild a pattern.
+
+## Order of work
+
+| Step | Needs BETSE? | Status |
+|---|---|---|
+| Design | No | This page |
+| Seeding the five worlds, and their check runs | Yes | Not started |
+| The scripts and the analysis, with tests (checks b and c) | No | Not started |
+| Check a | No, once the runs are exported | Not started |
+| The runs, with check d | No | Not started |
+| RESULTS.md and the studies report | No | Not started |
+
+**Cost.** Not measured. The September tissue took about 21 minutes for its starts and 67 for its disturbances on eight processors. A new tissue of the same size should take about as long if it has about as many patterns, and the disturbances grow in step with the pattern count. One cloud job per tissue, each with a limit of eight hours.
