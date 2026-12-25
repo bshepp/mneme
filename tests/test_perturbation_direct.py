@@ -223,6 +223,62 @@ def test_often_reached_finds_a_built_in_link():
     assert not flat["noise"]["testable"] and flat["erasure"]["holm"] == flat["erasure"]["p"]
 
 
+# ---- the committed runs ----
+
+def same(a, b):
+    """Equal, with numbers compared to nine digits: platforms differ in the last ones."""
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(same(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(same(x, y) for x, y in zip(a, b))
+    if isinstance(a, float) or isinstance(b, float):
+        return a == pytest.approx(b, rel=1e-9, abs=1e-12)
+    return a == b
+
+
+def drawn(result):
+    """Take out the numbers that rest on random reorderings or resamples: (p values, interval ends)."""
+    ps, ends = [], []
+    for group in result["question_3"].values():
+        ps += [group["noise"].pop("p"), group["noise"].pop("holm"), group["erasure"].pop("holm")]
+    for ladder in (result["question_4"], result["question_5"]["ladder"]):
+        for step in ladder["steps"].values():
+            ends += step.pop("interval")
+            step.pop("holds_part")
+    return ps, ends
+
+
+def test_committed_runs_give_the_committed_results():
+    data = an.load(STUDY / "runs.npz")
+    assert len(data["state"]) == 33 * 172 and not data["failed"].any() and (data["state"] >= 0).all()
+    assert [str(x) for x in data["labels"]] == design.labels() + design.clean_runs()
+    fresh = json.loads(json.dumps(an.analyse(data)))
+    committed = json.loads((STUDY / "results.json").read_text(encoding="utf-8"))
+    (p_fresh, ends_fresh), (p_committed, ends_committed) = drawn(fresh), drawn(committed)
+    assert same(fresh, committed)
+    assert p_fresh == pytest.approx(p_committed, rel=0.5)          # another numpy may draw differently
+    assert ends_fresh == pytest.approx(ends_committed, abs=0.03)
+    assert fresh["runs"] == 5478 and fresh["question_2"]["returned"] == 14
+    assert fresh["integrator_check"] == dict(runs=462, different=1, interval=an.interval(1, 462))
+
+
+def test_recheck_with_betse_steps():
+    """The numbers quoted from the recheck: 67 of 70 end alike, and all seven patterns still lose runs."""
+    sys.modules["analyze"] = an         # explore.py imports the study's analyze by its plain name
+    try:
+        explore = by_path("explore")
+    finally:
+        del sys.modules["analyze"]
+    r = explore.rechecked(an.load(STUDY / "runs.npz"), an.load(STUDY / "recheck.npz"))
+    assert (r["runs"], r["same_end"], r["unresolved"]) == (70, 67, 0)
+    assert (r["returned_integrator"], r["returned_betse_steps"]) == (49, 52)
+    assert len(r["patterns"]) == 7 and all(p["returned_betse_steps"] < 10 for p in r["patterns"].values())
+    assert r["largest_shift_of_a_resting_state_mV"] < 0.25
+    looks = explore.explore(an.load(STUDY / "runs.npz"))
+    assert [(x["name"], x["runs"]) for x in looks["patterns_outside_the_33"]] == [("new32", 2), ("new33", 5)]
+    assert looks["halves"]["depol_only"] == 11 and looks["halves"]["pol_only"] == 2
+
+
 # ---- the solver on this study's runs ----
 
 def test_patterns_are_the_33_steady_states():

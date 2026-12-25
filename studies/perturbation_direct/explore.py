@@ -1,6 +1,6 @@
 """Looks at the runs that the design did not plan. Observations to test, not findings.
 
-usage: explore.py <runs.npz> [--out explore.json]
+usage: explore.py <runs.npz> [--recheck recheck.npz] [--out explore.json]
 
 Written after the results were seen (2026-12-25).
 """
@@ -88,12 +88,51 @@ def explore(data):
                 settling_s=settle)
 
 
+def rechecked(data, again):
+    """The weakest noise with BETSE's own steps (`run.py recheck`) against the integrator's runs."""
+    names = [str(x) for x in data["pattern_names"]]
+    labels = [str(x) for x in data["labels"]]
+    out = outcomes(data)
+    integrator = {(int(k), labels[x]): (names[k] if o == "returned" else o)
+                  for k, x, o in zip(data["run_pattern"], data["run_label"], out)}
+    known = [(n, v) for n, v in zip(names, data["pattern_v"])]
+    for s, v in enumerate(data["states_v"]):        # the patterns outside the 33, under the study's names
+        if np.abs(data["pattern_v"] - v).max(axis=1).min() >= SAME_MV:
+            known.append((integrator[int(data["run_pattern"][data["state"] == s][0]),
+                                     labels[data["run_label"][data["state"] == s][0]]], v))
+    rows, shift = [], 0.0
+    for k, label, v in zip(again["run_pattern"], again["run_label"], again["v"]):
+        if np.isnan(v[0]):
+            end = "unresolved"
+        else:
+            distance = [np.abs(v - w).max() for _, w in known]
+            end = known[int(np.argmin(distance))][0] if min(distance) < SAME_MV else "other"
+            shift = max(shift, min(distance)) if end != "other" else shift
+        rows.append((names[k], str(label), integrator[int(k), str(label)], end))
+    patterns = {}
+    for name in dict.fromkeys(r[0] for r in rows):
+        mine = [r for r in rows if r[0] == name]
+        patterns[name] = dict(runs=len(mine), returned_integrator=sum(r[2] == name for r in mine),
+                              returned_betse_steps=sum(r[3] == name for r in mine))
+    return dict(runs=len(rows), same_end=sum(r[2] == r[3] for r in rows),
+                unresolved=sum(r[3] == "unresolved" for r in rows),
+                returned_integrator=sum(p["returned_integrator"] for p in patterns.values()),
+                returned_betse_steps=sum(p["returned_betse_steps"] for p in patterns.values()),
+                largest_shift_of_a_resting_state_mV=float(shift), patterns=patterns,
+                different=[dict(pattern=r[0], label=r[1], integrator=r[2], betse_steps=r[3])
+                           for r in rows if r[2] != r[3]],
+                settling_s=[float(x) for x in np.nanpercentile(again["seconds"], [50, 100])])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("runs", type=Path)
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--recheck", type=Path)
     a = ap.parse_args()
     result = explore(load(a.runs))
+    if a.recheck:
+        result["recheck_weakest_noise"] = rechecked(load(a.runs), load(a.recheck))
     if a.out:
         a.out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(result, indent=1))

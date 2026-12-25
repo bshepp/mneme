@@ -1,6 +1,6 @@
 # What survives erasure: disturbing all 33 patterns
 
-**Status:** the design was committed on 2026-12-25 before any code (commit `90ba5ad`). The scripts are written and checks a, b and c have passed, b after one fix ([below](#outcome-of-the-checks)). Additions since are dated.
+**Status:** the design was committed on 2026-12-25 before any code (commit `90ba5ad`). Checks a, b and c passed, b after one fix ([below](#outcome-of-the-checks)), and the study was run the same day; see [RESULTS.md](RESULTS.md). Additions since the design are dated.
 
 [studies/direct_steady_states](../direct_steady_states/RESULTS.md) found 33 stable voltage patterns in the September tissue. Only nine of them have been disturbed, in BETSE ([studies/perturbation_second_tissue](../perturbation_second_tissue/RESULTS.md)). Those runs left three things open:
 
@@ -173,7 +173,8 @@ The study's counts stay those of the integrator, as designed.
 | Checks a and c | No | Done 2026-12-25, both passed |
 | Check b | Yes, three runs | Done 2026-12-25: failed, fixed and passed |
 | Timing trial on seeds outside the study | No | Done 2026-12-25, below |
-| The 5,478 runs, with check d | No | Not started |
-| RESULTS.md and the studies report | No | Not started |
+| The 5,478 runs, with check d | No | Done 2026-12-25, as a cloud job |
+| The recheck added after the results | No | Done 2026-12-25 |
+| [RESULTS.md](RESULTS.md) and the studies report | No | Done 2026-12-25 |
 
 **Cost.** Estimated at first from the last study: about an hour to an hour and a half as a cloud job on eight processors, with a limit of 12 hours above which the number of seeds would be lowered. **Measured 2026-12-25** on 18 runs with seed 101, which the study does not use (patterns A, new21 and new25): 6 s a run, and 40 s for a run that is also followed with BETSE's own steps. None failed or was unresolved. The study then needs about 14 hours of one processor core, or about two hours on eight. That is inside the limit, so the seeds stay as designed. The outcomes of those 18 runs were seen. They are no part of the study and are not reported.
