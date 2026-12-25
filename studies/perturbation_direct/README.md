@@ -144,6 +144,20 @@ Settled on 2026-12-25 while writing `run.py` and `analyze.py`, before check b an
 - **Check d.** If BETSE's own steps have not come within 1 mV of the integrator's end state in the same simulated time, they are given as long again once before the two are compared.
 - **Question 2 with a run left out.** A pattern whose single erased run is unresolved is left out of the count, as new3 was in December.
 
+### Added after the results: a recheck with BETSE's own steps
+
+Decided on 2026-12-25 after the results were seen, and reported as such.
+
+Check d found one disagreement in 462 runs. Under the weakest noise (seed 1), the integrator takes new21 to new6, and BETSE's own steps bring it back to new21. The integrator is not at fault: integrated 10,000 times more tightly, the equations still lead to new6, while BETSE's form of the equations leads back to new21. The cause is BETSE's time step of 0.01 s, which shifts a resting state by up to 0.24 mV and here decides a close call.
+
+That run is one of the 21 runs at the weakest noise that did not return, and those are the study's negative result. So that result is checked in BETSE's own form:
+
+- **Runs:** every pattern that lost a run to the weakest noise, seven patterns, has all ten of its weakest-noise runs followed again with BETSE's own steps throughout (`run.py recheck`). 70 runs.
+- **End of a run:** within 0.01 mV of a stable resting state of BETSE's form of the equations. The state is named by the nearest known pattern within 1.0 mV.
+- **Reported:** how many of the 70 end as the integrator's run did, and the return share of each of the seven patterns in both forms.
+
+The study's counts stay those of the integrator, as designed.
+
 ## Not covered
 
 - Real tissue, BETSE's full solver, or another tissue or parameter set.

@@ -3,6 +3,7 @@
 usage: run.py study <out.npz> [--jobs N] [--no-port]     # all 5,478 runs, check d, 198 clean starts
        run.py trial <out.npz> [--jobs N]                 # timing, on seeds outside the study
        run.py december <check_a.json> [--jobs N]         # check a
+       run.py recheck <out.npz> [--jobs N]               # added after the results: see README.md
 
 Needs only the committed files of studies/direct_steady_states. A run starts
 exactly as BETSE starts a phase from an edited saved state: the voltage is
@@ -110,6 +111,59 @@ def follow(k, label, port):
     return r
 
 
+def step_on(k, label, piece=1000.0, limit=200000.0):
+    """One run with BETSE's own steps throughout, until it rests.
+
+    BETSE's steps come to rest in a steady state of the equations with its
+    time step in the flux (Tissue(lead=dt)), up to 0.24 mV from the
+    equations' own. The run ends within 0.01 mV of a stable one.
+    """
+    t, known = shared()
+    resting = solver.Tissue(lead=t.dt)
+    p = known[k]
+    v0, c0, g0 = solver.split(t, p["y"])
+    c, opened = disturbed(c0, p["depol"], label)
+    y = solver.begin(t, c, None if opened else g0)
+    carried = dict(dv=v0[t.j] - v0[t.i], seen=c0)
+    steps, elapsed = int(round(piece / t.dt)), 0.0
+    r = dict(k=k, label=label, v=np.full(t.n, np.nan), seconds=np.nan, slowest=np.nan)
+    clock = time.perf_counter()
+    while elapsed < limit:
+        y = solver.march(t, y, steps, **carried)
+        carried, elapsed = {}, elapsed + piece
+        found = solver.newton(resting, y[t.n:2 * t.n])
+        if found is not None and np.abs(found - y)[:t.n].max() < 1e-5:
+            slowest = solver.eigenvalues(resting, found)[0]
+            if slowest.real < 0:
+                r.update(v=found[:t.n] * MV, seconds=elapsed, slowest=slowest.real)
+                break
+    r["took"] = time.perf_counter() - clock
+    return r
+
+
+def recheck(a):
+    """The weakest noise again, with BETSE's own steps, for every pattern that lost a run to it."""
+    import analyze
+
+    _, known = shared()
+    data = analyze.load(HERE / "runs.npz")
+    labels = [str(x) for x in data["labels"]]
+    weakest = [noise_label(0.5, seed) for seed in range(1, 11)]
+    out = analyze.outcomes(data)
+    lost = sorted({int(k) for k, x, o in zip(data["run_pattern"], data["run_label"], out)
+                   if labels[x] in weakest and o != "returned"})
+    tasks = [(k, x) for k in lost for x in weakest]
+    clock = time.perf_counter()
+    with ProcessPoolExecutor(a.jobs) as pool:
+        rows = list(pool.map(step_on, *zip(*tasks)))
+    np.savez_compressed(a.out, run_pattern=np.array([r["k"] for r in rows]),
+                        run_label=np.array([r["label"] for r in rows]), v=np.array([r["v"] for r in rows]),
+                        **{k: np.array([r[k] for r in rows]) for k in ("seconds", "slowest", "took")})
+    print(json.dumps(dict(runs=len(rows), patterns=[known[k]["name"] for k in lost],
+                          unresolved=int(sum(np.isnan(r["seconds"]) for r in rows)),
+                          wall_s=round(time.perf_counter() - clock, 1)), indent=1))
+
+
 def run(tasks, jobs, port):
     clock = time.perf_counter()
     with ProcessPoolExecutor(jobs) as pool:
@@ -206,7 +260,7 @@ def december(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(required=True)
-    for name, do in (("study", study), ("trial", trial), ("december", december)):
+    for name, do in (("study", study), ("trial", trial), ("december", december), ("recheck", recheck)):
         s = sub.add_parser(name)
         s.add_argument("out", type=Path)
         s.add_argument("--jobs", type=int, default=4)

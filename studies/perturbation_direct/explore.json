@@ -1,0 +1,200 @@
+{
+ "landing": {
+  "erase_depol_scatter": {
+   "runs": 990,
+   "patterns_reached": 31,
+   "most": {
+    "A": 212,
+    "new4": 175,
+    "new7": 154,
+    "new6": 104,
+    "new11": 39
+   },
+   "rank_correlation_with_random_starts": 0.918435851181899,
+   "share_placed_differently": 0.1755858585858586
+  },
+  "erase_pol_scatter": {
+   "runs": 990,
+   "patterns_reached": 31,
+   "most": {
+    "A": 151,
+    "new7": 147,
+    "new6": 107,
+    "new4": 92,
+    "new11": 86
+   },
+   "rank_correlation_with_random_starts": 0.930638422571866,
+   "share_placed_differently": 0.12515151515151515
+  },
+  "erase_depol_shuffle": {
+   "runs": 990,
+   "patterns_reached": 28,
+   "most": {
+    "A": 199,
+    "new4": 178,
+    "new7": 127,
+    "new6": 101,
+    "new11": 50
+   },
+   "rank_correlation_with_random_starts": 0.9213258786471973,
+   "share_placed_differently": 0.15241414141414142
+  },
+  "erase_pol_shuffle": {
+   "runs": 990,
+   "patterns_reached": 30,
+   "most": {
+    "new7": 153,
+    "new6": 128,
+    "A": 117,
+    "new4": 96,
+    "new1": 79
+   },
+   "rank_correlation_with_random_starts": 0.8922343504240826,
+   "share_placed_differently": 0.1523787878787879
+  },
+  "noise_s0p5": {
+   "runs": 330,
+   "patterns_reached": 34,
+   "most": {
+    "new4": 20,
+    "new6": 14,
+    "new16": 14,
+    "new10": 11,
+    "new15": 11
+   },
+   "rank_correlation_with_random_starts": 0.5322686641345965,
+   "share_placed_differently": 0.4810454545454546
+  },
+  "noise_s1p0": {
+   "runs": 330,
+   "patterns_reached": 33,
+   "most": {
+    "new4": 26,
+    "new6": 22,
+    "new10": 19,
+    "new16": 18,
+    "B": 14
+   },
+   "rank_correlation_with_random_starts": 0.7073993669835341,
+   "share_placed_differently": 0.4207727272727273
+  },
+  "noise_s1p5": {
+   "runs": 330,
+   "patterns_reached": 32,
+   "most": {
+    "new4": 39,
+    "new6": 29,
+    "A": 25,
+    "new10": 24,
+    "new16": 21
+   },
+   "rank_correlation_with_random_starts": 0.8322416863005003,
+   "share_placed_differently": 0.2948030303030303
+  },
+  "noise_s2p0": {
+   "runs": 330,
+   "patterns_reached": 26,
+   "most": {
+    "new4": 59,
+    "new11": 54,
+    "A": 37,
+    "new6": 30,
+    "new16": 24
+   },
+   "rank_correlation_with_random_starts": 0.8075813957117661,
+   "share_placed_differently": 0.2920606060606061
+  }
+ },
+ "patterns_outside_the_33": [
+  {
+   "name": "new32",
+   "runs": 2,
+   "nearest": "new21",
+   "distance_mV": 29.703082882904503,
+   "time_constant_s": 325.60350490943,
+   "depolarised": 120,
+   "mean_mV": -47.82800221056002,
+   "reached_from": {
+    "new2": 1,
+    "new19": 1
+   },
+   "under": [
+    "erase_depol_shuffle_r26",
+    "erase_pol_scatter_r15"
+   ]
+  },
+  {
+   "name": "new33",
+   "runs": 5,
+   "nearest": "new29",
+   "distance_mV": 23.612282673463916,
+   "time_constant_s": 472.03696415037655,
+   "depolarised": 99,
+   "mean_mV": -48.926651515197165,
+   "reached_from": {
+    "new29": 5
+   },
+   "under": [
+    "noise_s0p5_r7",
+    "noise_s1p0_r5",
+    "noise_s1p0_r7",
+    "noise_s1p5_r5",
+    "noise_s1p5_r7"
+   ]
+  }
+ ],
+ "halves": {
+  "both": 3,
+  "depol_only": 11,
+  "pol_only": 2,
+  "neither": 17,
+  "p_exact": 0.0224609375,
+  "displaced_30s_mV": {
+   "erase_depol": 19.491146480604527,
+   "erase_pol": 33.097999869741976,
+   "erase_depol_f50": 4.206095298266231
+  },
+  "cells_erased": {
+   "depol": [
+    105,
+    131
+   ]
+  }
+ },
+ "softness": {
+  "time_constant_s": [
+   303.6173223131014,
+   3000.3387622551404
+  ],
+  "rank_correlation_noise_return_with_time_constant": -0.36872144095897363,
+  "p": 0.034728321598720496,
+  "rank_correlation_noise_return_with_random_starts": 0.8158248143066227,
+  "rank_correlation_time_constant_with_random_starts": -0.505611648851068
+ },
+ "settling_s": {
+  "ctrl": [
+   1280.0,
+   6623.75
+  ],
+  "noise_s0p5": [
+   4092.5,
+   24658.90625
+  ],
+  "noise_s2p0": [
+   6623.75,
+   24658.90625
+  ],
+  "erase_depol": [
+   6623.75,
+   24658.90625
+  ],
+  "erase_depol_scatter": [
+   6623.75,
+   24658.90625
+  ],
+  "erase_pol": [
+   6623.75,
+   24658.90625
+  ]
+ }
+}
