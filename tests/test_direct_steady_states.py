@@ -132,6 +132,10 @@ def test_integrate_keeps_no_steps_and_ends_where_solve_ivp_does(tissue):
     sampled = solver.integrate(tissue, start, 400.0, t_eval=[200.0, 400.0])
     assert sampled.shape == (2, len(start))
     assert np.abs(sampled[-1] - kept.y[:, -1]).max() < 1e-12
+    # follow reports the extremes of each cell's voltage over those same steps
+    end, low, high = solver.follow(tissue, start, 400.0)
+    assert np.array_equal(end, kept.y[:, -1])
+    assert np.array_equal(low, kept.y[:tissue.n].min(axis=1)) and np.array_equal(high, kept.y[:tissue.n].max(axis=1))
 
 
 def test_first_step_can_carry_what_betse_carries(tissue):
