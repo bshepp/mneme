@@ -16,7 +16,7 @@
         <link rel="prev" href="../">
       
       
-        <link rel="next" href="../../sweep/">
+        <link rel="next" href="../../perturbation_direct/">
       
       
         
@@ -1707,7 +1707,7 @@
   <span class="md-ellipsis">
     
   
-    Sweep
+    Direct Perturbation
   
 
     
@@ -1720,6 +1720,121 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_11_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Direct Perturbation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../perturbation_direct/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../perturbation_direct/RESULTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_12" id="__nav_4_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sweep
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_12">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1812,10 +1927,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_12" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_13" >
         
           
-          <label class="md-nav__link" for="__nav_4_12" id="__nav_4_12_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_13" id="__nav_4_13_label" tabindex="0">
             
   
   
@@ -1833,8 +1948,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_12_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_12">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_13">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3688,7 +3803,7 @@
 <li><strong>The tissue has a finite set of stable patterns, about three dozen for starts of this kind,</strong> not an endless one. That holds for one tissue and one parameter set.</li>
 <li><strong>They are exact resting states.</strong> Settling is no longer judged from how slowly a run moves: each pattern solves the equations and is stable by its eigenvalues. All 33 are also stable in the form of the equations that includes BETSE's time step, moved by at most 0.24 mV.</li>
 <li><strong>Some are soft.</strong> new21 returns with a time constant of 3,000 s, ten times slower than new4. A run near it could easily have been taken for one that is still moving.</li>
-<li><strong>Not shown: that the 24 new patterns survive a disturbance.</strong> A stable state recovers from a small enough one. How large that may be was not tested here.</li>
+<li><strong>Not shown: that the 24 new patterns survive a disturbance.</strong> A stable state recovers from a small enough one. How large that may be was not tested here. <em>(Added 2026-12-25: tested since in <a href="../../perturbation_direct/RESULTS/">studies/perturbation_direct</a>. Seven of the rarely reached patterns give way to a disturbance of about 3 mV. That study also found two further patterns, so 35 are known.)</em></li>
 <li><strong>Not shown: anything about real tissue, or about BETSE's full solver.</strong> The fast solver holds the ordinary ions fixed. This study makes statements about its equations more exact and no more general.</li>
 <li><strong>Another kind of start could reach other patterns.</strong> All 2,000 are smoothed noise at two lengths, between 0 and 1 mmol/L.</li>
 </ul>

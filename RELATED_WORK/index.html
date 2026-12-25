@@ -1641,7 +1641,7 @@
   <span class="md-ellipsis">
     
   
-    Sweep
+    Direct Perturbation
   
 
     
@@ -1654,6 +1654,121 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_11_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Direct Perturbation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studies/perturbation_direct/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studies/perturbation_direct/RESULTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_12" id="__nav_4_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sweep
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_12">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1746,10 +1861,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_12" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_13" >
         
           
-          <label class="md-nav__link" for="__nav_4_12" id="__nav_4_12_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_13" id="__nav_4_13_label" tabindex="0">
             
   
   
@@ -1767,8 +1882,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_12_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_12">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_13">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3294,7 +3409,7 @@
 <p><strong>1. A reason to expect many patterns.</strong> In our tissue the Anion gathers in depolarised cells, much as cells gather in chemotaxis models. In those, clusters merge until few are left, unless turnover interrupts them. Our configuration has turnover: the Anion is produced and decays at a rate of 0.01 per second. That may be why many arrangements last. It is an analogy between two kinds of model, and it could be tested by varying the two rates together, which keeps the mean Anion the same. Slower turnover should leave fewer patterns.</p>
 <p><strong>2. Weak coupling is not what holds our patterns.</strong> Where every cell can hold either state by itself, weaker coupling pins walls more easily and gives more patterns. Our <a href="../studies/sweep/RESULTS/">sweep</a> found the opposite at the low end: with the Anion ten times less mobile, no pattern formed. So the patterns here need the exchange between cells.</p>
 <p><strong>3. Slow merging is a risk to our settling rule.</strong> Slow merging can look like rest. The rule was never met on a passing plateau in the 76 runs where that could be checked, with a margin of about four (<a href="../studies/perturbation_second_tissue/RESULTS/">perturbation on the second tissue</a>). Computing the stability of an end state directly would settle the matter better than running longer. <em>(Done 2026-12-25: all nine known patterns are stable.)</em></p>
-<p><strong>4. The random-start shares already are an estimate of basin stability,</strong> for our mixture of starts. The usual term may help readers from that field.</p>
+<p><strong>4. The random-start shares already are an estimate of basin stability,</strong> for our mixture of starts. The usual term may help readers from that field. <em>(2026-12-25: the shares do predict which patterns withstand noise and which regrow after erasure, <a href="../studies/perturbation_direct/RESULTS/">results</a>.)</em></p>
 <p><strong>5. An estimate of how many patterns were missed.</strong> Of the 24 random starts on the second tissue, eight patterns were seen, four of them once and none twice. Chao's estimate in its bias-corrected form is then 8 + (23/24) × 4 × 3 / 2, or about 14 patterns reachable by such starts. With none seen twice it is very uncertain. <em>(2026-12-25: 2,000 starts have since reached 33 patterns, <a href="../studies/direct_steady_states/RESULTS/">results</a>. Twenty-four starts were too few for this estimate.)</em> It is usually read as a lower bound, and it assumes independent draws from one distribution, while ours were twelve from each of two.</p>
 <p><strong>6. Steady states might be found far faster than by simulation.</strong> Our runs take 17 to 33 minutes each. A direct solver, whether the tool above or a small one written for this configuration, could make it practical to try thousands of starts. It would first have to reproduce the nine known patterns. <em>(Done 2026-12-25 with a solver of our own, <a href="../studies/direct_steady_states/RESULTS/">studies/direct_steady_states</a>.)</em></p>
 

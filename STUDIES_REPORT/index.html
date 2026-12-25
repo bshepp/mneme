@@ -1862,7 +1862,7 @@
   <span class="md-ellipsis">
     
   
-    Sweep
+    Direct Perturbation
   
 
     
@@ -1875,6 +1875,121 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_11_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Direct Perturbation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studies/perturbation_direct/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../studies/perturbation_direct/RESULTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_12" id="__nav_4_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sweep
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_12">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1967,10 +2082,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_12" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_13" >
         
           
-          <label class="md-nav__link" for="__nav_4_12" id="__nav_4_12_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_13" id="__nav_4_13_label" tabindex="0">
             
   
   
@@ -1988,8 +2103,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_12_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_12">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_13">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3673,12 +3788,12 @@
 
 
 <h1 id="betse-studies-report">BETSE Studies Report<a class="headerlink" href="#betse-studies-report" title="Permanent link">&para;</a></h1>
-<p><strong>Stable voltage patterns in a simulated gene-network tissue: what nine studies found, and what they did not.</strong></p>
-<p><strong>Written:</strong> 2026-12-05. <strong>Updated:</strong> 2026-12-25. <strong>Covers:</strong> the nine studies under <a href="https://github.com/bshepp/mneme/tree/main/studies"><code>studies/</code></a>, run between 2026-09-27 and 2026-12-25 in BETSE 1.5.0, the last with a solver checked against it.</p>
-<p><strong>What the updates changed.</strong> On 2026-12-25: a ninth study, which solves BETSE's equations directly. It shows the nine patterns of the second tissue to be exactly stable, raises the count there from nine to 33, and settles two points that were open (<a href="#4-random-starts-find-more-patterns">section 4</a>, <a href="#5-erasure-separates-the-patterns">section 5</a>). On 2026-12-23: two studies on a second tissue: 24 random starts, and disturbance of the nine patterns known there. The second narrows an earlier claim, since one pattern was moved by random noise (<a href="#5-erasure-separates-the-patterns">section 5</a>). It also corrects a claim: the first version said that fine-grained starts are smoothed away and fall back to patterns A or B, while coarse ones leave their imprint. That rested on eight starts and did not repeat (<a href="#4-random-starts-find-more-patterns">section 4</a>).</p>
-<p>This report adds no runs. It gathers the nine study write-ups into one account. Every number in it comes from a study's result files and was recomputed from the committed data when it was added (<a href="#reproducing">Reproducing</a>). Each study's own pages hold the full tables: <a href="../studies/">overview</a>.</p>
+<p><strong>Stable voltage patterns in a simulated gene-network tissue: what ten studies found, and what they did not.</strong></p>
+<p><strong>Written:</strong> 2026-12-05. <strong>Updated:</strong> 2026-12-25. <strong>Covers:</strong> the ten studies under <a href="https://github.com/bshepp/mneme/tree/main/studies"><code>studies/</code></a>, run between 2026-09-27 and 2026-12-25 in BETSE 1.5.0, the last two with a solver checked against it.</p>
+<p><strong>What the updates changed.</strong> On 2026-12-25: two studies with a solver for BETSE's equations. The second disturbs all 33 patterns of the second tissue. It narrows a claim, since the rarely reached patterns give way to small noise, and it shows what carries a pattern through erasure (<a href="#5-erasure-separates-the-patterns">section 5</a>). The first shows the nine patterns of the second tissue to be exactly stable, raises the count there from nine to 33, and settles two points that were open (<a href="#4-random-starts-find-more-patterns">section 4</a>, <a href="#5-erasure-separates-the-patterns">section 5</a>). On 2026-12-23: two studies on a second tissue: 24 random starts, and disturbance of the nine patterns known there. The second narrows an earlier claim, since one pattern was moved by random noise (<a href="#5-erasure-separates-the-patterns">section 5</a>). It also corrects a claim: the first version said that fine-grained starts are smoothed away and fall back to patterns A or B, while coarse ones leave their imprint. That rested on eight starts and did not repeat (<a href="#4-random-starts-find-more-patterns">section 4</a>).</p>
+<p>This report adds no runs. It gathers the ten study write-ups into one account. Every number in it comes from a study's result files and was recomputed from the committed data when it was added (<a href="#reproducing">Reproducing</a>). Each study's own pages hold the full tables: <a href="../studies/">overview</a>.</p>
 <h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
-<p>The project's hypothesis is that tissue stores pattern memory as attractors of its bioelectric field. That predicts multistability: one tissue, under one parameter set, settling into different stable voltage patterns depending on its history, and returning to them after a disturbance. The nine studies test that prediction in simulation.</p>
+<p>The project's hypothesis is that tissue stores pattern memory as attractors of its bioelectric field. That predicts multistability: one tissue, under one parameter set, settling into different stable voltage patterns depending on its history, and returning to them after a disturbance. The ten studies test that prediction in simulation.</p>
 <table>
 <thead>
 <tr>
@@ -3724,6 +3839,11 @@
 <td>All nine are. 2,000 random starts reach 33 patterns, and another start would find a new one with an estimated chance of 0.25 %.</td>
 </tr>
 <tr>
+<td><a href="../studies/perturbation_direct/RESULTS/">Direct perturbation</a></td>
+<td>Do all 33 patterns survive a disturbance, and what carries a pattern through erasure?</td>
+<td>Seven rarely reached patterns give way to noise of about 3 mV. 14 of 33 regrow after erasure, where chance gives about one, and the cells that erasure leaves alone carry them.</td>
+</tr>
+<tr>
 <td><a href="../studies/sweep/RESULTS/">Sweep</a></td>
 <td>Does the pattern count change with gap-junction coupling?</td>
 <td>Yes, with the Anion's coupling: no pattern at a tenth of the paper's value, one at three times it.</td>
@@ -3735,8 +3855,8 @@
 </tr>
 </tbody>
 </table>
-<p><strong>What is claimed.</strong> The 2018 gene-network configuration of BETSE, on one tissue geometry at one parameter set, has many stable voltage patterns: at least eight in one seeded tissue and at least 33 in another. Which one the tissue reaches depends on where it starts. Random disturbances of up to 21 mV rarely move them: all 24 such runs on six patterns of the first tissue returned, and 26 of 27 on the first nine patterns of the second. Something of a pattern survives the erasure of its depolarised region: more patterns regrow than chance would give.</p>
-<p><strong>What is not claimed.</strong> Anything about real tissue. Anything about another geometry or parameter set. How many patterns other kinds of start would reach, or how large the basins are.</p>
+<p><strong>What is claimed.</strong> The 2018 gene-network configuration of BETSE, on one tissue geometry at one parameter set, has many stable voltage patterns: at least eight in one seeded tissue and at least 35 in another. Which one the tissue reaches depends on where it starts. Random disturbances of up to 21 mV rarely move the patterns that are reached often: all 24 such runs on six patterns of the first tissue returned, and 26 of 27 on the first nine patterns of the second. The patterns that random starts rarely reach are fragile: seven of the 33 lose runs to a disturbance of about 3 mV. Something of a pattern survives the erasure of its depolarised region: 14 of 33 regrow where chance gives about one, and what carries them is the arrangement of the Anion among the cells that erasure leaves alone.</p>
+<p><strong>What is not claimed.</strong> Anything about real tissue. Anything about another geometry or parameter set. How many patterns other kinds of start would reach, how large the basins are, or how the untouched cells rebuild a pattern.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <p>A review in September 2026 found that the project's earlier BETSE report was computed on simulation frames loaded out of time order, and it was <a href="../BETSE_ANALYSIS_REPORT/">withdrawn</a>. That report had read two runs ending 18 mV apart as two basins of attraction. The runs were of two different tissues with different fixed parameters, and neither had settled.</p>
 <p>The <a href="../MULTISTABILITY_PROTOCOL/">multistability protocol</a> was written to ask the question properly: fix the tissue and the parameters, vary only the starting condition, run to steady state, and count the end states against the noise between identical runs. The studies carry it out.</p>
@@ -4256,7 +4376,63 @@
 </tbody>
 </table>
 <p>The ninth fully erased run, new3's, was still moving after 12,000 s and is not counted. new5 is the first pattern in either tissue to be moved by random noise. A returned from a larger displacement under the same noise field, so size alone does not decide here either. Every run that left settled into a pattern already known.</p>
-<p>If erasure wiped a pattern out and the tissue then landed on patterns as often as random starts do, 0.9 of the eight would return; five or more has a probability of 0.0002. With each of those shares taken at the upper end of its 95 % interval, it is 0.044, or 0.085 if new3 is counted as not returning, so the evidence was not secure on that reading. With the shares since measured from 2,000 starts it is: the probability is 0.0002, or 0.0003 with new3 counted as not returning. This recalculation was not planned. Followed further with the direct solver, new3's erased tissue ends in new4. Whether the patterns that random starts reach often are also the ones that regrow is unresolved (two of three against two of four).</p>
+<p>If erasure wiped a pattern out and the tissue then landed on patterns as often as random starts do, 0.9 of the eight would return; five or more has a probability of 0.0002. With each of those shares taken at the upper end of its 95 % interval, it is 0.044, or 0.085 if new3 is counted as not returning, so the evidence was not secure on that reading. With the shares since measured from 2,000 starts it is: the probability is 0.0002, or 0.0003 with new3 counted as not returning. This recalculation was not planned. Followed further with the direct solver, new3's erased tissue ends in new4. Whether the patterns that random starts reach often are also the ones that regrow was unresolved by these runs (two of three against two of four).</p>
+<p><strong>With all 33 patterns</strong> (<a href="../studies/perturbation_direct/RESULTS/">direct perturbation</a>) the direct solver made 5,478 runs: every pattern under ten noise fields at each of four strengths, and under erasure of either half. It was first checked against the BETSE runs above, with the same outcome in 53 of 53, and against three new ones.</p>
+<table>
+<thead>
+<tr>
+<th>Disturbance</th>
+<th>Displacement after 30 s (mV, median)</th>
+<th>Returned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Noise, strength 0.5</td>
+<td>3.3</td>
+<td>309 of 330 runs; 26 of 33 patterns from all ten</td>
+</tr>
+<tr>
+<td>… 1.0</td>
+<td>9.9</td>
+<td>268 of 330 runs</td>
+</tr>
+<tr>
+<td>… 1.5</td>
+<td>22.8</td>
+<td>178 of 330 runs</td>
+</tr>
+<tr>
+<td>… 2.0</td>
+<td>39.4</td>
+<td>58 of 330 runs</td>
+</tr>
+<tr>
+<td>Depolarised region's Anion erased by 50 %</td>
+<td>4.2</td>
+<td>30 of 33 patterns</td>
+</tr>
+<tr>
+<td>… by 100 %</td>
+<td>19.5</td>
+<td>14 of 33 patterns</td>
+</tr>
+<tr>
+<td>Polarised cells' Anion erased</td>
+<td>33.1</td>
+<td>5 of 33 patterns</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Rarely reached patterns are fragile.</strong> Seven patterns lose runs to the weakest noise, and each was reached by fewer than ten of 2,000 random starts. They are stable by their eigenvalues all the same, so a count of stable patterns overstates how many a noisy tissue could hold.</li>
+<li><strong>Often reached, hard to lose.</strong> Among the 24 patterns that played no part in the earlier hint, how often random starts reach a pattern goes with how often it returns from noise (rank correlation 0.77, p = 0.00002) and with regrowth after erasure (p = 0.003).</li>
+<li><strong>Erasure is survived far more often than chance.</strong> The chance level was measured by dealing all the values out again over the tissue at random, 30 times a pattern. It expects 1.1 of 33, or 5.4 with every share at the upper end of its interval (p = 0.0003).</li>
+<li><strong>The cells that erasure leaves alone hold the pattern.</strong> With their arrangement replaced by a random one, the share that regrows falls from 0.42 to 0.065, close to the chance level of 0.032. Setting every junction open changes nothing.</li>
+<li><strong>Erasing the polarised cells instead</strong> is survived by five patterns. That is above the measured chance level (p = 0.002) and not securely so (0.67 on the harsher reading). It is also the larger erasure.</li>
+<li><strong>BETSE's time step can decide a close call.</strong> In one of 462 runs followed both ways, BETSE's own steps and the equations end in different patterns. The 70 runs behind the first point were then repeated with BETSE's own steps: 67 end the same, and all seven patterns still lose runs.</li>
+<li><strong>Two further patterns</strong> turned up, which makes 35 in this tissue.</li>
+</ul>
 <h3 id="6-the-pattern-count-depends-on-the-anions-coupling">6. The pattern count depends on the Anion's coupling<a class="headerlink" href="#6-the-pattern-count-depends-on-the-anions-coupling" title="Permanent link">&para;</a></h3>
 <p>Two couplings were varied, each from the two starts that reach A and B at the paper's values.</p>
 <p><img alt="End states across the Anion's gap-junction diffusion constant" src="../figures/studies_report/sweep.png" /></p>
@@ -4380,20 +4556,20 @@
 <h2 id="what-the-studies-show-together">What the studies show together<a class="headerlink" href="#what-the-studies-show-together" title="Permanent link">&para;</a></h2>
 <p>The plan's four open questions have these answers, for this model.</p>
 <ol>
-<li><strong>Does simulated tissue show more than one stable voltage pattern under the same parameters?</strong> Yes for the gene-network tissue: at least eight in the November world and 33 in the September one. No for the 2016 configuration, and no for it with Kir2.1 and a Na⁺ leak added.</li>
-<li><strong>How large a disturbance does each pattern survive?</strong> In the November world all six patterns tested survive random Anion disturbances of up to 16 mV, and erasing the depolarised region (18 to 20 mV) is survived by A, B and C and not by D, E and F. In the September world 26 of 27 random disturbances of up to 21 mV and five of eight full erasures are survived. Direction matters more than size.</li>
+<li><strong>Does simulated tissue show more than one stable voltage pattern under the same parameters?</strong> Yes for the gene-network tissue: at least eight in the November world and 35 in the September one. No for the 2016 configuration, and no for it with Kir2.1 and a Na⁺ leak added.</li>
+<li><strong>How large a disturbance does each pattern survive?</strong> In the November world all six patterns tested survive random Anion disturbances of up to 16 mV, and erasing the depolarised region (18 to 20 mV) is survived by A, B and C and not by D, E and F. In the September world 26 of 27 random disturbances of up to 21 mV and five of eight full erasures are survived in BETSE. With the direct solver and all 33 patterns, 94 % of disturbances of about 3 mV are survived and 18 % of those of about 40 mV, and 14 of 33 full erasures. Direction matters more than size, and how often a pattern is reached matters too.</li>
 <li><strong>Does the number of patterns change with gap-junction coupling?</strong> Yes, with the Anion's: the paper's value sits in a window between no pattern and a single one.</li>
 <li><strong>Can persistent homology tell the patterns apart better than the mean voltage?</strong> Yes in a band of moderate noise, which is narrower with more patterns and depends on the grid. Not at 10 mV and above.</li>
 </ol>
 <p>Three results have been found in both tissue instances, the September world of 246 cells and the November world of 254: patterns A and B from the same two starting conditions, many further patterns from random starts, and return from nearly all random disturbances with a mixed outcome after erasure. The displacements along the A–B line, the sweep and the topology results are from the November world alone. The two worlds differ in the random placement of their cells and share their shape and parameters.</p>
-<p>In the operational sense used here, an attractor is a state that is reached from more than one start, settles by the criterion, and returns after displacement. A and B meet all three. C, D, E and F were each reached from one start and meet the other two. D2 and E2 were each reached once (E2 from two runs of one pattern), held for 6,000 s, and have not been perturbed. In the September world A, B, new1, new2, new3, new4, new6 and new7 meet all three, now that 2,000 starts have reached each of them many times. new5 was reached from three starts in all and returned from two of three random disturbances. The 24 patterns first found by the direct solver have not been disturbed.</p>
+<p>In the operational sense used here, an attractor is a state that is reached from more than one start, settles by the criterion, and returns after displacement. A and B meet all three. C, D, E and F were each reached from one start and meet the other two. D2 and E2 were each reached once (E2 from two runs of one pattern), held for 6,000 s, and have not been perturbed. In the September world A, B, new1, new2, new3, new4, new6 and new7 meet all three, now that 2,000 starts have reached each of them many times. new5 was reached from three starts in all and returned from two of three random disturbances. Of the 24 patterns first found by the direct solver, 17 return from every run at the weakest noise and seven do not; those seven meet the definition only for very small displacements.</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Simulation only.</strong> The patterns are properties of a published BETSE model. Nothing here is evidence about real tissue.</li>
 <li><strong>One geometry, one parameter set.</strong> One tissue shape at half the paper's size, and the paper's parameters apart from the two swept. How general the behaviour is has not been tested.</li>
-<li><strong>A deterministic simulator.</strong> Replicate noise is exactly zero, so an exact repeat tests reproducibility of the software and nothing more. The replication that carries weight is across starts and seeds, and most of those counts are small: four seeds per correlation length in November and twelve in the BETSE runs of December (1,000 with the direct solver), two starts per coupling value, one or two seeds per noise level, shared by all the patterns of a tissue.</li>
+<li><strong>A deterministic simulator.</strong> Replicate noise is exactly zero, so an exact repeat tests reproducibility of the software and nothing more. The replication that carries weight is across starts and seeds, and most of those counts are small: four seeds per correlation length in November and twelve in the BETSE runs of December (1,000 with the direct solver), two starts per coupling value, one or two seeds per noise level (ten in the direct perturbation study), shared by all the patterns of a tissue.</li>
 <li><strong>The pattern count is a lower bound.</strong> It grew with every study that looked. In the September world it now seems nearly complete, but only for starts made from smoothed noise at two lengths. The November count rests on ten starts and two rounds of perturbation.</li>
-<li><strong>Basins are barely mapped.</strong> The boundary is located only along the line from A to B, and only to between 25 % and 50 %. Nothing is known about the basin sizes of C to F, D2 or E2. The shares say how often one mixture of random starts reaches each pattern, which is not a basin size.</li>
+<li><strong>Basins are barely mapped.</strong> The boundary is located only along the line from A to B, and only to between 25 % and 50 %. Nothing is known about the basin sizes of C to F, D2 or E2. The shares say how often one mixture of random starts reaches each pattern, which is not a basin size, though they do predict which patterns withstand noise.</li>
 <li><strong>Not every run settled.</strong> The convergence and channel runs stopped short of the criterion, and so did two basin runs, four returning perturbation runs (0.01 to 0.14 mV left) and one erased run of the second tissue, which is left out of the counts. The study pages give the distance left in each case.</li>
 <li><strong>A settled state could be a very slow plateau.</strong> Some runs rest for thousands of seconds before moving on. The settling rule was never met on such a plateau in the 76 runs where it could be checked, but the slowest came within a factor of four of the rate limit. For the September world this is settled: its patterns are exact steady states, stable by calculation. The November patterns have not been checked this way.</li>
 <li><strong>Topology depends on the discretisation.</strong> The tissue is a diagonal strip, so 77 % of the grid points are nearest-cell fill, and the diagrams change with the grid size. One noise model was used. The two-pattern comparison at 2 mV is not resolved by 80 draws.</li>
@@ -4435,6 +4611,11 @@
 <td>Mneme</td>
 </tr>
 <tr>
+<td>The direct perturbation results</td>
+<td><code>python studies/perturbation_direct/analyze.py studies/perturbation_direct/runs.npz</code></td>
+<td>numpy, scipy</td>
+</tr>
+<tr>
 <td>The figures in this report</td>
 <td><code>python studies/report_figures.py</code></td>
 <td>numpy, matplotlib</td>
@@ -4453,12 +4634,14 @@
 </table>
 <p>The per-cell voltage trace of every gene-network run is in <code>data/raw/betse_grn_2026-09/</code> (14 files), <code>data/raw/betse_grn_2026-11/</code> (79 files), <code>data/raw/betse_grn_2026-12/</code> (29 files) and <code>data/raw/betse_grn_2026-12_perturbation/</code> (59 files) as gzipped CSV. The convergence and channel runs are summarised in their <code>results.json</code> files; their raw output is not in the repository.</p>
 <p>For this report, the pattern distances, cell counts, voltage levels, return times and run outcomes were recomputed from the packed traces, and the accuracy of the mean-voltage statistic was replayed from the study's seed. All agreed with the study pages. One figure there was corrected (a start spread of 20.2 mV, printed as 20.3), and the exact expected accuracy of the mean-voltage statistic was added to the topology study.</p>
-<p><strong>Provenance.</strong> The September and December runs were made on a Windows workstation and the November runs in a Linux container. The 2,000 starts of the direct solver ran as a cloud job. The studies were designed, run and written up with AI assistance (Claude Code), under the rules for claims in the <a href="../SCOPE/">scope document</a>.</p>
+<p><strong>Provenance.</strong> The September and December runs were made on a Windows workstation and the November runs in a Linux container. The runs of the two direct-solver studies were made as cloud jobs. The studies were designed, run and written up with AI assistance (Claude Code), under the rules for claims in the <a href="../SCOPE/">scope document</a>.</p>
 <h2 id="open-ends">Open ends<a class="headerlink" href="#open-ends" title="Permanent link">&para;</a></h2>
 <p>These are the gaps the studies themselves name. None is scheduled.</p>
 <ul>
-<li>Whether the 24 patterns first found by the direct solver survive a disturbance, and whether patterns reached often also regrow often. In nine patterns there is a hint that they do.</li>
-<li>Whether what survives erasure is held by the polarised cells, by erasing or shuffling those instead.</li>
+<li>How the cells that erasure leaves alone rebuild a pattern, and why 19 of 33 patterns do not regrow even with those cells untouched.</li>
+<li>An erasure of the polarised cells that matches the other in size, to compare the two halves fairly.</li>
+<li>Whether the fragile patterns are as fragile in BETSE itself. The recheck used a copy of BETSE's steps.</li>
+<li>Whether return under noise measures basin size, with other kinds of noise and of start.</li>
 <li>A planned test of how the spatial scale of a start affects which pattern it reaches.</li>
 <li>Perturbation of D2 and E2, and erasure at fractions between 50 % and 100 % for D and F.</li>
 <li>A finer sweep of the Anion's coupling between 5e-15 and 1.5e-13, with more than two starts per value.</li>

@@ -1,0 +1,326 @@
+{
+ "runs": 53,
+ "same": 53,
+ "different": [],
+ "passed": true,
+ "table": [
+  {
+   "run": "pert2_A_ctrl",
+   "betse": "A",
+   "solver": "A",
+   "same": true
+  },
+  {
+   "run": "pert2_A_erase_f100",
+   "betse": "A",
+   "solver": "A",
+   "same": true
+  },
+  {
+   "run": "pert2_A_erase_f50",
+   "betse": "A",
+   "solver": "A",
+   "same": true
+  },
+  {
+   "run": "pert2_A_noise_s0p5_r1",
+   "betse": "A",
+   "solver": "A",
+   "same": true
+  },
+  {
+   "run": "pert2_A_noise_s1p0_r1",
+   "betse": "A",
+   "solver": "A",
+   "same": true
+  },
+  {
+   "run": "pert2_A_noise_s1p0_r2",
+   "betse": "A",
+   "solver": "A",
+   "same": true
+  },
+  {
+   "run": "pert2_B_ctrl",
+   "betse": "B",
+   "solver": "B",
+   "same": true
+  },
+  {
+   "run": "pert2_B_erase_f100",
+   "betse": "B",
+   "solver": "B",
+   "same": true
+  },
+  {
+   "run": "pert2_B_erase_f50",
+   "betse": "B",
+   "solver": "B",
+   "same": true
+  },
+  {
+   "run": "pert2_B_noise_s0p5_r1",
+   "betse": "B",
+   "solver": "B",
+   "same": true
+  },
+  {
+   "run": "pert2_B_noise_s1p0_r1",
+   "betse": "B",
+   "solver": "B",
+   "same": true
+  },
+  {
+   "run": "pert2_B_noise_s1p0_r2",
+   "betse": "B",
+   "solver": "B",
+   "same": true
+  },
+  {
+   "run": "pert2_new1_ctrl",
+   "betse": "new1",
+   "solver": "new1",
+   "same": true
+  },
+  {
+   "run": "pert2_new1_erase_f100",
+   "betse": "new4",
+   "solver": "new4",
+   "same": true
+  },
+  {
+   "run": "pert2_new1_erase_f50",
+   "betse": "new1",
+   "solver": "new1",
+   "same": true
+  },
+  {
+   "run": "pert2_new1_noise_s0p5_r1",
+   "betse": "new1",
+   "solver": "new1",
+   "same": true
+  },
+  {
+   "run": "pert2_new1_noise_s1p0_r1",
+   "betse": "new1",
+   "solver": "new1",
+   "same": true
+  },
+  {
+   "run": "pert2_new1_noise_s1p0_r2",
+   "betse": "new1",
+   "solver": "new1",
+   "same": true
+  },
+  {
+   "run": "pert2_new2_ctrl",
+   "betse": "new2",
+   "solver": "new2",
+   "same": true
+  },
+  {
+   "run": "pert2_new2_erase_f100",
+   "betse": "new6",
+   "solver": "new6",
+   "same": true
+  },
+  {
+   "run": "pert2_new2_erase_f50",
+   "betse": "new2",
+   "solver": "new2",
+   "same": true
+  },
+  {
+   "run": "pert2_new2_noise_s0p5_r1",
+   "betse": "new2",
+   "solver": "new2",
+   "same": true
+  },
+  {
+   "run": "pert2_new2_noise_s1p0_r1",
+   "betse": "new2",
+   "solver": "new2",
+   "same": true
+  },
+  {
+   "run": "pert2_new2_noise_s1p0_r2",
+   "betse": "new2",
+   "solver": "new2",
+   "same": true
+  },
+  {
+   "run": "pert2_new3_ctrl",
+   "betse": "new3",
+   "solver": "new3",
+   "same": true
+  },
+  {
+   "run": "pert2_new3_erase_f50",
+   "betse": "new3",
+   "solver": "new3",
+   "same": true
+  },
+  {
+   "run": "pert2_new3_noise_s0p5_r1",
+   "betse": "new3",
+   "solver": "new3",
+   "same": true
+  },
+  {
+   "run": "pert2_new3_noise_s1p0_r1",
+   "betse": "new3",
+   "solver": "new3",
+   "same": true
+  },
+  {
+   "run": "pert2_new3_noise_s1p0_r2",
+   "betse": "new3",
+   "solver": "new3",
+   "same": true
+  },
+  {
+   "run": "pert2_new4_ctrl",
+   "betse": "new4",
+   "solver": "new4",
+   "same": true
+  },
+  {
+   "run": "pert2_new4_erase_f100",
+   "betse": "new4",
+   "solver": "new4",
+   "same": true
+  },
+  {
+   "run": "pert2_new4_erase_f50",
+   "betse": "new4",
+   "solver": "new4",
+   "same": true
+  },
+  {
+   "run": "pert2_new4_noise_s0p5_r1",
+   "betse": "new4",
+   "solver": "new4",
+   "same": true
+  },
+  {
+   "run": "pert2_new4_noise_s1p0_r1",
+   "betse": "new4",
+   "solver": "new4",
+   "same": true
+  },
+  {
+   "run": "pert2_new4_noise_s1p0_r2",
+   "betse": "new4",
+   "solver": "new4",
+   "same": true
+  },
+  {
+   "run": "pert2_new5_ctrl",
+   "betse": "new5",
+   "solver": "new5",
+   "same": true
+  },
+  {
+   "run": "pert2_new5_erase_f100",
+   "betse": "A",
+   "solver": "A",
+   "same": true
+  },
+  {
+   "run": "pert2_new5_erase_f50",
+   "betse": "new5",
+   "solver": "new5",
+   "same": true
+  },
+  {
+   "run": "pert2_new5_noise_s0p5_r1",
+   "betse": "new5",
+   "solver": "new5",
+   "same": true
+  },
+  {
+   "run": "pert2_new5_noise_s1p0_r1",
+   "betse": "A",
+   "solver": "A",
+   "same": true
+  },
+  {
+   "run": "pert2_new5_noise_s1p0_r2",
+   "betse": "new5",
+   "solver": "new5",
+   "same": true
+  },
+  {
+   "run": "pert2_new6_ctrl",
+   "betse": "new6",
+   "solver": "new6",
+   "same": true
+  },
+  {
+   "run": "pert2_new6_erase_f100",
+   "betse": "new6",
+   "solver": "new6",
+   "same": true
+  },
+  {
+   "run": "pert2_new6_erase_f50",
+   "betse": "new6",
+   "solver": "new6",
+   "same": true
+  },
+  {
+   "run": "pert2_new6_noise_s0p5_r1",
+   "betse": "new6",
+   "solver": "new6",
+   "same": true
+  },
+  {
+   "run": "pert2_new6_noise_s1p0_r1",
+   "betse": "new6",
+   "solver": "new6",
+   "same": true
+  },
+  {
+   "run": "pert2_new6_noise_s1p0_r2",
+   "betse": "new6",
+   "solver": "new6",
+   "same": true
+  },
+  {
+   "run": "pert2_new7_ctrl",
+   "betse": "new7",
+   "solver": "new7",
+   "same": true
+  },
+  {
+   "run": "pert2_new7_erase_f100",
+   "betse": "new7",
+   "solver": "new7",
+   "same": true
+  },
+  {
+   "run": "pert2_new7_erase_f50",
+   "betse": "new7",
+   "solver": "new7",
+   "same": true
+  },
+  {
+   "run": "pert2_new7_noise_s0p5_r1",
+   "betse": "new7",
+   "solver": "new7",
+   "same": true
+  },
+  {
+   "run": "pert2_new7_noise_s1p0_r1",
+   "betse": "new7",
+   "solver": "new7",
+   "same": true
+  },
+  {
+   "run": "pert2_new7_noise_s1p0_r2",
+   "betse": "new7",
+   "solver": "new7",
+   "same": true
+  }
+ ]
+}
