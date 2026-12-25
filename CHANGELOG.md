@@ -13,9 +13,15 @@ All notable changes to this project will be documented in this file.
   - `studies/basins_second_tissue/`: 24 random Anion starts on the 246-cell
     September tissue, with the design and counting rules committed before
     any run. The starts reached eight stable patterns, seven of them new, so
-    the many patterns are not peculiar to the November tissue. The new
-    patterns have not been perturbed. Voltage traces in
-    `data/raw/betse_grn_2026-12/`.
+    the many patterns are not peculiar to the November tissue. Voltage
+    traces in `data/raw/betse_grn_2026-12/`.
+  - `studies/perturbation_second_tissue/`: the nine patterns of that tissue,
+    disturbed in 54 runs. 26 of 27 randomly disturbed runs returned and 5 of
+    8 fully erased ones, with one run unresolved. One pattern, new5, was
+    moved by random noise, which no November pattern was. Voltage traces in
+    `data/raw/betse_grn_2026-12_perturbation/`.
+  - `docs/RELATED_WORK.md`: reading notes on work that bears on the studies,
+    and what each suggests doing next.
   - ### Fixed (2026-12-23)
   - `studies/basins/RESULTS.md` said a start's spatial scale decides whether
     it reaches a new pattern. That rested on eight starts (Fisher exact

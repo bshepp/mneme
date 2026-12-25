@@ -1,6 +1,6 @@
 """Write the run queue for studies/run_queue.sh, leaving out finished runs.
 
-usage: make_queue.py <run_dir> [--phase init|sim]
+usage: make_queue.py <run_dir> [--phase init|sim] [--list <file>]
 
 A run is finished when its voltage export holds every frame. Any other run
 is queued, and the log markers of a run that was cut off are removed, so the
@@ -8,7 +8,8 @@ same command starts the study and picks it up after a power cut or a
 reboot. Use it only while no run is going: it cannot tell a run in progress
 from one that was cut off.
 
---phase sim queues the extension runs listed in extend_runs.txt.
+--phase sim queues the extension runs listed in extend_runs.txt. --list names
+another run list in <run_dir>; studies/perturbation_second_tissue uses it.
 """
 import argparse
 from pathlib import Path
@@ -26,8 +27,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("run_dir", type=Path)
     ap.add_argument("--phase", choices=["init", "sim"], default="init")
+    ap.add_argument("--list", help="run list to use in place of the phase's own")
     a = ap.parse_args(argv)
-    runs = (a.run_dir / LISTS[a.phase]).read_text(encoding="utf-8").split()
+    runs = (a.run_dir / (a.list or LISTS[a.phase])).read_text(encoding="utf-8").split()
     todo = [r for r in runs if n_frames(a.run_dir, r, a.phase) != FRAMES[a.phase]]
     for r in todo:
         for suffix in ("out", "done"):
