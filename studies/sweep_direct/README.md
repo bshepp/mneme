@@ -71,6 +71,14 @@ A result is said to hold generally if it holds in at least five of the six tissu
 
 One number was computed while planning: in the September tissue the uniform state is stable at 0.3 times the paper's value and unstable at 0.4 times. The grid is finer there for that reason.
 
+### Outcome of the checks
+
+| Check | Outcome |
+|---|---|
+| a. The solver away from the paper's values, against BETSE | Passed 2026-12-25 (`check_a.json`). Worst difference over the 199 samples: 0.00001 mV with the Anion's constant at 0.4 times, 0.00009 mV at 3 times, 0.0012 mV with the junctions' conductance at a tenth. In each run BETSE held the constant the solver was given, and every other constant of tissue T1 unchanged. The three runs ended in patterns with voltage ranges of 21, 42 and 36 mV, so each check had a pattern to follow |
+| b. The code at the paper's value | Passed 2026-12-25: the 500 starts on the September tissue end within 0.0000005 mV of their committed end states, in 29 patterns. BETSE's own steps agreed for all 20 starts compared |
+| c. Tests | Passed 2026-12-25 (`tests/test_sweep_direct.py`) |
+
 ### Details fixed with the scripts
 
 Settled on 2026-12-25 while writing `sweep.py` and `analyze.py`, before any run of the study.
@@ -94,8 +102,8 @@ Settled on 2026-12-25 while writing `sweep.py` and `analyze.py`, before any run 
 |---|---|---|
 | Design | No | This page |
 | The script and the analysis, with tests (check c) | No | Done 2026-12-25, check c passed |
-| Check b | No | Not started |
-| Check a | Yes, three runs as a cloud job | Not started |
+| Check b | No | Done 2026-12-25 as a cloud job, passed |
+| Check a | Yes, three runs as a cloud job | Done 2026-12-25, passed |
 | The runs, with check d | No | Not started |
 | RESULTS.md and the studies report | No | Not started |
 

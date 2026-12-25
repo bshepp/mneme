@@ -1,5 +1,6 @@
 """Tests for the coupling sweep with the direct solver (studies/sweep_direct)."""
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -157,3 +158,12 @@ def test_check_b_passes_on_committed_states_and_fails_on_changed_ones():
     data["states_v"][7, 3] += 0.001
     b = an.check_b(data)
     assert not b["passed"] and b["worst_mV"] == pytest.approx(0.001)
+
+
+def test_committed_check_a_passed():
+    a = json.loads((STUDY / "check_a.json").read_text(encoding="utf-8"))
+    assert a["passed"] and set(a) == {"D0.4", "D3", "G0.1", "passed"}
+    for k in ("D0.4", "D3", "G0.1"):
+        assert a[k]["samples"] == 199 and a[k]["worst_mV"] <= 0.01
+        assert a[k]["constant_relative_difference"] <= 1e-12 and not a[k]["other_constants_that_differ"]
+        assert a[k]["voltage_range_at_end_mV"] > 20          # a pattern formed, so the check had something to follow
