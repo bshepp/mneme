@@ -1,0 +1,138 @@
+"""The criteria and the per-tissue pipeline of studies/several_tissues."""
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+STUDY = Path(__file__).resolve().parents[1] / "studies" / "several_tissues"
+
+
+def by_path(name):
+    spec = importlib.util.spec_from_file_location(f"several_tissues_{name}", STUDY / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+an = by_path("analyze")
+run = by_path("run")
+
+
+# ---- the rule for repeating ----
+
+def test_verdict():
+    assert [an.verdict(k) for k in range(6)] == ["does not repeat"] * 3 + ["mixed", "repeats", "repeats"]
+
+
+def runs_like(p_upper=0.001, low=0.2, junction=0.0, rho=0.8, p_noise=0.001, p_erasure=0.01, medians=(40, 8),
+              testable=True, patterns=20):
+    return dict(
+        question_2=dict(counted=patterns, p_upper=p_upper),
+        question_3=dict(all=dict(noise=dict(testable=testable, rho=rho, p=p_noise),
+                                 erasure=dict(testable=testable, p=p_erasure, median_starts=list(medians)))),
+        question_4=dict(testable=testable, patterns=patterns,
+                        steps=dict(arrangement=dict(interval=[low, 0.5]), junctions=dict(step=junction))))
+
+
+def test_criteria_on_made_up_results():
+    start = dict(patterns=20)
+    noise = dict(testable=True, p=0.01, median_starts=[3.0, 60.0])
+    assert an.criteria(start, runs_like(), noise) == {r: True for r in an.RESULTS}
+    assert an.criteria(dict(patterns=9), runs_like(), noise)["R1"] is False
+    assert an.criteria(start, runs_like(p_upper=0.2), noise)["R2"] is False
+    assert an.criteria(start, runs_like(low=-0.01), noise)["R3"] is False
+    assert an.criteria(start, runs_like(junction=-0.06), noise)["R4"] is False
+    assert an.criteria(start, runs_like(junction=0.05), noise)["R4"] is True
+    assert an.criteria(start, runs_like(rho=-0.8), noise)["R5"] is False          # the wrong direction
+    assert an.criteria(start, runs_like(p_noise=0.06), noise)["R5"] is False
+    assert an.criteria(start, runs_like(medians=(8, 40)), noise)["R6"] is False   # the wrong direction
+    assert an.criteria(start, runs_like(p_erasure=0.2), noise)["R6"] is False
+    assert an.criteria(start, runs_like(), dict(testable=True, p=0.01, median_starts=[60.0, 3.0]))["R7"] is False
+    untestable = an.criteria(start, runs_like(testable=False), dict(testable=False, p=None, median_starts=[None, 5.0]))
+    assert [untestable[r] for r in ("R3", "R5", "R6", "R7")] == [None] * 4
+    assert untestable["R1"] and untestable["R2"] and untestable["R4"]
+
+
+def test_weakest_noise():
+    def table(lost, kept):
+        return ([dict(random_starts=x, noise={"0.5": 0.7}) for x in lost]
+                + [dict(random_starts=x, noise={"0.5": 1.0}) for x in kept])
+    r = an.weakest_noise(table([1, 2, 3, 4], [50, 60, 70, 80, 90, 100]))
+    assert r["testable"] and r["p"] == pytest.approx(2 / 210) and r["median_starts"] == [2.5, 75.0]
+    r = an.weakest_noise(table([1, 2], [50, 60, 70]))
+    assert not r["testable"] and r["p"] is None and r["patterns_that_lose"] == 2
+    r = an.weakest_noise(table([], [50, 60, 70]))
+    assert not r["testable"] and r["median_starts"][0] is None
+
+
+def test_summary_counts_untestable_as_not_holding():
+    def one(marks):
+        table = [dict(erase_depol=1.0, erase_depol_scatter=0.1, erase_pol=None, erase_pol_scatter=0.0)]
+        return dict(criteria=dict(zip(an.RESULTS, marks)), table=table,
+                    erasure_depolarised=dict(returned=1, counted=1), erasure_polarised=dict(returned=0, counted=0))
+    tissues = {k: one([True, True, True, True, True, k != "T1", None if k in ("T1", "T2") else True])
+               for k in an.TISSUES}
+    s = an.summary(tissues)
+    assert s["results"]["R1"]["verdict"] == "repeats" and s["results"]["R6"]["verdict"] == "repeats"
+    assert s["results"]["R7"] == dict(holds=3, fails=0, untestable=2, verdict="mixed",
+                                      by_tissue=dict(T1=None, T2=None, T3=True, T4=True, T5=True))
+    pooled = s["pooled"]["erasure_depolarised"]
+    assert (pooled["returned"], pooled["counted"]) == (5, 5) and pooled["p"] == pytest.approx(0.1 ** 5)
+    assert s["pooled"]["erasure_polarised"]["counted"] == 0
+
+
+# ---- check b of the design: the code against September ----
+
+@pytest.fixture(scope="module")
+def september():
+    return an.tissue(an.september())
+
+
+def test_september_passes_every_criterion(september):
+    assert september["criteria"] == {r: True for r in an.RESULTS}
+    assert (september["cells"], september["junctions"]) == (246, 651)
+    start = september["starts"]
+    assert start["patterns"] == 33 and start["counts"][:3] == [397, 267, 212] and start["starts"] == 2000
+    assert start["seen_once"] == 5 and start["richness"] == pytest.approx(36.3, abs=0.05)
+    assert september["erasure_depolarised"]["returned"] == 14
+    assert september["weakest_noise"]["patterns_that_lose"] == 7
+    committed = json.loads((STUDY.parent / "perturbation_direct" / "results.json").read_text(encoding="utf-8"))
+    assert september["often_reached"]["noise"]["rho"] == pytest.approx(committed["question_3"]["all"]["noise"]["rho"])
+    assert september["ladder_depolarised"]["mean_return_share"] == pytest.approx(
+        committed["question_4"]["mean_return_share"])
+
+
+def test_patterns_and_runs_of_september_come_out_as_committed():
+    t = run.solver.Tissue()
+    data = run.counting.load(run.DIRECT / "starts.npz")
+    known = run.patterns(t, data["v_mV"], data["anion"])
+    with np.load(run.PERTURB / "runs.npz") as f:
+        committed = {k: f[k] for k in f.files}
+    assert [p["name"] for p in known[:2]] == ["p01", "p02"] and len(known) == 33
+    assert [p["starts"] for p in known] == list(committed["pattern_starts"])
+    assert max(np.abs(p["y"][:t.n] * 1e3 - v).max() for p, v in zip(known, committed["pattern_v"])) < 1e-9
+    assert all(np.array_equal(p["depol"], d) for p, d in zip(known, committed["pattern_depol"]))
+    # Two disturbance runs through this study's own path end where the committed ones did.
+    run.ready(run.solver.TISSUE, known)
+    labels = [str(x) for x in committed["labels"]]
+    for k, label in ((0, "erase_depol"), (25, "noise_s0p5_r1")):
+        r = run.disturbed_run(k, label, False)
+        row = np.flatnonzero((committed["run_pattern"] == k) & (committed["run_label"] == labels.index(label)))[0]
+        assert np.abs(r["v"] - committed["states_v"][committed["state"][row]]).max() < 1e-6
+
+
+def test_compact_and_uniform_starts_are_handled():
+    v = np.array([[1.0, 2.0], [np.nan, np.nan], [1.0, 2.0], [5.0, 5.0]])
+    states, index = run.compact(v)
+    assert list(index) == [0, -1, 0, 1] and states.shape == (2, 2)
+    data = dict(start_state=np.array([0, -1, 0, 1, 2]),
+                start_states_v=np.array([[-60.0, -20.0], [-40.0, -40.2], [-20.0, -60.0]]),
+                start_slowest=np.array([-0.002, np.nan, -0.002, -0.01, -0.001]),
+                start_port_gap=np.array([0.05, np.nan, np.nan, 3.0, np.nan]))
+    s = an.starts(data)
+    assert (s["starts"], s["unresolved"], s["uniform"], s["patterns"], s["counts"]) == (5, 1, 1, 2, [2, 1])
+    assert s["integrator_check"]["different"] == 1 and s["seen_once"] == 1

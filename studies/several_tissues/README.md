@@ -1,6 +1,6 @@
 # Several tissues: do the results repeat?
 
-**Status:** design, written 2026-12-25. No script of this study has been written and nothing has been run.
+**Status:** the design was committed on 2026-12-25 before any code (commit `ed21444`). Additions since are dated.
 
 Every gene-network result of the last four studies comes from one tissue: the September world of 246 cells. That is the first limit named on each of their results pages. It stood because a BETSE run takes half an hour. The direct solver follows a run in seconds, so the whole of the last two studies can be repeated on other tissues for a few cents.
 
@@ -58,6 +58,25 @@ Added 2026-12-25 with the first script, before any run of the study.
 | **c. The criteria.** Tests of R1 to R7 on made-up data with known answers | All pass |
 | **d. In the study.** As in the two studies: 200 of each tissue's starts and 14 runs of every pattern are also followed with BETSE's own time steps | Reported, with the limit it puts on the integrator's rate of different destinations |
 
+### Outcome of the checks
+
+| Check | Outcome |
+|---|---|
+| a. Each tissue against BETSE | CHECK_A |
+| b. The code against September | Passed 2026-12-25: the same 33 patterns in the same order, to 10⁻⁹ mV, and the committed end state for two disturbance runs. The September tissue passes all seven criteria (`tests/test_several_tissues.py`) |
+| c. The criteria | Passed 2026-12-25 (the same tests) |
+
+### Details fixed with the scripts
+
+Settled on 2026-12-25 while writing `run.py` and `analyze.py`, before any tissue's runs.
+
+- **R5 to R7 use plain p values,** each against 0.05, with no correction between them. The rule of four tissues in five guards against luck.
+- **R7** uses the exact rank-sum test of the perturbation study.
+- **A start that ends uniform** counts as no pattern, as in September. An unresolved or failed start is listed and left out.
+- **Check d for the starts** follows the rule of the perturbation study: if BETSE's own steps are not within 1 mV of the integrator's end state in the same simulated time, they are given as long again, once.
+- **Pooled over the five tissues,** the two erasure counts are also set against their measured chance levels. This is reported and is no criterion.
+- **The September tissue is put through the same script** from its committed files, so that its column in the results is computed the same way.
+
 Check a is the only part that needs BETSE: five runs of about half an hour each, and the seeding of the five worlds. The solver's side of the comparison runs on the workstation. If it fails for a tissue, the study stops until the reason is found, and the fix and its date are written here.
 
 ## What these numbers can carry
@@ -79,8 +98,8 @@ Check a is the only part that needs BETSE: five runs of about half an hour each,
 | Step | Needs BETSE? | Status |
 |---|---|---|
 | Design | No | This page |
-| Seeding the five worlds, and their check runs | Yes | Not started |
-| The scripts and the analysis, with tests (checks b and c) | No | Not started |
+| Seeding the five worlds, and their check runs | Yes | Started 2026-12-25 as a cloud job |
+| The scripts and the analysis, with tests (checks b and c) | No | Done 2026-12-25, both passed |
 | Check a | No, once the runs are exported | Not started |
 | The runs, with check d | No | Not started |
 | RESULTS.md and the studies report | No | Not started |
