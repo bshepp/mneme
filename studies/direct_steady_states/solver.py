@@ -8,7 +8,7 @@ installed and gives the same numbers without it.
 from pathlib import Path
 
 import numpy as np
-from scipy.integrate import solve_ivp
+from scipy.integrate import BDF, solve_ivp
 from scipy.sparse import coo_matrix, csc_matrix
 from threadpoolctl import ThreadpoolController
 
@@ -200,12 +200,22 @@ def eigenvalues(t, y):
 # ---- paths ----
 
 def integrate(t, y, seconds, t_eval=None, rtol=1e-6):
+    """The state after `seconds`, or with t_eval the states at those times (one row each)."""
     atol = np.r_[np.full(t.n, 1e-8), np.full(t.n, 1e-7), np.full(t.m, 1e-7)]
+    if t_eval is None:
+        # The steps solve_ivp would take, kept nowhere: a path that never settles takes millions.
+        s = BDF(lambda _, x: rhs(t, x), 0.0, y, seconds, rtol=rtol, atol=atol, jac=lambda _, x: jacobian(t, x))
+        message = None
+        while s.status == "running":
+            message = s.step()
+        if s.status != "finished":
+            raise RuntimeError(f"integration failed: {message}")
+        return s.y
     s = solve_ivp(lambda _, x: rhs(t, x), (0.0, seconds), y, method="BDF", rtol=rtol, atol=atol,
                   jac=lambda _, x: jacobian(t, x), t_eval=t_eval)
     if not s.success:
         raise RuntimeError(f"integration failed: {s.message}")
-    return s.y.T if t_eval is not None else s.y[:, -1]
+    return s.y.T
 
 
 def settle(t, y, close=1e-5, limit=1e6):
