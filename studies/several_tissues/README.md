@@ -40,6 +40,15 @@ The September numbers in R5 and R6 are those for all 33 patterns. In a new tissu
 
 The counting rules are those of the two studies, word for word: the end of a run, unresolved and failed runs, the 1.0 mV threshold, the outcomes, control first. A pattern is depolarised where its voltage is above the midpoint between its lowest and highest cell.
 
+### How the tissues are made
+
+Added 2026-12-25 with the first script, before any run of the study.
+
+- **Each world can be made again.** BETSE places the cells with numpy's random generator. That generator is set to the tissue's number, 1 to 5, before BETSE seeds the world (`tissues.py seed`).
+- **BETSE runs as a cloud job** (`cloud_tissues.sh`), with the versions of the workstation's BETSE install. The workstation was busy with other work, and BETSE runs at low priority made no progress there. The job seeds T1 twice to show that the same number gives the same world.
+- **What comes back** is each tissue as the solver needs it, and the voltage of every cell at every sample of the check run, kept to 4 × 10⁻⁶ mV. The BETSE world files stay in the job and can be made again from the tissue's number.
+- The wrapper was tried once on the workstation, for T1: 252 cells. Nothing else of that world was looked at.
+
 ## Checks before the runs
 
 | Check | Passes if |
@@ -49,7 +58,7 @@ The counting rules are those of the two studies, word for word: the end of a run
 | **c. The criteria.** Tests of R1 to R7 on made-up data with known answers | All pass |
 | **d. In the study.** As in the two studies: 200 of each tissue's starts and 14 runs of every pattern are also followed with BETSE's own time steps | Reported, with the limit it puts on the integrator's rate of different destinations |
 
-Check a is the only part that needs BETSE: five runs of about half an hour each, and the seeding of the five worlds. If it fails for a tissue, the study stops until the reason is found, and the fix and its date are written here.
+Check a is the only part that needs BETSE: five runs of about half an hour each, and the seeding of the five worlds. The solver's side of the comparison runs on the workstation. If it fails for a tissue, the study stops until the reason is found, and the fix and its date are written here.
 
 ## What these numbers can carry
 
