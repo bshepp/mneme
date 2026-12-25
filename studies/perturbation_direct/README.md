@@ -1,6 +1,6 @@
 # What survives erasure: disturbing all 33 patterns
 
-**Status:** design, written 2026-12-25. No script of this study has been written and nothing has been run.
+**Status:** the design was committed on 2026-12-25 before any code (commit `90ba5ad`). The scripts are written and checks a and c have passed ([below](#outcome-of-the-checks)). Additions since are dated.
 
 [studies/direct_steady_states](../direct_steady_states/RESULTS.md) found 33 stable voltage patterns in the September tissue. Only nine of them have been disturbed, in BETSE ([studies/perturbation_second_tissue](../perturbation_second_tissue/RESULTS.md)). Those runs left three things open:
 
@@ -118,6 +118,24 @@ Check b is the only part of this study that needs BETSE: three runs of about hal
 
 If check a or b fails, the study stops until the reason is found, and the fix and its date are written here.
 
+### Outcome of the checks
+
+| Check | Outcome |
+|---|---|
+| a. December's outcomes | Passed 2026-12-25: the same outcome in 53 of 53 (`check_a.json`) |
+| b. New kinds of state, in BETSE | CHECK_B |
+| c. The disturbances | Passed 2026-12-25 (`tests/test_perturbation_direct.py`) |
+
+### Details fixed with the scripts
+
+Settled on 2026-12-25 while writing `run.py` and `analyze.py`, before check b and before any run of the study.
+
+- **Displacement** is the largest per-cell voltage difference from the pattern 30 s after the change, as in the earlier studies.
+- **Question 3.** The rank-sum test is exact, with shared ranks for ties. The p of the rank correlation comes from 200,000 random reorderings. Holm's correction covers the tests that can be made: if one is untestable, the other stands alone.
+- **Questions 4 and 5.** Intervals come from 10,000 resamples of the patterns. A pattern with a run left out on any rung is left out of that ladder.
+- **Check d.** If BETSE's own steps have not come within 1 mV of the integrator's end state in the same simulated time, they are given as long again once before the two are compared.
+- **Question 2 with a run left out.** A pattern whose single erased run is unresolved is left out of the count, as new3 was in December.
+
 ## Not covered
 
 - Real tissue, BETSE's full solver, or another tissue or parameter set.
@@ -129,11 +147,11 @@ If check a or b fails, the study stops until the reason is found, and the fix an
 | Step | Needs BETSE? | Status |
 |---|---|---|
 | Design | No | This page |
-| The disturbances, the run script and the analysis, with tests | No | Not started |
-| Checks a and c | No | Not started |
+| The disturbances, the run script and the analysis, with tests | No | Done 2026-12-25 |
+| Checks a and c | No | Done 2026-12-25, both passed |
 | Check b | Yes, three runs | Not started |
-| Timing trial on seeds outside the study | No | Not started |
+| Timing trial on seeds outside the study | No | Done 2026-12-25, below |
 | The 5,478 runs, with check d | No | Not started |
 | RESULTS.md and the studies report | No | Not started |
 
-**Cost.** Not measured. At the 3 to 5 s a start took in the last study, the runs need 5 to 8 hours of one processor core, and check d another 2 to 4: about an hour to an hour and a half as a cloud job on eight processors. The timing trial decides. If the job would take more than 12 hours, the number of seeds is lowered here before any run.
+**Cost.** Estimated at first from the last study: about an hour to an hour and a half as a cloud job on eight processors, with a limit of 12 hours above which the number of seeds would be lowered. **Measured 2026-12-25** on 18 runs with seed 101, which the study does not use (patterns A, new21 and new25): 6 s a run, and 40 s for a run that is also followed with BETSE's own steps. None failed or was unresolved. The study then needs about 14 hours of one processor core, or about two hours on eight. That is inside the limit, so the seeds stay as designed. The outcomes of those 18 runs were seen. They are no part of the study and are not reported.
