@@ -260,7 +260,7 @@ def test_betse_form_counts_what_the_sampled_starts_do():
     done, osc, not_done = sweep.SETTLED, sweep.OSCILLATING, sweep.UNRESOLVED
     data = dict(tissue=np.array(["T1", "T1", "T1", "T2", "T2"]), kind=np.array(["D", "D", "G", "G", "G"]),
                 factor=np.array([3.0, 3.0, 0.3, 0.3, 0.3]), plain_swing=np.array([10.0, 12.0, 8.0, 20.0, 5.0]),
-                outcome=np.array([osc, done, done, osc, not_done]), swing=np.array([11.0, np.nan, np.nan, 19.0, np.nan]),
+                outcome=np.array([osc, done, done, osc, not_done]), swing=np.array([10.5, np.nan, np.nan, 19.0, np.nan]),
                 range_mV=np.array([np.nan, 40.0, 0.2, np.nan, np.nan]))
     found = an.betse_form(data)
     assert found["all"] == dict(sampled=5, oscillating=2, settled_in_a_pattern=1, settled_uniform=1,
@@ -268,4 +268,24 @@ def test_betse_form_counts_what_the_sampled_starts_do():
     assert found["by_value"]["D3"]["oscillating"] == 1 and found["by_value"]["G0.3"]["settled_uniform"] == 1
     assert found["by_tissue"]["T2"] == dict(sampled=2, oscillating=1, settled_in_a_pattern=0, settled_uniform=0,
                                             unresolved=1, failed=0)
-    assert found["swing_against_the_equations"] == pytest.approx([0.95, 1.025, 1.1])
+    assert found["swing_against_the_equations"] == pytest.approx([0.95, 1.0, 1.05])
+    assert found["swing_within"] == {"10 %": 2, "2 %": 0}
+
+
+# ---- the committed results ----
+
+def test_the_committed_results_say_what_the_results_page_says():
+    d = json.loads((STUDY / "results.json").read_text(encoding="utf-8"))
+    assert {k: d["summary"][k]["verdict"] for k in an.RESULTS} == \
+        {"W1": "holds generally", "W2": "does not hold", "W3": "mixed"}
+    assert sorted(d["tissues"]) == ["T1", "T2", "T3", "T4", "T5", "september"]
+    september = d["tissues"]["september"]["values"]
+    assert september["D1"]["patterns"] == 29                      # check b: the committed starts' count
+    assert all(t["values"]["D0.1"]["uniform"] == 500 and t["values"]["G3"]["uniform"] == 500
+               and t["values"]["G10"]["uniform"] == 500 for t in d["tissues"].values())
+    assert all(0.33 < t["onset"] < 0.37 for t in d["tissues"].values())
+    assert sum(v["failed"] for t in d["tissues"].values() for v in t["values"].values()) == 0
+    form = d["betse_form"]["all"]
+    assert (form["sampled"], form["oscillating"], form["settled_in_a_pattern"]) == (140, 137, 3)
+    with np.load(STUDY / "betse_form.npz") as f:
+        assert an.betse_form({k: f[k] for k in f.files}) == d["betse_form"]

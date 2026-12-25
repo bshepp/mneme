@@ -164,6 +164,7 @@ def betse_form(data):
     ratio = data["swing"][both] / data["plain_swing"][both]
     return dict(all=count(np.ones(len(labels), dtype=bool)),
                 swing_against_the_equations=[float(x) for x in np.percentile(ratio, [0, 50, 100])] if both.any() else None,
+                swing_within={"10 %": int((np.abs(ratio - 1) <= 0.10).sum()), "2 %": int((np.abs(ratio - 1) <= 0.02).sum())},
                 by_value={v: count(labels == v) for v in dict.fromkeys(labels)},
                 by_tissue={str(k): count(data["tissue"] == k) for k in dict.fromkeys(data["tissue"])})
 

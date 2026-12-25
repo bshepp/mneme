@@ -12291,5 +12291,148 @@
    "of": 6,
    "verdict": "mixed"
   }
+ },
+ "betse_form": {
+  "all": {
+   "sampled": 140,
+   "oscillating": 137,
+   "settled_in_a_pattern": 3,
+   "settled_uniform": 0,
+   "unresolved": 0,
+   "failed": 0
+  },
+  "swing_against_the_equations": [
+   0.6840939815363865,
+   1.0012626681243477,
+   20.278596903353645
+  ],
+  "swing_within": {
+   "10 %": 124,
+   "2 %": 107
+  },
+  "by_value": {
+   "D1.5": {
+    "sampled": 16,
+    "oscillating": 16,
+    "settled_in_a_pattern": 0,
+    "settled_uniform": 0,
+    "unresolved": 0,
+    "failed": 0
+   },
+   "D3": {
+    "sampled": 30,
+    "oscillating": 30,
+    "settled_in_a_pattern": 0,
+    "settled_uniform": 0,
+    "unresolved": 0,
+    "failed": 0
+   },
+   "D4": {
+    "sampled": 25,
+    "oscillating": 24,
+    "settled_in_a_pattern": 1,
+    "settled_uniform": 0,
+    "unresolved": 0,
+    "failed": 0
+   },
+   "G0.3": {
+    "sampled": 30,
+    "oscillating": 29,
+    "settled_in_a_pattern": 1,
+    "settled_uniform": 0,
+    "unresolved": 0,
+    "failed": 0
+   },
+   "D1": {
+    "sampled": 11,
+    "oscillating": 10,
+    "settled_in_a_pattern": 1,
+    "settled_uniform": 0,
+    "unresolved": 0,
+    "failed": 0
+   },
+   "D2": {
+    "sampled": 14,
+    "oscillating": 14,
+    "settled_in_a_pattern": 0,
+    "settled_uniform": 0,
+    "unresolved": 0,
+    "failed": 0
+   },
+   "D0.5": {
+    "sampled": 7,
+    "oscillating": 7,
+    "settled_in_a_pattern": 0,
+    "settled_uniform": 0,
+    "unresolved": 0,
+    "failed": 0
+   },
+   "D0.8": {
+    "sampled": 5,
+    "oscillating": 5,
+    "settled_in_a_pattern": 0,
+    "settled_uniform": 0,
+    "unresolved": 0,
+    "failed": 0
+   },
+   "G0.1": {
+    "sampled": 2,
+    "oscillating": 2,
+    "settled_in_a_pattern": 0,
+    "settled_uniform": 0,
+    "unresolved": 0,
+    "failed": 0
+   }
+  },
+  "by_tissue": {
+   "september": {
+    "sampled": 19,
+    "oscillating": 19,
+    "settled_in_a_pattern": 0,
+    "settled_uniform": 0,
+    "unresolved": 0,
+    "failed": 0
+   },
+   "T1": {
+    "sampled": 20,
+    "oscillating": 19,
+    "settled_in_a_pattern": 1,
+    "settled_uniform": 0,
+    "unresolved": 0,
+    "failed": 0
+   },
+   "T2": {
+    "sampled": 32,
+    "oscillating": 32,
+    "settled_in_a_pattern": 0,
+    "settled_uniform": 0,
+    "unresolved": 0,
+    "failed": 0
+   },
+   "T3": {
+    "sampled": 23,
+    "oscillating": 23,
+    "settled_in_a_pattern": 0,
+    "settled_uniform": 0,
+    "unresolved": 0,
+    "failed": 0
+   },
+   "T4": {
+    "sampled": 31,
+    "oscillating": 29,
+    "settled_in_a_pattern": 2,
+    "settled_uniform": 0,
+    "unresolved": 0,
+    "failed": 0
+   },
+   "T5": {
+    "sampled": 15,
+    "oscillating": 15,
+    "settled_in_a_pattern": 0,
+    "settled_uniform": 0,
+    "unresolved": 0,
+    "failed": 0
+   }
+  }
  }
 }

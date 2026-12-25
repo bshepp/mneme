@@ -124,6 +124,8 @@ Written after the counts of the runs were seen and after the six BETSE runs of t
 
 **The check.** At every tissue and value where starts oscillate, the first five such starts, or all where there are fewer, are followed again with BETSE's time step in the equations, by the rule of the study's runs (`sweep.py sample` and `betse-form`; 140 starts, listed in `oscillating_sample.json`). Reported, with no criterion: how many still oscillate and how many settle, per value and tissue, and their swing against that of the equations.
 
+**Outcome:** 137 of the 140 still oscillate and 3 settle in a pattern ([RESULTS.md](RESULTS.md#starts-that-oscillate)).
+
 **What it can carry.** Five starts per tissue and value give no share to speak of; the totals over tissues say more. It is not BETSE: at the paper's values the term reproduced BETSE's behaviour in every case tried, and at other values that was not tried against BETSE.
 
 ## Not covered
@@ -141,6 +143,7 @@ Written after the counts of the runs were seen and after the six BETSE runs of t
 | Check b | No | Done 2026-12-25 as a cloud job, passed |
 | Check a | Yes, three runs as a cloud job | Done 2026-12-25, passed |
 | The runs, with check d | No | First attempt 2026-12-25 failed: see "Starts that oscillate". Second attempt the same day as 18 jobs, three per tissue (commit `bde0799`): all 18 back, each verified by its hash, no start failed |
-| RESULTS.md and the studies report | No | Not started |
+| RESULTS.md | No | Done 2026-12-25: [RESULTS.md](RESULTS.md) |
+| The studies report and the other project pages | No | Not started: they wait for the several-tissues study, which this branch builds on |
 
 **Cost.** Not measured. At the paper's value a start takes about 6 s of one processor core. Runs near the onset settle slowly and may take several times longer. One cloud job per tissue, each with a limit of eight hours. In the first attempt the values up to twice the Anion's constant took 0.7 to 3.1 hours per tissue on eight processors, and the values above did not finish.
