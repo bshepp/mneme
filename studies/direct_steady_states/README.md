@@ -1,6 +1,6 @@
 # Direct steady states: how many stable patterns does the tissue have?
 
-**Status:** the design was committed on 2026-12-25 before any code (commit `707dae8`). The solver is written and passed every check of step 1 ([outcome](#outcome-of-step-1)); questions 1 and 2 are answered there. The 2,000 starts have not been run. Changes to the design since are dated.
+**Status:** the design was committed on 2026-12-25 before any code (commit `707dae8`). The solver passed every check of step 1 ([outcome](#outcome-of-step-1)), and the study was run the same day; see [RESULTS.md](RESULTS.md). Changes to the design since are dated.
 
 Every pattern so far was found by simulating the tissue in BETSE until it stopped changing, at 17 to 33 minutes a run. That has two costs. Twenty-four random starts found eight patterns, four of them once, so many may be unseen. And "stopped changing" is a judgement: one run crept along for thousands of seconds at 3.9 times the rate limit ([perturbation on the second tissue](../perturbation_second_tissue/RESULTS.md)), and a slower one would have been counted as settled.
 
@@ -29,7 +29,7 @@ Read on 2026-12-25 from the BETSE 1.5.0 source (`_run_fast_sim_core_loop`, `run_
 Three facts make this tractable:
 
 - **At rest, only `c` is unknown.** Given `c`, the voltage solves a linear system, and `g` follows from the voltage. A steady state is therefore a root of 246 equations in 246 unknowns.
-- **BETSE's time step moves the steady states by less than 0.1 mV.** *(Corrected 2026-12-25. The design first said that it does not move them at all.)* BETSE applies a step's production and decay before it computes the flux, so its resting states solve the equations with `c + 0.01 s × (production − decay)` in the flux. The solver can use either form. The checks against BETSE's paths use BETSE's form; the study uses the equations themselves.
+- **BETSE's time step moves the steady states only slightly:** by less than 0.1 mV for the nine known patterns. *(Corrected 2026-12-25. The design first said that it does not move them at all.)* BETSE applies a step's production and decay before it computes the flux, so its resting states solve the equations with `c + 0.01 s × (production − decay)` in the flux. The solver can use either form. The checks against BETSE's paths use BETSE's form; the study uses the equations themselves.
 - **The mean Anion is known.** Junctions only move Anion between cells, so at rest its volume-weighted mean is production over decay, exactly 1. In the saved state of A it is 1.0000000000000.
 
 In the fast solver the voltage coupling `G_gj` does not depend on `g`; only the Anion's flux does. The solver must copy that, because the aim is to match BETSE.
@@ -146,8 +146,9 @@ For question 5, December also hinted that new6 is reached by fine starts and new
 | `export_tissue.py`, port, integrator, root finder, stability, with tests | No, only the saved states | Done 2026-12-25 |
 | Step 1 checks, committed with their outcome | No | Done 2026-12-25, all passed |
 | Timing trial on a few starts outside the study's seeds | No | Done 2026-12-25, below |
-| Step 2 | No | Not started |
-| RESULTS.md and the studies report | No | Not started |
+| `analyze.py`, before the starts were run | No | Done 2026-12-25 (commit `6ed7f93`) |
+| Step 2 | No | Done 2026-12-25, as a cloud job (`cloud_job.sh`) |
+| [RESULTS.md](RESULTS.md) and the studies report | No | Done 2026-12-25 |
 
 **Cost.** Twenty starts (seeds 5001 to 5010 at each length) took 2.9 s each on average and 4.7 s at most; the port took 13 s for each of four, and agreed. The 2,000 starts and 200 port runs should then need about 2.3 hours of one processor core, well inside the limit set here before the trial (12 hours on six processes). The number of starts stays at 2,000. The patterns those 20 starts reached were not looked at.
 

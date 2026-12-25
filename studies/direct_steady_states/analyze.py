@@ -1,9 +1,10 @@
 """Questions 3 to 5 of README.md, from the output of `study.py starts`.
 
-usage: analyze.py <starts.npz> [--out results.json]
+usage: analyze.py <starts.npz> [--out results.json] [--compact starts.npz]
 
-The nine known patterns come from the committed BETSE traces. Written and
-committed before the 2,000 starts were run.
+The nine known patterns come from the committed BETSE traces. The counting was
+written and committed before the 2,000 starts were run (commit 6ed7f93); only
+the compact file form was added later.
 """
 import argparse
 import json
@@ -33,6 +34,29 @@ REFERENCES = {
 }
 DECEMBER = set(REFERENCES) - {"B"}          # the eight that the 24 starts reached
 DECEMBER_UNSEEN, DECEMBER_COUNT = 4 / 24, 14
+
+
+def load(path):
+    """The output of `study.py starts`, or its compact form from compact()."""
+    with np.load(path) as f:
+        data = {k: f[k] for k in f.files}
+    if "state" in data:
+        state = data.pop("state")
+        for k in ("v_mV", "anion"):
+            data[k] = data[k][state]
+    return data
+
+
+def compact(source, target):
+    """Store each distinct state once. Every start keeps its own row number."""
+    data = load(source)
+    if np.isnan(data["slowest"]).any():
+        raise SystemExit("unresolved starts are not covered")
+    _, first, state = np.unique(data["v_mV"], axis=0, return_index=True, return_inverse=True)
+    data.update(v_mV=data["v_mV"][first], anion=data["anion"][first], state=np.ravel(state))
+    for k in ("took_s", "port_took_s"):
+        data.pop(k, None)
+    np.savez_compressed(target, **data)
 
 
 def references():
@@ -174,9 +198,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("starts", type=Path)
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--compact", type=Path, help="also write the starts in compact form")
     a = ap.parse_args()
-    with np.load(a.starts) as f:
-        result = analyse({k: f[k] for k in f.files}, references())
+    if a.compact:
+        compact(a.starts, a.compact)
+    result = analyse(load(a.starts), references())
     if a.out:
         a.out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({**result, "table": result["table"][:25]}, indent=1))

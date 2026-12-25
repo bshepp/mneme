@@ -63,6 +63,7 @@ So the November account, that fine starts are smoothed away and the tissue falls
 ## What this does and does not show
 
 - **Many stable patterns under one parameter set is not peculiar to the November tissue.** It now holds in two seeded worlds that differ in the random placement of their cells.
+- **Later work found many more.** *(Added 2026-12-25.)* With 2,000 starts the same tissue reaches 33 patterns, and 35 % of starts end outside the eight found here ([studies/direct_steady_states](../direct_steady_states/RESULTS.md)). The 0.17 above was too low.
 - **The count is a lower bound.** Four of the eight patterns were seen once, which is what gives the 0.17 above. A pattern never seen, B among them, could still be reached by up to 14 % of such starts.
 - **Reached from more than one start:** A, new1, new3 and new6. The others rest on one start each.
 - **Not shown here: that the new patterns survive a disturbance.** None was perturbed in this study. [studies/perturbation_second_tissue](../perturbation_second_tissue/RESULTS.md) did that next.

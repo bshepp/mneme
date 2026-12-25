@@ -1,5 +1,6 @@
 """The counting rules of studies/direct_steady_states on made-up starts."""
 import importlib.util
+import json
 from pathlib import Path
 
 import numpy as np
@@ -45,6 +46,19 @@ def test_counts_names_and_leaves_out(ref):
     assert r["question_4"]["outside_decembers_eight"] == pytest.approx(1 / 9)
     assert r["integrator_check"]["different"] == 1
     assert r["question_5"]["outside_A_and_B"]["table"] == [[0, 5], [4, 0]]
+
+
+def test_committed_starts_give_the_committed_results(ref):
+    data = an.load(STUDY / "starts.npz")
+    assert len(data["seed"]) == 2000 and data["v_mV"].shape == (2000, 246)
+    assert sorted(data["seed"][data["length"] == 25]) == list(range(1001, 2001))
+    assert sorted(data["seed"][data["length"] == 100]) == list(range(2001, 3001))
+    fresh = json.loads(json.dumps(an.analyse(data, ref)))
+    committed = json.loads((STUDY / "results.json").read_text(encoding="utf-8"))
+    draws = [r["question_4"].pop("draws_of_24") for r in (fresh, committed)]
+    assert draws[0]["patterns_seen"] == draws[1]["patterns_seen"]
+    assert fresh == committed
+    assert fresh["question_3"]["patterns"] == 33
 
 
 def test_threshold_rule():
