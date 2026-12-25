@@ -1,0 +1,62 @@
+{
+ "december": {
+  "p_likelihood": 0.50545,
+  "p_chi2": 0.06315,
+  "p_one_pattern_7_or_more": 0.22095
+ },
+ "scale_mix": {
+  "patterns": 21,
+  "p": 7.262478319528006e-14
+ },
+ "erasure": {
+  "8 countable": {
+   "expected": 0.6610000000000001,
+   "p_5_or_more": 7.986605664014414e-05
+  },
+  "8 countable, upper limits": {
+   "expected": 0.7547769726538581,
+   "p_5_or_more": 0.0001682725197097901
+  },
+  "9, new3 as moved": {
+   "expected": 0.6920000000000002,
+   "p_5_or_more": 0.0001286124035698854
+  },
+  "9, new3 as moved, upper limits": {
+   "expected": 0.7943430925125281,
+   "p_5_or_more": 0.00027538339428318003
+  }
+ },
+ "share_and_regrowth": {
+  "returned": {
+   "A": 0.1985,
+   "B": 0.038,
+   "new4": 0.106,
+   "new6": 0.0895,
+   "new7": 0.1335
+  },
+  "left": {
+   "new1": 0.06,
+   "new2": 0.0345,
+   "new5": 0.001,
+   "new3": 0.031
+  },
+  "U": 19.0,
+  "p": 0.031746031746031744
+ },
+ "states": {
+  "patterns": 33,
+  "all_stable_in_betse_form": true,
+  "shift_mV": 0.23541188484861664,
+  "spread_within_a_pattern_mV": 0.0,
+  "reached_in_port_runs": 23,
+  "shared_mean_mV": [
+   -49.20726950406504,
+   -47.47895496341464
+  ],
+  "depolarised": [
+   105,
+   131
+  ],
+  "distinct_rows_at_0p1_mV": 33
+ }
+}
