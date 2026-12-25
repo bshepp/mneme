@@ -167,3 +167,66 @@ def test_committed_check_a_passed():
         assert a[k]["samples"] == 199 and a[k]["worst_mV"] <= 0.01
         assert a[k]["constant_relative_difference"] <= 1e-12 and not a[k]["other_constants_that_differ"]
         assert a[k]["voltage_range_at_end_mV"] > 20          # a pattern formed, so the check had something to follow
+
+
+# ---- starts that oscillate (added 2026-12-25) ----
+
+def test_steady_swing_needs_three_full_spans_alike_and_over_a_millivolt():
+    steady = [np.array([12.0, 3.0, 0.1])] * 3
+    assert sweep.steady_swing(steady)
+    assert not sweep.steady_swing(steady[:2])                                    # too few spans
+    assert not sweep.steady_swing([np.array([0.9, 0.5, 0.1])] * 3)               # under 1 mV
+    assert not sweep.steady_swing([np.array([14.0, 3.0, 0.1])] + steady[:2])     # still changing: 14 to 12
+    assert not sweep.steady_swing(steady[:2] + [np.array([12.0, 3.2, 0.1])])     # one cell off by over 1 % of 12
+    assert sweep.steady_swing([np.array([20.0, 1.0, 0.0])] + steady)             # only the last three count
+
+
+def test_at_value_counts_oscillating_starts_apart_from_unresolved_ones():
+    ends = [FLAT] * 2 + [pattern(0)] * 3 + [None] * 5
+    data = made_up({("D", 3.0): ends})
+    data["outcome"] = np.array([sweep.SETTLED] * 5 + [sweep.OSCILLATING] * 4 + [sweep.UNRESOLVED])
+    data["swing"] = np.array([np.nan] * 5 + [12.0, 12.0, 16.0, 19.0] + [np.nan])
+    r = an.at_value(data, "D", 3.0)
+    assert (r["starts"], r["oscillating"], r["unresolved"], r["uniform"], r["patterns"]) == (10, 4, 1, 2, 1)
+    assert r["oscillating_share"] == pytest.approx(0.4) and r["swing_mV"] == [12.0, 14.0, 19.0]
+    assert r["count_is_lower_bound"]                                  # 1 of 10 unresolved
+    data["outcome"][-1] = sweep.OSCILLATING
+    data["swing"][-1] = 12.0
+    assert not an.at_value(data, "D", 3.0)["count_is_lower_bound"]    # an oscillation is an outcome, not a gap
+    old = made_up({("D", 3.0): ends})                                 # a file without outcomes, as before
+    assert (an.at_value(old, "D", 3.0)["oscillating"], an.at_value(old, "D", 3.0)["unresolved"]) == (0, 5)
+
+
+def test_merge_joins_the_parts_of_a_tissue(tmp_path):
+    whole = {("D", 1.0): [FLAT, pattern(0), pattern(1), None], ("G", 0.3): [pattern(2), pattern(2), None]}
+    parts = []
+    for k, value in enumerate(whole):
+        data = made_up({value: whole[value]})
+        n = len(data["state"])
+        data.update(outcome=np.where(data["state"] >= 0, sweep.SETTLED, sweep.OSCILLATING),
+                    swing=np.where(data["state"] >= 0, np.nan, 5.0), swing_cells=np.full(n, 2))
+        parts.append(tmp_path / f"part{k}.npz")
+        np.savez(parts[-1], **data)
+    sweep.merge(type("A", (), dict(out=tmp_path / "all.npz", parts=parts)))
+    merged = an.load(tmp_path / "all.npz")
+    for value in whole:
+        alone = made_up({value: whole[value]})
+        a, b = an.at_value(merged, *value), an.at_value(alone, *value)
+        assert (a["starts"], a["patterns"], a["uniform"], a["pattern_starts"]) == \
+            (b["starts"], b["patterns"], b["uniform"], b["pattern_starts"])
+        assert a["oscillating"] == sum(end is None for end in whole[value])
+    with pytest.raises(SystemExit):
+        sweep.merge(type("A", (), dict(out=tmp_path / "twice.npz", parts=[parts[0], parts[0]])))
+
+
+def test_a_start_that_oscillates_is_stopped_and_one_that_settles_ends_as_settle_ends_it():
+    """T3's start with the 25 um image and seed 1049 reached 1,000,000 s unsettled in the several-tissues runs."""
+    tissue = STUDY.parent / "several_tissues" / "tissues" / "T3.npz"
+    r = sweep.start_run(tissue, "D", 1.0, 25, 1049, port=False)
+    assert r["outcome"] == sweep.OSCILLATING and not r["failed"] and np.isnan(r["v"]).all()
+    assert r["seconds"] == pytest.approx(116665.0, abs=1.0)           # ten growing spans, then three of 20,000 s
+    assert r["swing"] == pytest.approx(12.3, abs=0.2) and 100 < r["swing_cells"] < 170
+    t = sweep.tissue_at(tissue, "D", 1.0)
+    y = sweep.solver.begin(t, sweep.solver.anion_from_image(t, sweep.random_red(25, 1001)))
+    ours, reference = sweep.settle_or_cycle(t, y), sweep.solver.settle(t, y)
+    assert ours[3] is None and np.array_equal(ours[0], reference[0]) and ours[2] == reference[2]

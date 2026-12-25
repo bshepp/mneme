@@ -59,10 +59,18 @@ def at_value(data, kind, factor):
     gaps = data["port_gap"][pick]
     compared, diverged = np.isfinite(gaps), data["port_diverged"][pick]
     different = int((gaps[compared] > SAME_MV).sum())
-    unresolved = int((~settled).sum())
+    failed = data["failed"][pick]
+    # Files from before 2026-12-25 have no outcome: there a start either settled, failed or reached the limit.
+    outcome = (data["outcome"][pick] if "outcome" in data
+               else np.where(settled, sweep.SETTLED, np.where(failed, sweep.FAILED, sweep.UNRESOLVED)))
+    oscillating = outcome == sweep.OSCILLATING
+    unresolved = int((outcome == sweep.UNRESOLVED).sum())
+    swing = data["swing"][pick][oscillating] if "swing" in data else np.zeros(0)
     return dict(
-        starts=int(pick.sum()), unresolved=unresolved, failed=int(data["failed"][pick].sum()),
-        count_is_lower_bound=bool(unresolved > MOST_UNRESOLVED * max(int(pick.sum()), 1)),
+        starts=int(pick.sum()), unresolved=unresolved, failed=int(failed.sum()),
+        oscillating=int(oscillating.sum()), oscillating_share=float(oscillating.mean()) if pick.any() else None,
+        swing_mV=[float(x) for x in np.percentile(swing, [0, 50, 100])] if len(swing) else None,
+        count_is_lower_bound=bool(unresolved + int(failed.sum()) > MOST_UNRESOLVED * max(int(pick.sum()), 1)),
         uniform=int(uniform.sum()), uniform_share=float(uniform.mean()) if len(v) else None,
         patterns=len(counts), seen_once=int((counts == 1).sum()),
         estimated_patterns=counting.richness(counts) if n else 0.0,

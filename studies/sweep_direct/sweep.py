@@ -1,7 +1,8 @@
 """The coupling sweep of README.md with the direct solver.
 
 usage: sweep.py run <tissue.npz> <out.npz> [--jobs N] [--values D1,G3]   # all 18 values, or those named
-       sweep.py trial <tissue.npz> <out.npz> [--jobs N]   # timing, on seeds outside the study
+       sweep.py merge <out.npz> <part.npz> [<part.npz> ...]   # the parts of one tissue, run as separate jobs
+       sweep.py trial <tissue.npz> <out.npz> [--jobs N] [--values D3,G0.3]   # timing, on seeds outside the study
        sweep.py onset <tissue.npz> [<tissue.npz> ...]     # where the uniform state loses stability
 
 A value replaces one constant of the tissue: the Anion's gap-junction
@@ -33,6 +34,8 @@ SEEDS = {25: range(1001, 1251), 100: range(2001, 2251)}
 PORTED = 10                     # of each length at every value, also by BETSE's own steps
 TRIAL_SEEDS = {25: range(5001, 5005), 100: range(5001, 5005)}
 TRIAL_VALUES = (("D", 0.1), ("D", 0.35), ("D", 1.0), ("D", 4.0), ("G", 10.0))
+SETTLED, OSCILLATING, UNRESOLVED, FAILED = 0, 1, 2, 3
+CYCLE_SPAN_S, CYCLE_SPANS, CYCLE_MV, CYCLE_SAME = 2e4, 3, 1.0, 0.01     # README.md, "Starts that oscillate"
 _tissues = {}
 
 
@@ -50,19 +53,60 @@ def tissue_at(path, kind, factor):
     return _tissues[key]
 
 
+def steady_swing(swings):
+    """Whether the last spans show one steady oscillation: each cell's swing (mV) the same from span to span."""
+    if len(swings) < CYCLE_SPANS:
+        return False
+    last = swings[-CYCLE_SPANS:]
+    largest = max(x.max() for x in last)
+    return bool(min(x.max() for x in last) > CYCLE_MV
+                and all(np.abs(a - b).max() <= CYCLE_SAME * largest for a, b in zip(last, last[1:])))
+
+
+def settle_or_cycle(t, y, close=1e-5, limit=1e6):
+    """solver.settle, which also stops at an oscillation that has become steady.
+
+    The integration is settle's own, span for span, so a start that settles
+    ends in the same state after the same time. Returns (state, slowest
+    eigenvalue, seconds followed, swing): state is None if the start did not
+    settle, and swing is then each cell's swing (mV) over the last span if
+    the run was stopped as oscillating, or None if it reached the limit.
+    """
+    elapsed, span, swings = 0.0, 500.0, []
+    while elapsed < limit:
+        span = min(span, limit - elapsed)
+        y, low, high = solver.follow(t, y, span)
+        elapsed += span
+        swings = swings + [(high - low) * MV] if span == CYCLE_SPAN_S else []
+        span = min(1.5 * span, 2e4)
+        found = solver.newton(t, y[t.n:2 * t.n])
+        if found is not None and np.abs(found - y)[:t.n].max() < close:
+            slowest = solver.eigenvalues(t, found)[0]
+            if slowest.real < 0:
+                return found, slowest, elapsed, None
+        if steady_swing(swings):
+            return None, None, elapsed, swings[-1]
+    return None, None, elapsed, None
+
+
 def start_run(path, kind, factor, length, seed, port):
-    """One random start at one value: the stable state it reaches."""
+    """One random start at one value: the stable state it reaches, or that it oscillates."""
     t = tissue_at(path, kind, factor)
     y = solver.begin(t, solver.anion_from_image(t, random_red(length, seed)))
     r = dict(kind=kind, factor=factor, length=length, seed=seed, v=np.full(t.n, np.nan), slowest=np.nan,
-             seconds=np.nan, port_gap=np.nan, port_diverged=False, failed=False)
+             seconds=np.nan, port_gap=np.nan, port_diverged=False, failed=False, outcome=UNRESOLVED,
+             swing=np.nan, swing_cells=0)
     clock = time.perf_counter()
+    state = swing = None
     try:
-        state, slowest, seconds = solver.settle(t, y)
+        state, slowest, seconds, swing = settle_or_cycle(t, y)
+        r["seconds"] = seconds
     except (RuntimeError, np.linalg.LinAlgError, FloatingPointError):
-        r["failed"], state = True, None
+        r["failed"], r["outcome"] = True, FAILED
+    if swing is not None:
+        r.update(outcome=OSCILLATING, swing=float(swing.max()), swing_cells=int((swing > CYCLE_MV).sum()))
     if state is not None:
-        r.update(v=state[:t.n] * MV, slowest=slowest.real, seconds=seconds)
+        r.update(v=state[:t.n] * MV, slowest=slowest.real, outcome=SETTLED)
         if port:
             steps = int(round(seconds / t.dt))
             stepped = solver.march(t, y, steps)
@@ -135,13 +179,19 @@ def run(a, chosen=None, seeds=SEEDS, ported=PORTED):
         a.out, kind=np.array([r["kind"] for r in rows]), state=state, states_v=states,
         cells=np.array(v.shape[1]),
         **{k: np.array([r[k] for r in rows]) for k in
-           ("factor", "length", "seed", "slowest", "seconds", "port_gap", "port_diverged", "failed", "took")})
+           ("factor", "length", "seed", "slowest", "seconds", "port_gap", "port_diverged", "failed", "took",
+            "outcome", "swing", "swing_cells")})
     took, gaps = np.array([r["took"] for r in rows]), np.array([r["port_gap"] for r in rows])
     by_value = {f"{kind}{factor:g}": round(float(np.mean([r["took"] for r in rows
                                                           if (r["kind"], r["factor"]) == (kind, factor)])), 1)
                 for kind, factor in chosen}
     print(json.dumps(dict(
-        starts=len(rows), failed=int(sum(r["failed"] for r in rows)), unresolved=int((~done).sum()),
+        starts=len(rows), failed=int(sum(r["failed"] for r in rows)),
+        oscillating=int(sum(r["outcome"] == OSCILLATING for r in rows)),
+        unresolved=int(sum(r["outcome"] == UNRESOLVED for r in rows)),
+        oscillating_by_value={f"{kind}{factor:g}": int(sum(r["outcome"] == OSCILLATING for r in rows
+                                                             if (r["kind"], r["factor"]) == (kind, factor)))
+                              for kind, factor in chosen},
         wall_s=round(time.perf_counter() - clock, 1), jobs=a.jobs, start_s=round(float(took.mean()), 2),
         mean_s_by_value=by_value, port_checked=int(np.isfinite(gaps).sum()),
         port_disagrees=int((gaps > SAME_MV).sum()),
@@ -149,7 +199,29 @@ def run(a, chosen=None, seeds=SEEDS, ported=PORTED):
 
 
 def trial(a):
-    run(a, chosen=TRIAL_VALUES, seeds=TRIAL_SEEDS, ported=1)
+    run(a, chosen=named(a.values) if a.values else TRIAL_VALUES, seeds=TRIAL_SEEDS, ported=1)
+
+
+PER_RUN = ("kind", "factor", "length", "seed", "slowest", "seconds", "port_gap", "port_diverged", "failed", "took",
+           "outcome", "swing", "swing_cells")
+
+
+def merge(a):
+    """Join the parts of one tissue: every value once, each start's state numbered into one list."""
+    parts = []
+    for path in a.parts:
+        with np.load(path) as f:
+            parts.append({k: f[k] for k in f.files})
+    if len({int(x["cells"]) for x in parts}) != 1:
+        raise SystemExit("the parts are of different tissues")
+    seen = [(str(k), float(f)) for x in parts for k, f in sorted(set(zip(x["kind"], x["factor"])))]
+    if len(seen) != len(set(seen)):
+        raise SystemExit("a value is in more than one part")
+    offsets = np.cumsum([0] + [len(x["states_v"]) for x in parts[:-1]])
+    state = np.concatenate([np.where(x["state"] >= 0, x["state"] + off, -1) for x, off in zip(parts, offsets)])
+    np.savez_compressed(a.out, state=state, states_v=np.concatenate([x["states_v"] for x in parts]),
+                        cells=parts[0]["cells"], **{k: np.concatenate([x[k] for x in parts]) for k in PER_RUN})
+    print(f"{len(state)} starts at {len(seen)} values in {a.out}")
 
 
 def main():
@@ -160,9 +232,12 @@ def main():
         s.add_argument("tissue", type=Path)
         s.add_argument("out", type=Path)
         s.add_argument("--jobs", type=int, default=4)
-        if name == "run":
-            s.add_argument("--values", help="comma-separated, such as D1,G3; default all 18")
+        s.add_argument("--values", help="comma-separated, such as D1,G3; default all 18 (run) or five (trial)")
         s.set_defaults(do=do)
+    m = sub.add_parser("merge")
+    m.add_argument("out", type=Path)
+    m.add_argument("parts", type=Path, nargs="+")
+    m.set_defaults(do=merge)
     o = sub.add_parser("onset")
     o.add_argument("tissues", type=Path, nargs="+")
     o.set_defaults(do=onset)
