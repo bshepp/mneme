@@ -97,6 +97,8 @@ nav:
     - Direct Steady States:
       - Design: studies/direct_steady_states/README.md
       - Results: studies/direct_steady_states/RESULTS.md
+    - Direct Perturbation:
+      - Design: studies/perturbation_direct/README.md
     - Sweep:
       - Design: studies/sweep/README.md
       - Results: studies/sweep/RESULTS.md

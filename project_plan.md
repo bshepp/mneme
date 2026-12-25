@@ -82,6 +82,8 @@ The original runs cannot stand in for this. They differ in cell count and in a f
 
 **Direct steady states (2026-12-25):** [studies/direct_steady_states](studies/direct_steady_states/README.md). A small solver for the same equations, checked against the BETSE runs already made, to test the stability of the known patterns by calculation and to count patterns from 2,000 random starts. Done 2026-12-25: the solver passed all its checks, all nine known patterns are stable, and 2,000 starts reach 33 patterns ([results](studies/direct_steady_states/RESULTS.md)).
 
+**Direct perturbation (design, 2026-12-25):** [studies/perturbation_direct](studies/perturbation_direct/README.md). All 33 patterns under noise of four strengths and under erasure of either half, with shuffled and scattered versions that measure the chance level directly and separate what carries a pattern through erasure. Design only.
+
 ## Deferred
 
 | Item | Why |
