@@ -18,6 +18,17 @@ def ref():
     return an.references()
 
 
+def same(a, b):
+    """Equal, with numbers compared to nine digits: platforms differ in the last ones."""
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(same(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(same(x, y) for x, y in zip(a, b))
+    if isinstance(a, float) or isinstance(b, float):
+        return a == pytest.approx(b, rel=1e-9, abs=1e-12)
+    return a == b
+
+
 def made_up(rows, length, port=None):
     n = len(rows)
     return dict(v_mV=np.array(rows, dtype=float), length=np.array(length), seed=np.arange(n),
@@ -55,9 +66,7 @@ def test_committed_starts_give_the_committed_results(ref):
     assert sorted(data["seed"][data["length"] == 100]) == list(range(2001, 3001))
     fresh = json.loads(json.dumps(an.analyse(data, ref)))
     committed = json.loads((STUDY / "results.json").read_text(encoding="utf-8"))
-    draws = [r["question_4"].pop("draws_of_24") for r in (fresh, committed)]
-    assert draws[0]["patterns_seen"] == draws[1]["patterns_seen"]
-    assert fresh == committed
+    assert same(fresh, committed)
     assert fresh["question_3"]["patterns"] == 33
 
 
