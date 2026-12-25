@@ -80,6 +80,8 @@ The original runs cannot stand in for this. They differ in cell count and in a f
 
 **Second-tissue perturbation (2026-12-23):** [studies/perturbation_second_tissue](studies/perturbation_second_tissue/RESULTS.md). The nine patterns of the September tissue, six runs each, with November's second-round set and the rules committed before any run. Controls 9 of 9 returned, random noise 26 of 27, half erasure 9 of 9, full erasure 5 of 8 with one run unresolved. new5 moved to A under one strong noise field, the first random disturbance to move a pattern. Every run that left settled into a known pattern. Chance would give 0.9 returns from full erasure (p = 0.0002; 0.044 to 0.085 on the harsher reading).
 
+**Direct steady states (design, 2026-12-25):** [studies/direct_steady_states](studies/direct_steady_states/README.md). A small solver for the same equations, checked against the BETSE runs already made, to test the stability of the known patterns by calculation and to count patterns from 2,000 random starts. Design only.
+
 ## Deferred
 
 | Item | Why |
