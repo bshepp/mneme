@@ -9,7 +9,8 @@ usage (Python of the BETSE install, from the run directory, after
     oscillation.py bundle <out.npz>           # after the runs: tissues and voltages, one file
 usage (any Python):
     oscillation.py compare <bundle.npz> [--out oscillation_betse.json]
-    oscillation.py classify <dir with T1.npz ...> [--out oscillation.json] [--jobs N] [--betse]
+    oscillation.py classify <dir with T1.npz ...> [--out oscillation.json] [--jobs N] [--betse] [--only T4] [--part 1/4]
+    oscillation.py join <oscillation.json> <record.json> [<record.json> ...]
 
 `compare` follows each BETSE run with BETSE's own time steps in the solver, as
 check a does, and measures the swing and period of BETSE's own voltages.
@@ -205,20 +206,8 @@ def classify_one(tissue_file, tissue, length, seed, results_file=None):
     return row
 
 
-def classify(a):
-    from concurrent.futures import ProcessPoolExecutor
-
-    plan, starts = [], {}
-    for k in TISSUES:
-        if not (a.folder / f"{k}.npz").exists():
-            continue
-        with np.load(a.folder / f"{k}.npz") as f:
-            unsettled = np.isnan(f["start_slowest"]) & ~f["start_failed"]
-            starts[k] = int(len(unsettled))
-            plan += [(HERE / "tissues" / f"{k}.npz", k, int(length), int(seed), a.folder / f"{k}.npz" if a.betse else None)
-                     for length, seed in zip(f["start_length"][unsettled], f["start_seed"][unsettled])]
-    with ProcessPoolExecutor(a.jobs) as pool:
-        rows = list(pool.map(classify_one, *zip(*plan))) if plan else []
+def summarise(rows, starts, betse):
+    """The record of `classify`: every start's row, and each tissue's counts. starts: {tissue: starts it had}."""
     record = dict(followed_s=LEAD_S + 2 * WATCH_S, watched_s=WATCH_S, sampled_every_s=EVERY_S, tissues={}, starts=rows)
     for k, total in starts.items():
         mine = [r for r in rows if r["tissue"] == k]
@@ -228,7 +217,7 @@ def classify(a):
             swing_mV=[min(swings), max(swings)] if mine else None,
             period_s=[min(periods), max(periods)] if periods else None,
             by_length={str(L): sum(r["length"] == L for r in mine) for L in (25, 100)})
-        if a.betse:
+        if betse:
             steps = [r["betse_steps"] for r in mine]
             record["tissues"][k]["betse"] = dict(
                 steps_oscillating=sum(r["oscillates"] for r in steps),
@@ -239,8 +228,46 @@ def classify(a):
                 form_oscillating=sum(r["betse_form"]["oscillates"] for r in mine),
                 form_from_the_end_oscillating=sum(r["betse_form_from_the_end"]["oscillates"] for r in mine),
                 form_agrees_with_steps=sum(r["betse_form"]["oscillates"] == r["betse_steps"]["oscillates"] for r in mine))
+    return record
+
+
+def classify(a):
+    from concurrent.futures import ProcessPoolExecutor
+
+    part, parts = (int(x) for x in a.part.split("/"))
+    plan, starts = [], {}
+    for k in ([a.only] if a.only else TISSUES):
+        if not (a.folder / f"{k}.npz").exists():
+            continue
+        with np.load(a.folder / f"{k}.npz") as f:
+            unsettled = np.isnan(f["start_slowest"]) & ~f["start_failed"]
+            starts[k] = int(len(unsettled))
+            plan += [(HERE / "tissues" / f"{k}.npz", k, int(length), int(seed), a.folder / f"{k}.npz" if a.betse else None)
+                     for length, seed in zip(f["start_length"][unsettled], f["start_seed"][unsettled])]
+    plan = plan[part - 1::parts]                # every `parts`-th start, so that the parts take about as long
+    with ProcessPoolExecutor(a.jobs) as pool:
+        rows = list(pool.map(classify_one, *zip(*plan))) if plan else []
+    record = summarise(rows, starts, a.betse)
     if a.out:
         a.out.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps(record["tissues"], indent=1))
+
+
+def join(a):
+    """One record from several: the parts of a tissue run as separate jobs, and tissues run at different times."""
+    records = [json.loads(p.read_text(encoding="utf-8")) for p in a.records]
+    rows = [r for x in records for r in x["starts"]]
+    keys = [(r["tissue"], r["length"], r["seed"]) for r in rows]
+    if len(keys) != len(set(keys)):
+        raise SystemExit("a start is in more than one record")
+    starts = {}
+    for x in records:
+        for k, t in x["tissues"].items():
+            if starts.setdefault(k, t["starts"]) != t["starts"]:
+                raise SystemExit(f"the records disagree on the starts of {k}")
+    rows.sort(key=lambda r: (r["tissue"], r["length"], r["seed"]))
+    record = summarise(rows, {k: starts[k] for k in TISSUES if k in starts}, all("betse_steps" in r for r in rows))
+    a.out.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(record["tissues"], indent=1))
 
 
@@ -261,7 +288,13 @@ def main():
     d.add_argument("--out", type=Path)
     d.add_argument("--jobs", type=int, default=4)
     d.add_argument("--betse", action="store_true", help="also BETSE's form of the equations, and its own steps")
+    d.add_argument("--only", choices=TISSUES, help="one tissue instead of all whose results are in the folder")
+    d.add_argument("--part", default="1/1", help="k/n: the k-th of n parts of the starts, for several jobs")
     d.set_defaults(do=classify)
+    j = sub.add_parser("join")
+    j.add_argument("out", type=Path)
+    j.add_argument("records", type=Path, nargs="+")
+    j.set_defaults(do=join)
     a = ap.parse_args()
     a.do(a)
 

@@ -232,3 +232,26 @@ def test_stepped_path_samples_where_a_betse_run_does(monkeypatch):
     assert time == pytest.approx(t.dt * np.array([3001, 12001, 21001]))
     assert np.array_equal(v[0], solver.march(t, start, 3001)[:t.n] * 1e3)
     assert np.array_equal(v[2], solver.march(t, start, 21001)[:t.n] * 1e3)
+
+
+def test_join_puts_records_together_and_refuses_a_start_twice(tmp_path):
+    def start(tissue, seed, swing):
+        return dict(tissue=tissue, length=25, seed=seed, swing_mV=swing, swing_before_mV=swing, swing_ratio=1.0,
+                    cells_over_1mV=100, cell=3, period_s=2000.0, oscillates=swing > 1.0)
+
+    parts = [osc.summarise([start("T1", 1185, 19.4)], {"T1": 2000}, False),
+             osc.summarise([start("T4", 1002, 21.0)], {"T4": 2000}, False),
+             osc.summarise([start("T4", 1001, 0.2)], {"T4": 2000}, False)]
+    files = []
+    for k, record in enumerate(parts):
+        files.append(tmp_path / f"part{k}.json")
+        files[-1].write_text(json.dumps(record), encoding="utf-8")
+    out = tmp_path / "all.json"
+    osc.join(type("A", (), dict(out=out, records=files)))
+    joined = json.loads(out.read_text(encoding="utf-8"))
+    assert [(r["tissue"], r["seed"]) for r in joined["starts"]] == [("T1", 1185), ("T4", 1001), ("T4", 1002)]
+    assert joined["tissues"]["T4"] == osc.summarise(joined["starts"], {"T4": 2000}, False)["tissues"]["T4"]
+    assert (joined["tissues"]["T4"]["not_settled"], joined["tissues"]["T4"]["oscillating"]) == (2, 1)
+    assert joined["tissues"]["T1"]["starts"] == 2000 and "betse" not in joined["tissues"]["T1"]
+    with pytest.raises(SystemExit):
+        osc.join(type("A", (), dict(out=out, records=[files[1], files[1]])))
