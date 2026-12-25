@@ -199,18 +199,32 @@ def eigenvalues(t, y):
 
 # ---- paths ----
 
+def _tolerances(t):
+    return np.r_[np.full(t.n, 1e-8), np.full(t.n, 1e-7), np.full(t.m, 1e-7)]
+
+
+def follow(t, y, seconds, rtol=1e-6):
+    """The state after `seconds`, and the lowest and highest voltage each cell had on the way.
+
+    The steps are those solve_ivp would take, kept nowhere: a path that never
+    settles takes millions. The extremes are read at the steps, start included.
+    """
+    s = BDF(lambda _, x: rhs(t, x), 0.0, y, seconds, rtol=rtol, atol=_tolerances(t), jac=lambda _, x: jacobian(t, x))
+    low, high, message = y[:t.n].copy(), y[:t.n].copy(), None
+    while s.status == "running":
+        message = s.step()
+        np.minimum(low, s.y[:t.n], out=low)
+        np.maximum(high, s.y[:t.n], out=high)
+    if s.status != "finished":
+        raise RuntimeError(f"integration failed: {message}")
+    return s.y, low, high
+
+
 def integrate(t, y, seconds, t_eval=None, rtol=1e-6):
     """The state after `seconds`, or with t_eval the states at those times (one row each)."""
-    atol = np.r_[np.full(t.n, 1e-8), np.full(t.n, 1e-7), np.full(t.m, 1e-7)]
     if t_eval is None:
-        # The steps solve_ivp would take, kept nowhere: a path that never settles takes millions.
-        s = BDF(lambda _, x: rhs(t, x), 0.0, y, seconds, rtol=rtol, atol=atol, jac=lambda _, x: jacobian(t, x))
-        message = None
-        while s.status == "running":
-            message = s.step()
-        if s.status != "finished":
-            raise RuntimeError(f"integration failed: {message}")
-        return s.y
+        return follow(t, y, seconds, rtol)[0]
+    atol = _tolerances(t)
     s = solve_ivp(lambda _, x: rhs(t, x), (0.0, seconds), y, method="BDF", rtol=rtol, atol=atol,
                   jac=lambda _, x: jacobian(t, x), t_eval=t_eval)
     if not s.success:
