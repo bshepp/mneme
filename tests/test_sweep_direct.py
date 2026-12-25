@@ -230,3 +230,42 @@ def test_a_start_that_oscillates_is_stopped_and_one_that_settles_ends_as_settle_
     y = sweep.solver.begin(t, sweep.solver.anion_from_image(t, sweep.random_red(25, 1001)))
     ours, reference = sweep.settle_or_cycle(t, y), sweep.solver.settle(t, y)
     assert ours[3] is None and np.array_equal(ours[0], reference[0]) and ours[2] == reference[2]
+
+
+# ---- the sample of oscillating starts followed again in BETSE's form ----
+
+def test_tissue_at_with_lead_puts_betses_time_step_into_the_equations():
+    plain, form = sweep.tissue_at(SEPTEMBER, "D", 3.0), sweep.tissue_at(SEPTEMBER, "D", 3.0, lead=True)
+    assert plain.lead == 0.0 and form.lead == form.dt == plain.dt
+    assert form.D == plain.D == pytest.approx(3.0 * sweep.solver.Tissue(SEPTEMBER).D)
+
+
+def test_sample_takes_the_first_oscillating_starts_of_each_value(tmp_path):
+    data = made_up({("D", 3.0): [None, pattern(0), None, None, None], ("G", 0.3): [pattern(1), None]})
+    n = len(data["state"])
+    data.update(outcome=np.where(data["state"] >= 0, sweep.SETTLED, sweep.OSCILLATING),
+                swing=np.where(data["state"] >= 0, np.nan, 7.0), swing_cells=np.full(n, 2))
+    np.savez(tmp_path / "T2.npz", **data)
+    out = tmp_path / "sample.json"
+    sweep.sample(type("A", (), dict(runs=tmp_path, out=out, per=3)))
+    rows = json.loads(out.read_text())
+    assert [(r["tissue"], r["kind"], r["factor"]) for r in rows] == [("T2", "D", 3.0)] * 3 + [("T2", "G", 0.3)]
+    oscillating = data["outcome"] == sweep.OSCILLATING
+    at_three = (data["kind"] == "D") & oscillating
+    assert [r["seed"] for r in rows[:3]] == [int(s) for s in data["seed"][at_three][:3]]
+    assert all(r["swing_mV"] == 7.0 for r in rows)
+
+
+def test_betse_form_counts_what_the_sampled_starts_do():
+    done, osc, not_done = sweep.SETTLED, sweep.OSCILLATING, sweep.UNRESOLVED
+    data = dict(tissue=np.array(["T1", "T1", "T1", "T2", "T2"]), kind=np.array(["D", "D", "G", "G", "G"]),
+                factor=np.array([3.0, 3.0, 0.3, 0.3, 0.3]), plain_swing=np.array([10.0, 12.0, 8.0, 20.0, 5.0]),
+                outcome=np.array([osc, done, done, osc, not_done]), swing=np.array([11.0, np.nan, np.nan, 19.0, np.nan]),
+                range_mV=np.array([np.nan, 40.0, 0.2, np.nan, np.nan]))
+    found = an.betse_form(data)
+    assert found["all"] == dict(sampled=5, oscillating=2, settled_in_a_pattern=1, settled_uniform=1,
+                                unresolved=1, failed=0)
+    assert found["by_value"]["D3"]["oscillating"] == 1 and found["by_value"]["G0.3"]["settled_uniform"] == 1
+    assert found["by_tissue"]["T2"] == dict(sampled=2, oscillating=1, settled_in_a_pattern=0, settled_uniform=0,
+                                            unresolved=1, failed=0)
+    assert found["swing_against_the_equations"] == pytest.approx([0.95, 1.025, 1.1])

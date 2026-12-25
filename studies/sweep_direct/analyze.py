@@ -1,8 +1,9 @@
 """The coupling sweep's results: counts per value and tissue, and the three criteria of README.md.
 
 usage: analyze.py <dir with september.npz, T1.npz ... written by sweep.py> [--out results.json]
+                  [--betse-form <file written by `sweep.py betse-form`>]
 
-Written and committed before the runs.
+Written and committed before the runs. The summary of `--betse-form` was added after them (README.md).
 """
 import argparse
 import importlib.util
@@ -14,8 +15,6 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 DIRECT = HERE.parent / "direct_steady_states"
-TISSUE_FILES = {"september": DIRECT / "tissue_september.npz",
-                **{f"T{k}": HERE.parent / "several_tissues" / "tissues" / f"T{k}.npz" for k in range(1, 6)}}
 RESULTS = ("W1", "W2", "W3")
 SAME_MV, MANY, STARTS = 1.0, 10, 500
 MOST_UNRESOLVED = 0.01              # above this share, a count is marked as a lower bound
@@ -33,6 +32,7 @@ def by_path(name, path):
 
 counting = by_path("direct_steady_states_analyze", DIRECT / "analyze.py")
 sweep = by_path("sweep_direct_sweep", HERE / "sweep.py")
+TISSUE_FILES = sweep.TISSUE_FILES
 
 
 def label(kind, factor):
@@ -150,14 +150,36 @@ def summary(tissues):
     return out
 
 
+def betse_form(data):
+    """What the sampled oscillating starts do with BETSE's time step in the equations: counts, whole and split."""
+    def count(pick):
+        o, wide = data["outcome"][pick], data["range_mV"][pick] >= SAME_MV
+        return dict(sampled=int(pick.sum()), oscillating=int((o == sweep.OSCILLATING).sum()),
+                    settled_in_a_pattern=int(((o == sweep.SETTLED) & wide).sum()),
+                    settled_uniform=int(((o == sweep.SETTLED) & ~wide).sum()),
+                    unresolved=int((o == sweep.UNRESOLVED).sum()), failed=int((o == sweep.FAILED).sum()))
+
+    labels = np.array([label(k, f) for k, f in zip(data["kind"], data["factor"])])
+    both = (data["outcome"] == sweep.OSCILLATING)
+    ratio = data["swing"][both] / data["plain_swing"][both]
+    return dict(all=count(np.ones(len(labels), dtype=bool)),
+                swing_against_the_equations=[float(x) for x in np.percentile(ratio, [0, 50, 100])] if both.any() else None,
+                by_value={v: count(labels == v) for v in dict.fromkeys(labels)},
+                by_tissue={str(k): count(data["tissue"] == k) for k in dict.fromkeys(data["tissue"])})
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("runs", type=Path)
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--betse-form", type=Path)
     a = ap.parse_args()
     tissues = {name: tissue(name, load(a.runs / f"{name}.npz")) for name in TISSUE_FILES
                if (a.runs / f"{name}.npz").exists()}
     record = dict(tissues=tissues, summary=summary(tissues))
+    if a.betse_form:
+        with np.load(a.betse_form) as f:
+            record["betse_form"] = betse_form({k: f[k] for k in f.files})
     if a.out:
         a.out.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8", newline="\n")
     for name, t in tissues.items():

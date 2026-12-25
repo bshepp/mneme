@@ -4,6 +4,8 @@ usage: sweep.py run <tissue.npz> <out.npz> [--jobs N] [--values D1,G3]   # all 1
        sweep.py merge <out.npz> <part.npz> [<part.npz> ...]   # the parts of one tissue, run as separate jobs
        sweep.py trial <tissue.npz> <out.npz> [--jobs N] [--values D3,G0.3]   # timing, on seeds outside the study
        sweep.py onset <tissue.npz> [<tissue.npz> ...]     # where the uniform state loses stability
+       sweep.py sample <dir with the tissues' results> <sample.json> [--per 5]   # oscillating starts to follow again
+       sweep.py betse-form <sample.json> <out.npz> [--jobs N]   # those starts with BETSE's time step in the equations
 
 A value replaces one constant of the tissue: the Anion's gap-junction
 diffusion constant (kind D) or the junctions' ionic conductance (kind G),
@@ -36,6 +38,8 @@ TRIAL_SEEDS = {25: range(5001, 5005), 100: range(5001, 5005)}
 TRIAL_VALUES = (("D", 0.1), ("D", 0.35), ("D", 1.0), ("D", 4.0), ("G", 10.0))
 SETTLED, OSCILLATING, UNRESOLVED, FAILED = 0, 1, 2, 3
 CYCLE_SPAN_S, CYCLE_SPANS, CYCLE_MV, CYCLE_SAME = 2e4, 3, 1.0, 0.01     # README.md, "Starts that oscillate"
+TISSUE_FILES = {"september": HERE.parent / "direct_steady_states" / "tissue_september.npz",
+                **{f"T{k}": HERE.parent / "several_tissues" / "tissues" / f"T{k}.npz" for k in range(1, 6)}}
 _tissues = {}
 
 
@@ -43,12 +47,14 @@ def values():
     return [("D", f) for f in ANION] + [("G", f) for f in IONIC]
 
 
-def tissue_at(path, kind, factor):
-    """The tissue with one constant multiplied by `factor`."""
-    key = (str(path), kind, factor)
+def tissue_at(path, kind, factor, lead=False):
+    """The tissue with one constant multiplied by `factor`; with `lead`, in BETSE's form of the equations."""
+    key = (str(path), kind, factor, lead)
     if key not in _tissues:
         base = solver.Tissue(path)
         change = dict(D=base.D * factor) if kind == "D" else dict(G_gj=base.G_gj * factor)
+        if lead:
+            change["lead"] = base.dt            # BETSE's time step in the Anion flux: see solver.Tissue
         _tissues[key] = solver.Tissue(path, **change)
     return _tissues[key]
 
@@ -224,6 +230,54 @@ def merge(a):
     print(f"{len(state)} starts at {len(seen)} values in {a.out}")
 
 
+def sample(a):
+    """The first few oscillating starts at every value of every tissue, for `betse-form` to follow again."""
+    rows = []
+    for name in TISSUE_FILES:
+        if not (a.runs / f"{name}.npz").exists():
+            continue
+        with np.load(a.runs / f"{name}.npz") as f:
+            x = {k: f[k] for k in ("kind", "factor", "length", "seed", "outcome", "swing")}
+        for kind, factor in values():
+            pick = np.flatnonzero((x["kind"] == kind) & (x["factor"] == factor) & (x["outcome"] == OSCILLATING))
+            rows += [dict(tissue=name, kind=kind, factor=factor, length=int(x["length"][k]), seed=int(x["seed"][k]),
+                          swing_mV=float(x["swing"][k])) for k in pick[:a.per]]
+    a.out.write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"{len(rows)} oscillating starts in {a.out}")
+
+
+def form_run(tissue, kind, factor, length, seed):
+    """One start followed in BETSE's form of the equations, by the rule of the study's runs."""
+    t = tissue_at(TISSUE_FILES[tissue], kind, factor, lead=True)
+    y = solver.begin(t, solver.anion_from_image(t, random_red(length, seed)))
+    r = dict(outcome=UNRESOLVED, swing=np.nan, swing_cells=0, seconds=np.nan, range_mV=np.nan)
+    try:
+        state, _, r["seconds"], swing = settle_or_cycle(t, y)
+    except (RuntimeError, np.linalg.LinAlgError, FloatingPointError):
+        return dict(r, outcome=FAILED)
+    if swing is not None:
+        r.update(outcome=OSCILLATING, swing=float(swing.max()), swing_cells=int((swing > CYCLE_MV).sum()))
+    if state is not None:
+        r.update(outcome=SETTLED, range_mV=float(np.ptp(state[:t.n]) * MV))
+    return r
+
+
+def betse_form(a):
+    plan = json.loads(a.sample.read_text(encoding="utf-8"))
+    clock = time.perf_counter()
+    with ProcessPoolExecutor(a.jobs) as pool:
+        rows = list(pool.map(form_run, *zip(*[(x["tissue"], x["kind"], x["factor"], x["length"], x["seed"])
+                                              for x in plan])))
+    np.savez_compressed(
+        a.out, **{k: np.array([x[k] for x in plan]) for k in ("tissue", "kind", "factor", "length", "seed")},
+        plain_swing=np.array([x["swing_mV"] for x in plan]),
+        **{k: np.array([r[k] for r in rows]) for k in ("outcome", "swing", "swing_cells", "seconds", "range_mV")})
+    print(json.dumps(dict(starts=len(rows), wall_s=round(time.perf_counter() - clock, 1),
+                          **{name: int(sum(r["outcome"] == code for r in rows)) for name, code in
+                             (("settled", SETTLED), ("oscillating", OSCILLATING), ("unresolved", UNRESOLVED),
+                              ("failed", FAILED))}), indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(required=True)
@@ -241,6 +295,16 @@ def main():
     o = sub.add_parser("onset")
     o.add_argument("tissues", type=Path, nargs="+")
     o.set_defaults(do=onset)
+    c = sub.add_parser("sample")
+    c.add_argument("runs", type=Path)
+    c.add_argument("out", type=Path)
+    c.add_argument("--per", type=int, default=5)
+    c.set_defaults(do=sample)
+    b = sub.add_parser("betse-form")
+    b.add_argument("sample", type=Path)
+    b.add_argument("out", type=Path)
+    b.add_argument("--jobs", type=int, default=4)
+    b.set_defaults(do=betse_form)
     a = ap.parse_args()
     a.do(a)
 

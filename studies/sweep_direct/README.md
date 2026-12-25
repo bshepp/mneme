@@ -114,6 +114,18 @@ Written after the first attempt at the runs failed and before the second. No res
 
 **What is not known yet.** Whether BETSE itself shows these oscillations. Check a of this study, and every earlier check of the solver against BETSE, used paths that settle. Six BETSE runs on starts that oscillate in the solver are under way in the several-tissues study.
 
+## Added 2026-12-25, after the runs: oscillating starts with BETSE's time step
+
+Written after the counts of the runs were seen and after the six BETSE runs of the several-tissues study, and before the check below was run.
+
+**What the BETSE runs showed** ([several tissues](../several_tissues/README.md)). BETSE oscillates on all four starts tried on tissues T3 and T5, with the swing and period that the solver's equations give to within 7 % and 2 %. On the two starts tried on T1 it comes to rest. The cause is BETSE's time step, which enters its equations (`lead` in `solver.py`): with that term, the equations come to rest on T1 and reproduce BETSE's swing and period on T3 and T5 to within 0.3 %, on the five starts tried. Of the four cycles found at the paper's values, one exists only as the time step goes to zero.
+
+**What this means here.** The sweep's runs solve the equations without that term, as designed. Their numbers of oscillating starts are those of the equations, and some of those starts may come to rest in BETSE.
+
+**The check.** At every tissue and value where starts oscillate, the first five such starts, or all where there are fewer, are followed again with BETSE's time step in the equations, by the rule of the study's runs (`sweep.py sample` and `betse-form`; 140 starts, listed in `oscillating_sample.json`). Reported, with no criterion: how many still oscillate and how many settle, per value and tissue, and their swing against that of the equations.
+
+**What it can carry.** Five starts per tissue and value give no share to speak of; the totals over tissues say more. It is not BETSE: at the paper's values the term reproduced BETSE's behaviour in every case tried, and at other values that was not tried against BETSE.
+
 ## Not covered
 
 - Other parameters, another shape or size, real tissue, BETSE's full solver.
@@ -128,7 +140,7 @@ Written after the first attempt at the runs failed and before the second. No res
 | The script and the analysis, with tests (check c) | No | Done 2026-12-25, check c passed |
 | Check b | No | Done 2026-12-25 as a cloud job, passed |
 | Check a | Yes, three runs as a cloud job | Done 2026-12-25, passed |
-| The runs, with check d | No | First attempt 2026-12-25 failed: see "Starts that oscillate". Second attempt started the same day as 18 jobs, three per tissue (commit `bde0799`) |
+| The runs, with check d | No | First attempt 2026-12-25 failed: see "Starts that oscillate". Second attempt the same day as 18 jobs, three per tissue (commit `bde0799`): all 18 back, each verified by its hash, no start failed |
 | RESULTS.md and the studies report | No | Not started |
 
 **Cost.** Not measured. At the paper's value a start takes about 6 s of one processor core. Runs near the onset settle slowly and may take several times longer. One cloud job per tissue, each with a limit of eight hours. In the first attempt the values up to twice the Anion's constant took 0.7 to 3.1 hours per tissue on eight processors, and the values above did not finish.
