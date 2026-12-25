@@ -96,7 +96,7 @@ The [perturbation study](../perturbation_second_tissue/RESULTS.md) found that fi
 - **The tissue has a finite set of stable patterns, about three dozen for starts of this kind,** not an endless one. That holds for one tissue and one parameter set.
 - **They are exact resting states.** Settling is no longer judged from how slowly a run moves: each pattern solves the equations and is stable by its eigenvalues. All 33 are also stable in the form of the equations that includes BETSE's time step, moved by at most 0.24 mV.
 - **Some are soft.** new21 returns with a time constant of 3,000 s, ten times slower than new4. A run near it could easily have been taken for one that is still moving.
-- **Not shown: that the 24 new patterns survive a disturbance.** A stable state recovers from a small enough one. How large that may be was not tested here.
+- **Not shown: that the 24 new patterns survive a disturbance.** A stable state recovers from a small enough one. How large that may be was not tested here. *(Added 2026-12-25: tested since in [studies/perturbation_direct](../perturbation_direct/RESULTS.md). Seven of the rarely reached patterns give way to a disturbance of about 3 mV. That study also found two further patterns, so 35 are known.)*
 - **Not shown: anything about real tissue, or about BETSE's full solver.** The fast solver holds the ordinary ions fixed. This study makes statements about its equations more exact and no more general.
 - **Another kind of start could reach other patterns.** All 2,000 are smoothed noise at two lengths, between 0 and 1 mmol/L.
 

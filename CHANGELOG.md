@@ -27,6 +27,17 @@ All notable changes to this project will be documented in this file.
     starts it finds 33 stable patterns, and an estimated chance of 0.25 %
     that another start would find one more. The erasure result of the
     second-tissue perturbation study now holds on its harsher reading too.
+  - `studies/perturbation_direct`: all 33 patterns of the September tissue
+    disturbed and erased with the direct solver, 5,478 runs (2026-12-25).
+    Seven rarely reached patterns give way to the weakest noise. 14 of 33
+    regrow after erasure of the depolarised region, where chance gives
+    about one, and what carries them is the arrangement of the Anion among
+    the cells that erasure leaves alone. How often random starts reach a
+    pattern predicts how hard it is to lose. Two further patterns were
+    found, which makes 35 in that tissue. Its
+    check against three new BETSE runs failed at first and led to one fix:
+    the solver now copies the first time step BETSE takes from an edited
+    saved state, in which the K+ leak still sees the Anion as it was.
   - `docs/RELATED_WORK.md`: reading notes on work that bears on the studies,
     and what each suggests doing next.
   - ### Fixed (2026-12-23)

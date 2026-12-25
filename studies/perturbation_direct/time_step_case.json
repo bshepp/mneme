@@ -1,0 +1,22 @@
+{
+ "pattern": "new21",
+ "label": "noise_s0p5_r1",
+ "seconds": 32000.0,
+ "ends": [
+  {
+   "way": "equations, 10,000 times tighter",
+   "nearest": "new6",
+   "distance_mV": 1.1379786002407855e-12
+  },
+  {
+   "way": "BETSE's form of the equations",
+   "nearest": "new21",
+   "distance_mV": 0.23539671217274322
+  },
+  {
+   "way": "equations, change taking effect at once",
+   "nearest": "new6",
+   "distance_mV": 9.298117831235686e-13
+  }
+ ]
+}

@@ -230,14 +230,15 @@ def settle(t, y, close=1e-5, limit=1e6):
 
 
 @njit
-def _march(v, c, g, dv, steps, i, j, rate, volume, kappa, G_gj, G_K, G_L, E_K, E_L, K_half, cm, dt,
+def _march(v, c, g, dv, seen, steps, i, j, rate, volume, kappa, G_gj, G_K, G_L, E_K, E_L, K_half, cm, dt,
            production, decay, lamb, a1, a2, vth, gmin):
     n = len(v)
     ms = dt * 1e3
-    for _ in range(steps):
+    for step in range(steps):
         # The leak sees the Anion as it was; the flux sees it after turnover, with
         # the voltages and openings of the step before.
-        leak = G_K / (1 + c / K_half) * (v - E_K) + G_L * (v - E_L)
+        at_leak = seen if step == 0 else c
+        leak = G_K / (1 + at_leak / K_half) * (v - E_K) + G_L * (v - E_L)
         c = c + dt * (production - decay * c)
         x = kappa * dv
         x = np.where(x == 0.0, 1e-30, x)
@@ -255,13 +256,21 @@ def _march(v, c, g, dv, steps, i, j, rate, volume, kappa, G_gj, G_K, G_L, E_K, E
     return v, c, g
 
 
-def march(t, y, steps, dv=None):
-    """Take BETSE's own steps. dv is the voltage difference left by the step
-    before y, which BETSE's Anion flux uses; by default it is y's own."""
+def march(t, y, steps, dv=None, seen=None):
+    """Take BETSE's own steps.
+
+    Two things BETSE carries into the first step of a phase can be given, to
+    follow a run that starts from an edited saved state exactly. dv is the
+    voltage difference left by the step before, which the Anion flux uses;
+    by default y's own. seen is the Anion field the K+ leak still sees: BETSE
+    keeps a copy of the Anion at the membranes, which an edit of the saved
+    state does not reach until the first step is under way; by default y's own.
+    """
     v, c, g = (x.copy() for x in split(t, y))
     dv = v[t.j] - v[t.i] if dv is None else np.array(dv, dtype=float)
+    seen = c.copy() if seen is None else np.array(seen, dtype=float)
     return np.concatenate(_march(
-        v, c, g, dv, steps, t.i, t.j, t.rate, t.volume, t.kappa, t.G_gj, t.G_K, t.G_L, t.E_K,
+        v, c, g, dv, seen, steps, t.i, t.j, t.rate, t.volume, t.kappa, t.G_gj, t.G_K, t.G_L, t.E_K,
         t.E_L, t.K_half, t.cm, t.dt, t.production, t.decay, t.gj_lamb, t.gj_a1, t.gj_a2,
         t.gj_vth, t.gj_min))
 

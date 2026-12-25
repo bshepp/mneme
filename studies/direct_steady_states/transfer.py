@@ -1,10 +1,11 @@
-"""Carry the output of `study.py starts` out of a cloud job through its log.
+"""Carry an .npz file out of a cloud job through its log.
 
-usage: transfer.py pack <starts.npz>            # prints it as text lines
-       transfer.py unpack <log> <starts.npz>    # rebuilds it and checks its hash
+usage: transfer.py pack <file.npz>            # prints it as text lines
+       transfer.py unpack <log> <file.npz>    # rebuilds it and checks its hash
 
-Voltages are kept to 1e-6 mV and Anion to 1e-9 mmol/L, far finer than any
-threshold of the study, so that starts reaching one state compress well.
+In the output of `study.py starts`, voltages are kept to 1e-6 mV and Anion to
+1e-9 mmol/L, far finer than any threshold of the study, so that starts
+reaching one state compress well. Other files pass unchanged.
 """
 import base64
 import hashlib
@@ -46,7 +47,7 @@ def unpack(log, out):
         raise SystemExit("the hash does not match")
     with np.load(io.BytesIO(raw)) as f:
         np.savez_compressed(out, **{k: f[k] for k in f.files})
-        print(f"{out}: {len(f['seed'])} starts, hash matches")
+        print(f"{out}: {len(f.files)} arrays, hash matches")
 
 
 if __name__ == "__main__":
