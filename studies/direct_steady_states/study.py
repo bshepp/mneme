@@ -57,7 +57,13 @@ def starts(a):
         ported = {(length, s) for length, seeds in chosen.items() for s in list(seeds)[:a.port]}
     clock = time.perf_counter()
     with ProcessPoolExecutor(a.jobs) as pool:
-        rows = [j.result() for j in [pool.submit(follow, *x, x in ported) for x in plan]]
+        jobs = [pool.submit(follow, *x, x in ported) for x in plan]
+        rows = []
+        for j in jobs:
+            rows.append(j.result())
+            if len(rows) % 100 == 0:
+                print(f"{len(rows)} of {len(plan)} after {time.perf_counter() - clock:.0f} s",
+                      file=sys.stderr, flush=True)
     names = ("length", "seed", "v_mV", "anion", "slowest", "seconds", "port_gap_mV", "took_s", "port_took_s")
     out = {k: np.array(x) for k, x in zip(names, zip(*rows))}
     np.savez_compressed(a.out, **out)
