@@ -113,6 +113,29 @@ Written on 2026-12-25, with four tissues' runs back and before the BETSE runs be
 
 `oscillation.py classify` measures what each start that did not settle does in the solver.
 
+**Outcome of the BETSE runs** (2026-12-25, `oscillation_betse.json`), by the two criteria above.
+
+- *The solver's port follows BETSE:* in all six runs. The largest difference at any compared sample is 0.000004 mV, which is the rounding of the voltages carried home, and every array of BETSE's tissues equals the committed one.
+- *BETSE oscillates:* on all four starts of T3 and T5, and on neither start of T1.
+
+| Start | BETSE: largest swing (mV) | against the quarter before | period (s) | cells over 1 mV | Solver's equations: swing (mV) | period (s) | cells over 1 mV |
+|---|---|---|---|---|---|---|---|
+| T1, 25 µm, seed 1185 | 0.00 | – | – | 0 | 19.39 | 2,359 | 235 |
+| T1, 100 µm, seed 2606 | 0.00 | – | – | 0 | 19.38 | 2,352 | 234 |
+| T3, 25 µm, seed 1049 | 13.04 | 1.0010 | 2,197 | 140 | 12.22 | 2,162 | 136 |
+| T3, 100 µm, seed 2008 | 12.86 | 0.9997 | 1,189 | 171 | 12.79 | 1,185 | 171 |
+| T5, 25 µm, seed 1442 | 16.63 | 1.0007 | 2,428 | 203 | 16.41 | 2,385 | 203 |
+| T5, 100 µm, seed 2325 | 16.64 | 1.0001 | 2,428 | 203 | 16.41 | 2,386 | 203 |
+
+On T3 and T5 the oscillation is BETSE's own, with a swing 0.5 to 7 % larger and a period 0.3 to 1.8 % longer than the solver's equations give. On T1 BETSE comes to rest: no cell moves by more than 0.001 mV after 15,000 s, and the state it rests in is one of T1's patterns (p30, which 18 of the 2,000 starts reach). So on T1 the solver's equations and BETSE end differently, as the note above allowed for.
+
+**What was looked at next, and what was then fixed** (the same day, after the outcome above, so not blind).
+
+- BETSE's time step enters its equations: it computes the Anion flux from concentrations to which the step's production and decay were already applied (`lead` in `solver.py`). The earlier studies found that this moves resting states by up to 0.24 mV and can decide a close call. Tried on five of the six starts above, the equations with that term, integrated, come to rest on T1 and oscillate on T3 and T5 with BETSE's swing and period to within 0.3 %.
+- Started on the cycle that the solver's equations have on T1, BETSE's own time steps leave it and come to rest within 7,500 s.
+
+`classify --betse` now measures this for every start that did not settle, four ways: BETSE's form of the equations integrated from the start, BETSE's own time steps marched from the start for the 30,000 s of the BETSE runs, and both again from the state the solver's path ends in, which lies on the cycle where there is one. A path *oscillates* by the criterion above. A marched path is *at rest at a pattern* if in its last quarter no cell moves by more than 0.01 mV and it ends within 1 mV, in the worst cell, of one of the tissue's patterns. For the six starts BETSE ran, the marched path must give BETSE's own swing and period.
+
 ## Order of work
 
 | Step | Needs BETSE? | Status |

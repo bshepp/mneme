@@ -207,3 +207,28 @@ def test_a_march_in_parts_with_carry_is_the_march_taken_whole():
     y, dv = solver.march(t, y, 550, dv=dv, carry=True)
     assert np.array_equal(y, whole)
     assert not np.array_equal(solver.march(t, solver.march(t, start, 350), 550), whole)   # what carry is for
+
+
+def test_at_rest_names_the_pattern_a_still_path_ends_at():
+    time = np.arange(90.0, 30000.0, 90.0)
+    patterns, names = np.array([[-60.0, -20.0, -60.0], [-20.0, -60.0, -60.0]]), np.array(["p1", "p2"])
+    still = np.tile(patterns[1] + [0.2, -0.3, 0.0], (len(time), 1))
+    found = osc.at_rest(time, still, patterns, names)
+    assert found["still"] and found["at_a_pattern"] and found["nearest_pattern"] == "p2"
+    assert found["nearest_worst_cell_mV"] == pytest.approx(0.3)
+    far = osc.at_rest(time, still + [0.0, 2.0, 0.0], patterns, names)
+    assert far["still"] and not far["at_a_pattern"]                     # at rest, but at none of the patterns
+    moving = still + np.outer(0.02 * np.sin(2 * np.pi * time / 2000.0), [1.0, 0.0, 0.0])
+    found = osc.at_rest(time, moving, patterns, names)
+    assert not found["still"] and not found["at_a_pattern"] and found["nearest_pattern"] == "p2"
+
+
+def test_stepped_path_samples_where_a_betse_run_does(monkeypatch):
+    solver = run.solver
+    t = solver.Tissue(STUDY / "tissues" / "T3.npz")
+    start = solver.begin(t, solver.anion_from_image(t, run.random_red(25, 1049)))
+    monkeypatch.setattr(osc, "RUN_S", 270.0)                            # three samples carried home
+    time, v = osc.stepped_path(t, start)
+    assert time == pytest.approx(t.dt * np.array([3001, 12001, 21001]))
+    assert np.array_equal(v[0], solver.march(t, start, 3001)[:t.n] * 1e3)
+    assert np.array_equal(v[2], solver.march(t, start, 21001)[:t.n] * 1e3)
