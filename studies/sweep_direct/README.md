@@ -1,0 +1,90 @@
+# Coupling sweep with the direct solver
+
+**Status:** design, written 2026-12-25. No script of this study has been written and nothing has been run.
+
+The [November sweep](../sweep/RESULTS.md) found that the number of stable patterns depends on how easily the Anion passes through gap junctions: no pattern at a tenth of the paper's value, two at 0.4 times, at least eight at the paper's value, one at three times. It had two starts per value, four values and one tissue, because each BETSE run took half an hour. Its own results page says that "1 state" there means "these two starts agreed".
+
+The direct solver follows a start in seconds and takes the coupling as a number. This study repeats the sweep with 500 starts per value, 14 values, and six tissues.
+
+## Questions
+
+1. **Where do patterns begin?** Below some coupling the uniform state is stable. Where does it lose stability, and do the first patterns appear there or before?
+2. **How does the number of patterns change with the Anion's coupling?** Is the paper's value inside a window of many patterns, with none below and few above?
+3. **Does the ionic coupling change the count?** November had one value besides the paper's, and BETSE gave no result at ten times the paper's.
+4. **Do the six tissues agree?**
+
+**What we expect:** no pattern at a tenth; a sharp rise in the count just above the point where the uniform state loses stability; a fall toward a few patterns at three and four times the paper's value; little effect of the ionic coupling. Each can fail. We have no expectation on whether patterns and a stable uniform state coexist below the onset.
+
+## Design
+
+| Item | Value |
+|---|---|
+| Tissues | The September tissue (246 cells) and T1 to T5 of [studies/several_tissues](../several_tissues/README.md) (250 to 253 cells) |
+| Method | The solver of `studies/direct_steady_states`, unchanged, with one constant replaced |
+| Sweep 1 | The Anion's gap-junction diffusion constant at 0.1, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5, 0.6, 0.8, 1, 1.5, 2, 3 and 4 times the paper's 5 × 10⁻¹⁴ m²/s |
+| Sweep 2 | The ionic conductance of the junctions at 0.1, 0.3, 3 and 10 times the studies' value, with the Anion's constant at the paper's. In BETSE this is the gap junction surface area, 10⁻⁸ in the studies |
+| Starts | 500 per value and tissue: the first 250 images at each correlation length of the September study (seeds 1001 to 1250 at 25 µm, 2001 to 2250 at 100 µm) |
+| Runs | 6 tissues × 18 values × 500 = 54,000 |
+| Replicate | None is needed: the solver is deterministic |
+
+The counting rules are those of `studies/direct_steady_states`: a run ends within 0.01 mV of a stable resting state; two states are the same pattern within 1.0 mV in every cell; a state whose cells all lie within 1.0 mV of each other is uniform and is no pattern; a start not ended by 1,000,000 s is unresolved, listed and left out. If more than 1 % of the starts at a value are unresolved, that is reported beside its count, which is then a lower bound.
+
+## What is reported, and against what
+
+For every tissue and value: the number of patterns, the estimated number with those not seen, the share of starts that end uniform, the largest share of one pattern, and the slowest time constants.
+
+| Question | Reported | Baseline |
+|---|---|---|
+| 1 | For each tissue, the coupling at which the uniform state loses stability, from its eigenvalues by bisection. The share of starts ending uniform on either side of it | November: uniform at 0.1 times, patterns at 0.4 times |
+| 2 | The pattern count against the coupling, per tissue | November's two starts per value. At the paper's value, the first 500 of September's committed starts reach 29 patterns |
+| 3 | The pattern count against the ionic coupling | November: two patterns from two starts at 0.1 times |
+| 4 | Each of the three results below, tissue by tissue | |
+
+**Three results with a criterion**, fixed here:
+
+| | November's finding | Holds in a tissue when |
+|---|---|---|
+| W1 | No pattern at a tenth of the paper's value | All 500 starts at 0.1 times end uniform |
+| W2 | Fewer patterns at three times | The count at 3 times is at most half the count at the paper's value |
+| W3 | The paper's value is inside the window | The count at the paper's value is at least 10, and higher than at 0.1 and at 4 times |
+
+A result is said to hold generally if it holds in at least five of the six tissues, and not to hold if it holds in three or fewer. Four is reported as mixed.
+
+**What these numbers can carry**
+
+- **Counts at different values are compared at equal effort,** 500 starts each. A count is a lower bound, and the estimate of unseen patterns is given beside it.
+- **A pattern at one value is not the same object as a pattern at another.** The study counts; it does not follow a pattern along the coupling.
+- **The five new tissues share one shape, size and parameter set** with the September one.
+- **The starts are the same images at every value,** so neighbouring values are not independent samples.
+
+## Checks before the runs
+
+| Check | Passes if |
+|---|---|
+| **a. The solver away from the paper's values, against BETSE.** Three BETSE runs on tissue T1, 6,000 s each from the random start of the several-tissues check: the Anion's constant at 0.4 and at 3 times, and the gap junction surface area at a tenth. The solver follows each with BETSE's own time steps, with only the one constant changed | Within 0.01 mV of BETSE in every cell at every sample of all three. The constants BETSE reports for those runs equal the ones the solver was given |
+| **b. The code at the paper's value.** The September tissue's 500 starts at 1 times | The committed end states of those starts, to 10⁻⁶ mV |
+| **c. Tests** of the counting on made-up data | All pass |
+| **d. In the study.** At every value and tissue, the first 10 starts of each length are also followed with BETSE's own time steps | Reported, with the limit it puts on the rate of different destinations |
+
+- **Stronger ionic coupling cannot be checked against BETSE.** BETSE gave no result at ten times in November and is unstable near five times at this time step. The solver's results at 3 and 10 times are those of the equations and are marked as unchecked.
+- If check a or b fails, the study stops until the reason is found, and the fix and its date are written here.
+
+One number was computed while planning: in the September tissue the uniform state is stable at 0.3 times the paper's value and unstable at 0.4 times. The grid is finer there for that reason.
+
+## Not covered
+
+- Other parameters, another shape or size, real tissue, BETSE's full solver.
+- Whether the patterns at other couplings withstand a disturbance.
+- Following single patterns as the coupling changes.
+
+## Order of work
+
+| Step | Needs BETSE? | Status |
+|---|---|---|
+| Design | No | This page |
+| The script and the analysis, with tests (checks b and c) | No | Not started |
+| Check a | Yes, three runs as a cloud job | Not started |
+| The runs, with check d | No | Not started |
+| RESULTS.md and the studies report | No | Not started |
+
+**Cost.** Not measured. At the paper's value a start takes about 6 s of one processor core. Runs near the onset settle slowly and may take several times longer. One cloud job per tissue, each with a limit of eight hours.
