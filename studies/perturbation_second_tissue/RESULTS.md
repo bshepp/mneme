@@ -53,6 +53,8 @@ The design asked for four or more of nine, and for six on the harsher reading. F
 
 **new3 is unresolved, not lost.** After 12,000 s it is 24.2 mV from its own pattern, at least 28.8 mV from every other, and still moving, by up to 0.0027 mV/s and speeding up. The design allows one extension, so it stops here.
 
+**Added 2026-12-25, from [studies/direct_steady_states](../direct_steady_states/RESULTS.md).** The shares used as the chance baseline are now known from 2,000 starts instead of 24. With them the harsher reading is passed as well: 0.0002 with new3 left out, and 0.0003 with new3 counted as not returning. new3's erased tissue ends in new4. The counts and tables above are as the design's rules gave them.
+
 ## Two looks that were not planned
 
 These were chosen after seeing the results. They are observations to test, not findings.

@@ -20,6 +20,13 @@ All notable changes to this project will be documented in this file.
     8 fully erased ones, with one run unresolved. One pattern, new5, was
     moved by random noise, which no November pattern was. Voltage traces in
     `data/raw/betse_grn_2026-12_perturbation/`.
+  - `studies/direct_steady_states`: a direct solver for the gene-network
+    steady states (2026-12-25). It follows BETSE's saved runs to 0.0004 mV
+    and reaches the same pattern in 77 of 77. By its eigenvalues all nine
+    patterns of the September tissue are stable. From 2,000 random
+    starts it finds 33 stable patterns, and an estimated chance of 0.25 %
+    that another start would find one more. The erasure result of the
+    second-tissue perturbation study now holds on its harsher reading too.
   - `docs/RELATED_WORK.md`: reading notes on work that bears on the studies,
     and what each suggests doing next.
   - ### Fixed (2026-12-23)
