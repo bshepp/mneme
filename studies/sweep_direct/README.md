@@ -1,6 +1,6 @@
 # Coupling sweep with the direct solver
 
-**Status:** design, written 2026-12-25. No script of this study has been written and nothing has been run.
+**Status:** the design was committed on 2026-12-25 before any code (commit `5d70834`). Additions since are dated.
 
 The [November sweep](../sweep/RESULTS.md) found that the number of stable patterns depends on how easily the Anion passes through gap junctions: no pattern at a tenth of the paper's value, two at 0.4 times, at least eight at the paper's value, one at three times. It had two starts per value, four values and one tissue, because each BETSE run took half an hour. Its own results page says that "1 state" there means "these two starts agreed".
 
@@ -71,6 +71,17 @@ A result is said to hold generally if it holds in at least five of the six tissu
 
 One number was computed while planning: in the September tissue the uniform state is stable at 0.3 times the paper's value and unstable at 0.4 times. The grid is finer there for that reason.
 
+### Details fixed with the scripts
+
+Settled on 2026-12-25 while writing `sweep.py` and `analyze.py`, before any run of the study.
+
+- **The estimated number of patterns** is Chao's lower estimate, as in `studies/direct_steady_states`. It is a lower bound.
+- **BETSE's own time steps do not converge at strong ionic coupling.** A timing trial on seeds outside the study showed it at ten times: the stepped form runs away, so check d has no end state to compare there. Such starts are counted as "diverged", apart from those that end elsewhere.
+- **Check b runs as its own short job** (`sweep.py run ... --values D1` on the September tissue), so that it is done before the study's runs.
+- **Check a compares more than the voltages.** The tissue BETSE held in each of the three runs is exported and set against tissue T1 as committed: every constant but the one changed must be equal, and the changed one must equal what the solver was given.
+- **Patterns found where the uniform state is itself stable** are listed per tissue, since question 1 asks whether the two coexist.
+- **The timing trial** (40 starts on the September tissue, seeds 5001 to 5004, five values): none failed or was unresolved. At 0.1 times and at ten times the ionic coupling all eight starts ended uniform. At 0.35 times all eight ended uniform after 10,000 to 16,000 s. At the paper's value and at four times, eight starts reached four patterns each. These are not study results.
+
 ## Not covered
 
 - Other parameters, another shape or size, real tissue, BETSE's full solver.
@@ -82,7 +93,8 @@ One number was computed while planning: in the September tissue the uniform stat
 | Step | Needs BETSE? | Status |
 |---|---|---|
 | Design | No | This page |
-| The script and the analysis, with tests (checks b and c) | No | Not started |
+| The script and the analysis, with tests (check c) | No | Done 2026-12-25, check c passed |
+| Check b | No | Not started |
 | Check a | Yes, three runs as a cloud job | Not started |
 | The runs, with check d | No | Not started |
 | RESULTS.md and the studies report | No | Not started |
