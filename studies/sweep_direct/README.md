@@ -105,7 +105,8 @@ Written after the first attempt at the runs failed and before the second. No res
 - **The solver keeps no steps.** `solver.integrate` takes the same steps and ends in the same state, bit for bit (tested).
 - **An oscillation is recognised and the run is stopped.** After its first ten spans the solver follows a start in spans of 20,000 s. If three successive such spans show the same swing, the start is counted as *oscillating*: the largest swing of any cell is over 1 mV in each, and no cell's swing differs between one span and the next by more than 1 % of the largest. The earliest this can happen is at 116,665 s. The integration is otherwise unchanged, span for span, so a start that settles ends in the same state after the same time.
 - **The counting rule gains an outcome.** A start now ends settled, oscillating, unresolved (at 1,000,000 s, neither) or failed. An oscillating start is no pattern. The 1 % rule that marks a count as a lower bound applies to unresolved and failed starts, not to oscillating ones.
-- **Each tissue's values are run as three jobs** and joined with `sweep.py merge`, so that a slow value cannot lose the others.
+- **Each tissue's values are run as three jobs** and joined with `sweep.py merge`, so that a slow value cannot lose the others. The parts are the twelve values of the Anion's constant up to twice the paper's, the two above, and the four of the ionic coupling.
+- **A rehearsal of the changed script** on seeds outside the study (5001 to 5004 at each image length; the September tissue and T1; three and four times the Anion's constant and 0.3 times the ionic coupling): all 48 starts ended settled or oscillating, none unresolved or failed. Four oscillated, each stopped at 116,665 s: three on the September tissue at 0.3 times the ionic coupling and one on T1 at three times the Anion's constant. The slowest value took 93 s of one processor per start. These are not study results.
 
 **What the stopping rule can and cannot carry.** A swing that shrinks by under 1 % in 20,000 s would still be more than half its size at 1,000,000 s, so such a run would not have settled under the old rule either, unless its swing began to shrink faster later. The rule cannot exclude that. It was tried on what is known: all 62 starts of the several-tissues runs that reached 1,000,000 s unsettled are stopped as oscillating, each at 116,665 s; and 21 starts that settle on those tissues, the slowest after 76,665 s, end in the same state after the same time, bit for bit.
 
@@ -127,7 +128,7 @@ Written after the first attempt at the runs failed and before the second. No res
 | The script and the analysis, with tests (check c) | No | Done 2026-12-25, check c passed |
 | Check b | No | Done 2026-12-25 as a cloud job, passed |
 | Check a | Yes, three runs as a cloud job | Done 2026-12-25, passed |
-| The runs, with check d | No | First attempt 2026-12-25 failed: see "Starts that oscillate". Second attempt not started |
+| The runs, with check d | No | First attempt 2026-12-25 failed: see "Starts that oscillate". Second attempt started the same day as 18 jobs, three per tissue (commit `bde0799`) |
 | RESULTS.md and the studies report | No | Not started |
 
 **Cost.** Not measured. At the paper's value a start takes about 6 s of one processor core. Runs near the onset settle slowly and may take several times longer. One cloud job per tissue, each with a limit of eight hours. In the first attempt the values up to twice the Anion's constant took 0.7 to 3.1 hours per tissue on eight processors, and the values above did not finish.
