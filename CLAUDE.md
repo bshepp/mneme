@@ -93,7 +93,7 @@ studies/perturbation/      # perturbation study (protocol step 4) on the gene-ne
 studies/basins/            # random Anion starts on the gene-network tissue
 studies/basins_second_tissue/ # 24 random starts on the September tissue: configs, analysis, results
 studies/perturbation_second_tissue/ # disturbing the nine September-tissue patterns: configs, analysis, results
-studies/direct_steady_states/ # design only: a direct solver for the gene-network steady states
+studies/direct_steady_states/ # direct solver for the gene-network steady states; checked against BETSE, main study not yet run
 studies/sweep/             # coupling sweep (protocol step 5)
 studies/topology/          # persistent homology vs mean voltage on the two patterns
 studies/grn_common.py      # shared GRN config setup; grn_endstates.py: shared end-state analysis
