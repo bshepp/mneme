@@ -289,3 +289,18 @@ def test_the_committed_results_say_what_the_results_page_says():
     assert (form["sampled"], form["oscillating"], form["settled_in_a_pattern"]) == (140, 137, 3)
     with np.load(STUDY / "betse_form.npz") as f:
         assert an.betse_form({k: f[k] for k in f.files}) == d["betse_form"]
+
+
+def test_the_committed_run_files_are_the_ones_the_results_came_from():
+    import hashlib
+
+    listed = dict(reversed(line.split(" *")) for line in (STUDY / "runs.sha256").read_text().splitlines() if line)
+    assert sorted(listed) == ["T1.npz", "T2.npz", "T3.npz", "T4.npz", "T5.npz", "september.npz"]
+    for name, digest in listed.items():
+        assert hashlib.sha256((STUDY / "runs" / name).read_bytes()).hexdigest() == digest
+    data = an.load(STUDY / "runs" / "september.npz")
+    d = json.loads((STUDY / "results.json").read_text(encoding="utf-8"))
+    found = an.at_value(data, "D", 3.0)
+    wanted = d["tissues"]["september"]["values"]["D3"]
+    assert (found["patterns"], found["oscillating"], found["uniform"]) == \
+        (wanted["patterns"], wanted["oscillating"], wanted["uniform"]) == (46, 65, 0)

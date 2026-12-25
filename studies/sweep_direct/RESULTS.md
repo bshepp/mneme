@@ -1,6 +1,6 @@
 # Coupling sweep with the direct solver: results
 
-**Run:** 2026-12-25, the solver of `studies/direct_steady_states` on six tissues, 18 values and 500 random starts each: 54,000 starts. **Numbers:** `results.json`, `check_a.json`. **Design, criteria and counting rules, fixed before the runs:** [README.md](README.md). Two things were added after the first attempt at the runs and are marked below: starts that oscillate are counted apart, and a sample of them was followed again with BETSE's time step.
+**Run:** 2026-12-25, the solver of `studies/direct_steady_states` on six tissues, 18 values and 500 random starts each: 54,000 starts. **Numbers:** `results.json`, `check_a.json`. **Runs:** `runs/`. **Design, criteria and counting rules, fixed before the runs:** [README.md](README.md). Two things were added after the first attempt at the runs and are marked below: starts that oscillate are counted apart, and a sample of them was followed again with BETSE's time step.
 
 These are simulation results: one tissue shape and size, one parameter set, six placements of the cells.
 
@@ -173,4 +173,4 @@ This is a sample of at most five starts per tissue and value, and it is the equa
 
 The first attempt, one cloud job per tissue, failed: three jobs ran out of memory and three were too slow to finish, because oscillating starts were each followed to 1,000,000 s with every step kept. No result came back from it. The solver was changed to keep no steps (same end states, bit for bit), a start that oscillates steadily is now stopped and counted as oscillating, and each tissue was run as three jobs. The second attempt, 18 jobs on eight processors each, finished in 0.2 to 1.5 hours per job; every part was verified by its hash and joined with `sweep.py merge`.
 
-**The per-start files are not in the repository.** The six merged result files hold every start's end state and come to 14 MB. `runs.sha256` lists their hashes; `results.json` is `analyze.py` run on them. `betse_form.npz` and `oscillating_sample.json` are committed.
+**The per-start files** are in `runs/`, one per tissue, 14 MB together: every start's outcome and end state. `runs.sha256` lists their hashes, and `results.json` is `analyze.py runs --betse-form betse_form.npz`.
