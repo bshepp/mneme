@@ -253,10 +253,10 @@ def _march(v, c, g, dv, seen, steps, i, j, rate, volume, kappa, G_gj, G_K, G_L, 
         b = b / (1 + 50 * b)
         g = (g + ms * (a + b * gmin)) / (1 + a * ms + b * ms)
         v = v + dt / cm * (G_gj * pull - leak)
-    return v, c, g
+    return v, c, g, dv
 
 
-def march(t, y, steps, dv=None, seen=None):
+def march(t, y, steps, dv=None, seen=None, carry=False):
     """Take BETSE's own steps.
 
     Two things BETSE carries into the first step of a phase can be given, to
@@ -265,14 +265,20 @@ def march(t, y, steps, dv=None, seen=None):
     by default y's own. seen is the Anion field the K+ leak still sees: BETSE
     keeps a copy of the Anion at the membranes, which an edit of the saved
     state does not reach until the first step is under way; by default y's own.
+
+    With carry, returns (state, dv): pass that dv to the next call and a march
+    taken in parts is the same as one taken whole. Without it each part begins
+    with y's own voltage difference, one step newer than BETSE would use.
     """
     v, c, g = (x.copy() for x in split(t, y))
     dv = v[t.j] - v[t.i] if dv is None else np.array(dv, dtype=float)
     seen = c.copy() if seen is None else np.array(seen, dtype=float)
-    return np.concatenate(_march(
+    v, c, g, dv = _march(
         v, c, g, dv, seen, steps, t.i, t.j, t.rate, t.volume, t.kappa, t.G_gj, t.G_K, t.G_L, t.E_K,
         t.E_L, t.K_half, t.cm, t.dt, t.production, t.decay, t.gj_lamb, t.gj_a1, t.gj_a2,
-        t.gj_vth, t.gj_min))
+        t.gj_vth, t.gj_min)
+    state = np.concatenate((v, c, g))
+    return (state, dv) if carry else state
 
 
 # ---- starts ----

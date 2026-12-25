@@ -172,3 +172,38 @@ def test_compact_and_uniform_starts_are_handled():
     s = an.starts(data)
     assert (s["starts"], s["unresolved"], s["uniform"], s["patterns"], s["counts"]) == (5, 1, 1, 2, [2, 1])
     assert s["integrator_check"]["different"] == 1 and s["seen_once"] == 1
+
+
+# ---- the unplanned oscillation check ----
+
+osc = by_path("oscillation")
+
+
+def test_cycle_reads_a_known_oscillation():
+    time = np.arange(25.0, 24000.0 + 1, 25.0)
+    wave = 6.0 * np.sin(2 * np.pi * time / 2000.0)
+    v = np.column_stack([-50 + wave, -40 + 0.05 * wave, np.full_like(time, -30.0)])
+    found = osc.cycle(time, v)
+    assert found["oscillates"] and found["cell"] == 0 and found["cells_over_1mV"] == 1
+    assert found["swing_mV"] == pytest.approx(12.0, abs=0.02)
+    assert found["period_s"] == pytest.approx(2000.0, abs=1.0)
+    assert found["swing_ratio"] == pytest.approx(1.0, abs=0.01)
+
+
+def test_cycle_does_not_call_a_dying_swing_an_oscillation():
+    time = np.arange(25.0, 24000.0 + 1, 25.0)
+    dying = 20.0 * np.exp(-time / 6000.0) * np.sin(2 * np.pi * time / 2000.0)
+    small = 0.3 * np.sin(2 * np.pi * time / 2000.0)
+    assert not osc.cycle(time, np.column_stack([-50 + dying, -40 + 0 * time]))["oscillates"]     # shrinking
+    assert not osc.cycle(time, np.column_stack([-50 + small, -40 + 0 * time]))["oscillates"]     # under 1 mV
+
+
+def test_a_march_in_parts_with_carry_is_the_march_taken_whole():
+    solver = run.solver
+    t = solver.Tissue(STUDY / "tissues" / "T3.npz")
+    start = solver.begin(t, solver.anion_from_image(t, run.random_red(25, 1049)))
+    whole = solver.march(t, start, 900)
+    y, dv = solver.march(t, start, 350, carry=True)
+    y, dv = solver.march(t, y, 550, dv=dv, carry=True)
+    assert np.array_equal(y, whole)
+    assert not np.array_equal(solver.march(t, solver.march(t, start, 350), 550), whole)   # what carry is for

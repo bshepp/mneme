@@ -93,6 +93,26 @@ Check a is the only part that needs BETSE: five runs of about half an hour each,
 - Real tissue, or BETSE's full solver.
 - How the untouched cells rebuild a pattern.
 
+## Added after the runs began: starts that do not settle
+
+Written on 2026-12-25, with four tissues' runs back and before the BETSE runs below. It is not part of the design above and changes none of its criteria.
+
+**What was seen.** On T1, T3 and T5 some starts reached no steady state in the 1,000,000 s the solver follows them: 4, 49 and 9 of 2,000. The September tissue had none in 2,000, and the design did not foresee any: it counts such runs as left out, and they stay left out. In the solver these paths are sustained oscillations. The one followed closely (T3, 25 µm image, seed 1049) has a period of 2,162 s, and its most-moving cell swings by 12.3 mV in each of three successive windows of 30,000 s. The steady state nearest to it is unstable with a complex pair of growth rates.
+
+**The question.** Whether BETSE shows it. The solver was checked against BETSE only on paths that settle.
+
+**The check, fixed before the BETSE runs.** Six BETSE runs of 30,000 s: two starts that did not settle on each of T1, T3 and T5, one of each image length, with the worlds seeded again (`oscillation.py`, `in_job_oscillation.sh`).
+
+- *The solver's port follows BETSE:* BETSE's own time steps in the solver stay within 0.01 mV of BETSE at every compared sample (every third of BETSE's, 90 s apart), and the tissue BETSE had equals the committed one.
+- *BETSE oscillates on a start:* in the last quarter of the run some cell swings by more than 1 mV, and the largest swing is at least 0.9 times that of the quarter before.
+
+**Known before those runs, so they are not blind.**
+
+- With BETSE's time steps in the solver, the T3 start above oscillates too: swing 13.1 mV and period about 2,200 s, against 12.3 mV and 2,162 s for the continuous equations.
+- On the T1 start with the 100 µm image and seed 2606, the same stepping showed almost no swing in its first 9,000 s where the continuous equations swing by 19 mV. The two forms may disagree on which starts oscillate.
+
+`oscillation.py classify` measures what each start that did not settle does in the solver.
+
 ## Order of work
 
 | Step | Needs BETSE? | Status |
@@ -101,7 +121,7 @@ Check a is the only part that needs BETSE: five runs of about half an hour each,
 | Seeding the five worlds, and their check runs | Yes | Done 2026-12-25 as a cloud job: 250 to 253 cells |
 | The scripts and the analysis, with tests (checks b and c) | No | Done 2026-12-25, both passed |
 | Check a | No, once the runs are exported | Done 2026-12-25, passed |
-| The runs, with check d | No | Not started |
+| The runs, with check d | No | T1, T2, T3 and T5 back 2026-12-25. T4 was too slow for its eight-hour limit and was started again with 24 hours |
 | RESULTS.md and the studies report | No | Not started |
 
-**Cost.** Not measured. The September tissue took about 21 minutes for its starts and 67 for its disturbances on eight processors. A new tissue of the same size should take about as long if it has about as many patterns, and the disturbances grow in step with the pattern count. One cloud job per tissue, each with a limit of eight hours.
+**Cost.** Not measured. The September tissue took about 21 minutes for its starts and 67 for its disturbances on eight processors. A new tissue of the same size should take about as long if it has about as many patterns, and the disturbances grow in step with the pattern count. One cloud job per tissue, each with a limit of eight hours. As it turned out, the four tissues that finished took 3.5 to 5.4 hours, and T4, whose starts alone took 3.9 hours, needs about 13.
