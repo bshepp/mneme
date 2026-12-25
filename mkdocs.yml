@@ -94,6 +94,8 @@ nav:
     - Second-Tissue Perturbation:
       - Design: studies/perturbation_second_tissue/README.md
       - Results: studies/perturbation_second_tissue/RESULTS.md
+    - Direct Steady States:
+      - Design: studies/direct_steady_states/README.md
     - Sweep:
       - Design: studies/sweep/README.md
       - Results: studies/sweep/RESULTS.md
