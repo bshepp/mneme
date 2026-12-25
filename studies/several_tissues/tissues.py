@@ -102,29 +102,36 @@ def unbundle(a):
     print(f"{len(TISSUES)} tissues in {a.tissues}, their runs in {a.paths}")
 
 
-def compare(a):
+def compare_one(tissues, paths, k):
     import solver
     from checks import random_red
 
-    record = {}
-    for k in TISSUES:
-        t = solver.Tissue(a.tissues / f"{k}.npz")
-        with np.load(a.paths / f"init_tissue_{k}.npz") as f:
-            v, c_first, c_last = f["v"].astype(float), f["c_first"], f["c_last"]
-        y = solver.begin(t, solver.anion_from_image(t, random_red(LENGTH_UM, SEED)))
-        y = solver.march(t, y, 3001)                    # the first sample follows step 3001
-        off_v, anion_first = [np.abs(y[:t.n] - v[0]).max() * 1e3], np.abs(y[t.n:2 * t.n] - c_first).max()
-        for s in range(1, len(v)):
-            y = solver.march(t, y, 3000)
-            off_v.append(np.abs(y[:t.n] - v[s]).max() * 1e3)
-        record[k] = dict(
-            cells=int(t.n), junctions=int(t.m), samples=len(v), first_sample_mV=float(off_v[0]),
-            worst_mV=float(max(off_v)), anion_first_sample=float(anion_first),
-            anion_last_sample=float(np.abs(y[t.n:2 * t.n] - c_last).max()),
-            voltage_range_at_end_mV=float(np.ptp(v[-1]) * 1e3),
-            moved_in_last_sample_mV=float(np.abs(v[-1] - v[-2]).max() * 1e3),
-            passed=bool(len(v) == 199 and max(off_v) <= LIMIT_MV))
-    record["passed"] = all(r["passed"] for r in record.values())
+    t = solver.Tissue(tissues / f"{k}.npz")
+    with np.load(paths / f"init_tissue_{k}.npz") as f:
+        v, c_first, c_last = f["v"].astype(float), f["c_first"], f["c_last"]
+    y = solver.begin(t, solver.anion_from_image(t, random_red(LENGTH_UM, SEED)))
+    y = solver.march(t, y, 3001)                        # the first sample follows step 3001
+    off, anion_first = [np.abs(y[:t.n] - v[0]).max() * 1e3], np.abs(y[t.n:2 * t.n] - c_first).max()
+    for s in range(1, len(v)):
+        y = solver.march(t, y, 3000)
+        off.append(np.abs(y[:t.n] - v[s]).max() * 1e3)
+    return dict(
+        cells=int(t.n), junctions=int(t.m), samples=len(v), first_sample_mV=float(off[0]),
+        worst_mV=float(max(off)), anion_first_sample=float(anion_first),
+        anion_last_sample=float(np.abs(y[t.n:2 * t.n] - c_last).max()),
+        start_uniform_voltage=bool(np.ptp(t.v_start) == 0.0),
+        voltage_range_at_end_mV=float(np.ptp(v[-1]) * 1e3),
+        moved_in_last_sample_mV=float(np.abs(v[-1] - v[-2]).max() * 1e3),
+        passed=bool(len(v) == 199 and max(off) <= LIMIT_MV))
+
+
+def compare(a):
+    from concurrent.futures import ProcessPoolExecutor
+
+    with ProcessPoolExecutor(len(TISSUES)) as pool:
+        rows = list(pool.map(compare_one, [a.tissues] * len(TISSUES), [a.paths] * len(TISSUES), TISSUES))
+    record = dict(zip(TISSUES, rows))
+    record["passed"] = all(r["passed"] for r in rows)
     if a.out:
         a.out.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(record, indent=1))

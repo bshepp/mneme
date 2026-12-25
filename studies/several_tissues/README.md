@@ -62,7 +62,7 @@ Added 2026-12-25 with the first script, before any run of the study.
 
 | Check | Outcome |
 |---|---|
-| a. Each tissue against BETSE | CHECK_A |
+| a. Each tissue against BETSE | Passed 2026-12-25: within 0.00004 mV of BETSE at each of the 199 samples, in all five tissues (`check_a.json`). The job seeded T1 twice and got the same world, which is also the one the workstation gave |
 | b. The code against September | Passed 2026-12-25: the same 33 patterns in the same order, to 10⁻⁹ mV, and the committed end state for two disturbance runs. The September tissue passes all seven criteria (`tests/test_several_tissues.py`) |
 | c. The criteria | Passed 2026-12-25 (the same tests) |
 
@@ -98,9 +98,9 @@ Check a is the only part that needs BETSE: five runs of about half an hour each,
 | Step | Needs BETSE? | Status |
 |---|---|---|
 | Design | No | This page |
-| Seeding the five worlds, and their check runs | Yes | Started 2026-12-25 as a cloud job |
+| Seeding the five worlds, and their check runs | Yes | Done 2026-12-25 as a cloud job: 250 to 253 cells |
 | The scripts and the analysis, with tests (checks b and c) | No | Done 2026-12-25, both passed |
-| Check a | No, once the runs are exported | Not started |
+| Check a | No, once the runs are exported | Done 2026-12-25, passed |
 | The runs, with check d | No | Not started |
 | RESULTS.md and the studies report | No | Not started |
 

@@ -85,6 +85,42 @@ def test_summary_counts_untestable_as_not_holding():
     assert s["pooled"]["erasure_polarised"]["counted"] == 0
 
 
+# ---- the five tissues ----
+
+@pytest.mark.parametrize("k", an.TISSUES)
+def test_tissue_files_are_whole_and_share_the_september_constants(k):
+    t, september = run.solver.Tissue(STUDY / "tissues" / f"{k}.npz"), run.solver.Tissue()
+    assert 240 <= t.n <= 260 and t.n != september.n
+    pairs = set(zip(t.i.tolist(), t.j.tolist()))
+    assert len(pairs) == t.m and all(a != b and (b, a) not in pairs for a, b in pairs)   # each junction once
+    assert np.bincount(np.r_[t.i, t.j], minlength=t.n).min() >= 1                        # no cell alone
+    assert (t.volume > 0).all() and (t.area > 0).all() and np.ptp(t.v_start) == 0
+    assert t.bitmap_map.shape == (t.n, t.grid[0] * t.grid[1])
+    assert t.bitmap_map.sum(axis=1) == pytest.approx(1.0)
+    for name in ("E_K", "K_half", "cm", "dt", "D", "length", "z", "volts", "production", "decay",
+                 "gj_lamb", "gj_a1", "gj_a2", "gj_vth", "gj_min", "c_unit"):
+        assert getattr(t, name) == getattr(september, name), name
+    assert t.E_L == pytest.approx(september.E_L, rel=1e-12)
+    assert t.G_K.mean() == pytest.approx(september.G_K.mean(), rel=0.02)
+    # The uniform state rests where September's does: the same cell model.
+    assert run.solver.rest(t, np.ones(t.n))[:t.n].mean() == pytest.approx(
+        run.solver.rest(september, np.ones(september.n))[:september.n].mean(), abs=1e-4)
+
+
+def test_the_five_tissues_differ():
+    centres = [np.load(STUDY / "tissues" / f"{k}.npz")["centres"] for k in an.TISSUES]
+    assert len({c.shape for c in centres} | {c.tobytes() for c in centres}) > len(centres)
+    assert len({c.tobytes() for c in centres}) == len(centres)
+
+
+def test_committed_check_a_passed():
+    a = json.loads((STUDY / "check_a.json").read_text(encoding="utf-8"))
+    assert a["passed"]
+    for k in an.TISSUES:
+        assert a[k]["samples"] == 199 and a[k]["worst_mV"] <= 0.01 and a[k]["start_uniform_voltage"]
+        assert a[k]["voltage_range_at_end_mV"] > 20          # a pattern formed, so the check had something to follow
+
+
 # ---- check b of the design: the code against September ----
 
 @pytest.fixture(scope="module")
