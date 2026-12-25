@@ -1,12 +1,16 @@
 """The runs of README.md, with the direct solver.
 
-usage: run.py study <out.npz> [--jobs N] [--no-port]     # all 5,478 runs, with check d
+usage: run.py study <out.npz> [--jobs N] [--no-port]     # all 5,478 runs, check d, 198 clean starts
        run.py trial <out.npz> [--jobs N]                 # timing, on seeds outside the study
        run.py december <check_a.json> [--jobs N]         # check a
 
 Needs only the committed files of studies/direct_steady_states. A run starts
-as BETSE starts a phase from a changed state: voltage reset, junction
-openings carried over unless the disturbance opens them.
+exactly as BETSE starts a phase from an edited saved state: the voltage is
+reset, the junction openings are carried over unless the disturbance opens
+them, and the first time step is BETSE's own, in which the Anion flux still
+uses the pattern's voltage differences and the K+ leak still sees the
+pattern's Anion (check b of README.md). A label ending in @clean leaves that
+first step out.
 """
 import argparse
 import importlib.util
@@ -26,7 +30,7 @@ DIRECT = HERE.parent / "direct_steady_states"
 DECEMBER = HERE.parent / "perturbation_second_tissue" / "results.json"
 sys.path[:0] = [str(HERE), str(HERE.parent), str(DIRECT)]
 import solver  # noqa: E402
-from design import depolarised, disturbed, labels, noise_label, port_checked  # noqa: E402
+from design import CLEAN, clean_runs, depolarised, disturbed, labels, noise_label, port_checked  # noqa: E402
 
 MV = 1e3
 SAME_MV = 1.0
@@ -77,15 +81,18 @@ def follow(k, label, port):
     """One run: where pattern k ends after the disturbance `label`."""
     t, known = shared()
     p = known[k]
-    _, c0, g0 = solver.split(t, p["y"])
-    c, opened = disturbed(c0, p["depol"], label)
+    v0, c0, g0 = solver.split(t, p["y"])
+    clean = label.endswith(CLEAN)
+    c, opened = disturbed(c0, p["depol"], label.removesuffix(CLEAN))
     start = solver.begin(t, c, None if opened else g0)
+    carried = {} if clean else dict(dv=v0[t.j] - v0[t.i], seen=c0)
     r = dict(k=k, label=label, v=np.full(t.n, np.nan), c=np.full(t.n, np.nan), slowest=np.nan,
              seconds=np.nan, port_gap=np.nan, failed=False,
              displaced=worst(t, solver.rest(t, c), p["y"]), displaced_30s=np.nan)
     clock = time.perf_counter()
     try:
-        y = solver.integrate(t, start, 30.0)
+        y = start if clean else solver.march(t, start, 1, **carried)
+        y = solver.integrate(t, y, 30.0)
         r["displaced_30s"] = worst(t, y, p["y"])
         state, slowest, seconds = solver.settle(t, y)
     except (RuntimeError, np.linalg.LinAlgError, FloatingPointError):
@@ -95,7 +102,7 @@ def follow(k, label, port):
         r.update(v=state[:t.n] * MV, c=state[t.n:2 * t.n], slowest=slowest.real, seconds=30.0 + seconds)
         if port:
             steps = int(round(r["seconds"] / t.dt))
-            stepped = solver.march(t, start, steps)
+            stepped = solver.march(t, start, steps, **carried)
             if worst(t, stepped, state) > SAME_MV:      # still on its way? give it as long again
                 stepped = solver.march(t, stepped, steps)
             r["port_gap"] = worst(t, stepped, state)
@@ -151,7 +158,7 @@ def report(rows, wall, jobs):
 
 def study(a):
     _, known = shared()
-    wanted = labels()
+    wanted = labels() + clean_runs()
     tasks = [(k, x) for k in range(len(known)) for x in wanted]
     port = set() if a.no_port else {(k, x) for k in range(len(known)) for x in port_checked()}
     rows, wall = run(tasks, a.jobs, port)

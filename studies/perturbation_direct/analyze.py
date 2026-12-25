@@ -15,9 +15,11 @@ from scipy.stats import beta, rankdata, spearmanr
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from design import HALVES, LADDER, NOISE_SEEDS, STRENGTHS, condition, noise_label  # noqa: E402
+from design import CLEAN, HALVES, LADDER, NOISE_SEEDS, STRENGTHS, condition, noise_label  # noqa: E402
 
 SAME_MV = 1.0
+RUN_ARRAYS = ("run_pattern", "run_label", "state", "failed", "port_gap", "displaced", "displaced_30s",
+              "slowest", "seconds", "took")
 KNOWN_NINE = ("A", "B", "new1", "new2", "new3", "new4", "new5", "new6", "new7")
 FIRST_NEW = 32
 STEPS = ("junctions", "arrangement", "outline")      # what each step down the ladder removes
@@ -30,14 +32,17 @@ DECEMBER_NOISE = [noise_label(s, r) for s, r in ((0.5, 1), (1.0, 1), (1.0, 2))]
 def outcomes(data):
     """Per run: returned, the name of another pattern, newNN, uniform, unresolved or failed."""
     names, reference = [str(x) for x in data["pattern_names"]], data["pattern_v"]
+    labels = [str(x) for x in data["labels"]]
+    order = np.argsort([labels[x].endswith(CLEAN) for x in data["run_label"]], kind="stable")
     title, strangers = {}, []
-    out = []
-    for own, state, failed in zip(data["run_pattern"], data["state"], data["failed"]):
+    out = [None] * len(order)
+    for run in order:            # the study's own runs name new patterns first
+        own, state, failed = data["run_pattern"][run], data["state"][run], data["failed"][run]
         if failed:
-            out.append("failed")
+            out[run] = "failed"
             continue
         if state < 0:
-            out.append("unresolved")
+            out[run] = "unresolved"
             continue
         if state not in title:
             v = data["states_v"][state]
@@ -54,7 +59,7 @@ def outcomes(data):
                     strangers.append(v)
                     k = len(strangers) - 1
                 title[state] = f"new{FIRST_NEW + k}"
-        out.append("returned" if title[state] == names[own] else title[state])
+        out[run] = "returned" if title[state] == names[own] else title[state]
     return out
 
 
@@ -67,11 +72,11 @@ def tally(data, out):
     """(returned, counted) per pattern and condition; runs left out are not counted."""
     labels = [str(x) for x in data["labels"]]
     n = len(data["pattern_names"])
-    conditions = sorted({condition(x) for x in labels})
+    conditions = sorted({condition(x) for x in labels if not x.endswith(CLEAN)})
     returned = {c: np.zeros(n) for c in conditions}
     counted = {c: np.zeros(n) for c in conditions}
     for k, x, o in zip(data["run_pattern"], data["run_label"], out):
-        if o not in ("failed", "unresolved"):
+        if o not in ("failed", "unresolved") and not labels[x].endswith(CLEAN):
             c = condition(labels[x])
             counted[c][k] += 1
             returned[c][k] += o == "returned"
@@ -209,11 +214,25 @@ def often_reached(names, starts, erased, noise_share, use, only_new):
     return dict(patterns=int(pick.sum()), erasure=a, noise=b)
 
 
+def clean_starts(data, out):
+    """The single runs with and without the detail of BETSE's first step: do they end alike?"""
+    labels = [str(x) for x in data["labels"]]
+    names = [str(x) for x in data["pattern_names"]]
+    end = {(k, labels[x]): o for k, x, o in zip(data["run_pattern"], data["run_label"], out)}
+    pairs = [(k, x[:-len(CLEAN)], end[k, x[:-len(CLEAN)]], o) for (k, x), o in end.items() if x.endswith(CLEAN)]
+    return dict(runs=len(pairs), different=[dict(pattern=names[k], label=x, as_betse=a, at_once=b)
+                                            for k, x, a, b in pairs if a != b])
+
+
 def analyse(data):
     names = np.array([str(x) for x in data["pattern_names"]])
     starts = data["pattern_starts"].astype(float)
     labels = [str(x) for x in data["labels"]]
-    out = outcomes(data)
+    everything = outcomes(data)
+    clean = clean_starts(data, everything)
+    study = np.array([not labels[x].endswith(CLEAN) for x in data["run_label"]])
+    data = {k: (v[study] if k in RUN_ARRAYS else v) for k, v in data.items()}
+    out = [o for o, keep in zip(everything, study) if keep]
     returned, counted = tally(data, out)
     with np.errstate(invalid="ignore"):
         share = {c: returned[c] / np.where(counted[c] > 0, counted[c], np.nan) for c in returned}
@@ -233,6 +252,7 @@ def analyse(data):
         left_out=dict(failed=out.count("failed"), unresolved=out.count("unresolved"),
                       share=left_out / len(out)),
         control_failed=[str(x) for x in names[~use]],
+        clean_starts=clean,
         integrator_check=dict(runs=len(gaps), different=missed,
                               interval=interval(missed, len(gaps)) if len(gaps) else None),
         question_1=noise(data, out, share, use),

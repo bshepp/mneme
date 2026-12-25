@@ -43,6 +43,20 @@ def port_checked():
     return [x for x in labels() if x == condition(x) or x.endswith("_r1")]
 
 
+CLEAN = "@clean"
+
+
+def single_runs():
+    """The conditions with one run a pattern."""
+    return [x for x in labels() if x == condition(x)]
+
+
+def clean_runs():
+    """Added 2026-12-25 (README.md): the single runs again, with the change taking
+    effect at once, without the detail of BETSE's first time step."""
+    return [x + CLEAN for x in single_runs()]
+
+
 def disturbed(c, depol, label):
     """(The Anion field after the disturbance, whether every junction is set fully open)."""
     c = np.array(c, dtype=float)

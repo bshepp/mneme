@@ -119,6 +119,22 @@ def test_march_and_integrator_agree(tissue):
     assert np.abs(stepped - smooth)[tissue.n:2 * tissue.n].max() < 0.01
 
 
+def test_first_step_can_carry_what_betse_carries(tissue):
+    """With `seen`, the leak of the first step uses that Anion field; later steps do not."""
+    t = tissue
+    rng = np.random.default_rng(10)
+    y = random_state(t, 10)
+    v, c, _ = solver.split(t, y)
+    old = c * np.exp(rng.normal(0, 0.5, t.n))
+    assert np.array_equal(solver.march(t, y, 5, seen=c), solver.march(t, y, 5))
+    plain, carried = solver.march(t, y, 1), solver.march(t, y, 1, seen=old)
+    shift = -t.dt / t.cm * t.G_K * (1 / (1 + old / t.K_half) - 1 / (1 + c / t.K_half)) * (v - t.E_K)
+    assert np.allclose(carried[:t.n] - plain[:t.n], shift, rtol=1e-9, atol=1e-18)
+    assert np.array_equal(carried[t.n:], plain[t.n:])
+    # Carrying on needs the voltage differences the last step left: those of the state before it.
+    assert np.array_equal(solver.march(t, carried, 4, dv=v[t.j] - v[t.i]), solver.march(t, y, 5, seen=old))
+
+
 def test_image_lookup_is_exact_for_a_linear_image(tissue):
     """Bilinear lookup and smoothing leave a linear ramp unchanged inside the grid."""
     ramp = np.tile(np.linspace(0, 255, 500), (500, 1))

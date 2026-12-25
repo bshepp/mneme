@@ -173,6 +173,7 @@ Read [docs/LYAPUNOV_OPERATING_RANGE.md](docs/LYAPUNOV_OPERATING_RANGE.md) first.
 - The BETSE runs on hand are 119 to 635 frames and are relaxations toward rest. They are outside the operating range of the Lyapunov tools.
 - At our time step of 0.01 s, BETSE's default gap-junction coupling is numerically unstable. The convergence study used a coupling 50 times weaker. In the 2018 patterns configuration a gap junction surface area of 1e-7 stops with an `IndexError` during the init (BETSE 1.5.0).
 - BETSE's scheduled interventions ("change K mem" and the like) have no effect under the fast solver, which fixes the leak conductance when a phase starts. The perturbation study edits the saved state instead.
+- Editing the Anion in a saved BETSE state leaves BETSE's copy at the membranes (`cc_at_mem`) unchanged for the first time step, so the K⁺ leak sees the old Anion for 0.01 s. At 30 s that is worth 0.04 to 0.14 mV. `solver.march(..., seen=...)` in `studies/direct_steady_states` reproduces it.
 - Import order warning: import juliacall before torch to avoid a potential segfault. On Windows, PySR prints "access violation" traces during tests that still pass.
 - `mypy` runs in CI but cannot fail it.
 - `studies/convergence/analyze.py` puts BETSE's first exported frame at t = 0; the GRN scripts and `pack_runs.py` put it at t = dt, which is where BETSE samples it. Only the quoted end times differ (by one interval); rates, time constants and drift estimates do not.

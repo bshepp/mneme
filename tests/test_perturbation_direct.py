@@ -42,6 +42,7 @@ def test_run_list():
     labels = design.labels()
     assert len(labels) == len(set(labels)) == 166
     assert len(design.port_checked()) == 14
+    assert len(design.single_runs()) == 6 and design.clean_runs()[0] == "ctrl@clean"
     assert Counter(map(design.condition, labels)) == {
         "ctrl": 1, "erase_depol_f50": 1, "noise_s0p5": 10, "noise_s1p0": 10, "noise_s1p5": 10,
         "noise_s2p0": 10, **{f"erase_{h}{x}": n for h in ("depol", "pol")
@@ -137,7 +138,7 @@ def made_up(rule, n=12):
     pattern_v = rng.normal(-48, 8, (n, 246))
     extra = {"new": rng.normal(-48, 8, 246), "uniform": np.full(246, -37.2)}
     states = np.vstack([pattern_v, extra["new"], extra["uniform"]])
-    labels = design.labels()
+    labels = design.labels() + design.clean_runs()
     rows = [(k, x, rule(k, label)) for k in range(n) for x, label in enumerate(labels)]
     state = [k if o == "own" else n if o == "new" else n + 1 if o == "uniform" else -1 if isinstance(o, str) else o
              for k, _, o in rows]
@@ -164,8 +165,18 @@ def rule(k, label):
     return "own" if "shuffle" not in label or seed <= 15 else (k + 2) % 12
 
 
+def rule_with_clean(k, label):
+    """The clean starts end as the study's own runs do, but for one."""
+    if not label.endswith("@clean"):
+        return rule(k, label)
+    base = label.removesuffix("@clean")
+    return (k + 3) % 12 if (k, base) == (2, "erase_depol") else rule(k, base)
+
+
 def test_counting_rules():
-    r = an.analyse(made_up(rule))
+    r = an.analyse(made_up(rule_with_clean))
+    assert r["clean_starts"] == dict(runs=72, different=[
+        dict(pattern="new1", label="erase_depol", as_betse="returned", at_once="new4")])
     assert r["runs"] == 12 * 166 and r["control_failed"] == ["new10"]
     assert r["left_out"]["failed"] == 1 and r["left_out"]["unresolved"] == 1
     assert r["outcomes"]["uniform"] == 12 and r["outcomes"]["new pattern"] == 12
@@ -237,3 +248,9 @@ def test_two_december_outcomes_from_committed_files():
 def test_committed_checks_passed():
     a = json.loads((STUDY / "check_a.json").read_text(encoding="utf-8"))
     assert a["runs"] == 53 and a["same"] >= 52 and a["passed"]
+    b = json.loads((STUDY / "check_b.json").read_text(encoding="utf-8"))
+    assert b["passed"]
+    for label in ("erase_pol", "noise_s2p0_r1", "erase_depol_scatter_r1"):
+        assert b[label]["samples"] == 199 and b[label]["worst_mV"] <= 0.01
+        assert b[label]["change_at_once"]["first_sample_mV"] > 0.01     # why the first form failed
+        assert b[label]["change_at_once"]["last_sample_mV"] < 0.01      # and still the same end

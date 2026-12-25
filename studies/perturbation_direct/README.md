@@ -1,6 +1,6 @@
 # What survives erasure: disturbing all 33 patterns
 
-**Status:** the design was committed on 2026-12-25 before any code (commit `90ba5ad`). The scripts are written and checks a and c have passed ([below](#outcome-of-the-checks)). Additions since are dated.
+**Status:** the design was committed on 2026-12-25 before any code (commit `90ba5ad`). The scripts are written and checks a, b and c have passed, b after one fix ([below](#outcome-of-the-checks)). Additions since are dated.
 
 [studies/direct_steady_states](../direct_steady_states/RESULTS.md) found 33 stable voltage patterns in the September tissue. Only nine of them have been disturbed, in BETSE ([studies/perturbation_second_tissue](../perturbation_second_tissue/RESULTS.md)). Those runs left three things open:
 
@@ -27,8 +27,8 @@ This study tests all three with the direct solver, which follows a run in second
 | Tissue, parameters | The September world, 246 cells, the 2018 patterns configuration, as in `studies/direct_steady_states` |
 | Method | The solver of that study, unchanged, in the form of the equations themselves |
 | Patterns | All 33, as the solver's steady states, from the committed `starts.npz` |
-| Start of a run | As BETSE starts a phase from a changed state: the Anion is changed, the junction openings are those of the pattern, and the voltage is reset |
-| Runs | 33 patterns × 166 = 5,478 |
+| Start of a run | As BETSE starts a phase from a changed state: the Anion is changed, the junction openings are those of the pattern, and the voltage is reset. *Added 2026-12-25 after check b:* the first time step is BETSE's own, with the detail described [below](#outcome-of-the-checks) |
+| Runs | 33 patterns × 166 = 5,478. *Added 2026-12-25, before any run:* 198 more, which enter no count ([below](#outcome-of-the-checks)) |
 | Replicate | None is needed: the solver is deterministic. The random conditions use numbered seeds, the same for every pattern |
 
 A cell is depolarised when its voltage is above the midpoint between the pattern's lowest and highest cell, as in the earlier studies. The other cells are polarised.
@@ -79,7 +79,7 @@ Fixed before any run.
    | uniform | Every cell within the threshold of every other |
 
 5. **Control first.** If a pattern's `ctrl` run does not return, its other runs are reported but not interpreted.
-6. **All 5,478 are reported.** No run, seed or strength is added after seeing the results.
+6. **All 5,478 are reported.** No run, seed or strength is added after seeing the results. The 198 runs added on 2026-12-25 were added before any result.
 
 For a pattern, the **return share** of a random condition is the share of its seeds that returned. For a condition with one run it is 1 or 0.
 
@@ -123,8 +123,16 @@ If check a or b fails, the study stops until the reason is found, and the fix an
 | Check | Outcome |
 |---|---|
 | a. December's outcomes | Passed 2026-12-25: the same outcome in 53 of 53 (`check_a.json`) |
-| b. New kinds of state, in BETSE | CHECK_B |
+| b. New kinds of state, in BETSE | **Failed at first, 2026-12-25:** the solver was 0.04 to 0.14 mV from BETSE at the first sample and up to 6.5 mV later. **Passed after one fix, the same day:** within 0.00007 mV at every sample of all three runs (`check_b.json`) |
 | c. The disturbances | Passed 2026-12-25 (`tests/test_perturbation_direct.py`) |
+
+**Why check b failed, and the fix.** BETSE keeps a second copy of the Anion, at the membranes, and the K⁺ leak reads that copy. Editing a saved state changes the Anion in the cells. The copy catches up only once the first time step is under way, so for 0.01 s the leak still sees the Anion as it was. An unchanged state shows no trace of this, which is why BETSE's control runs were matched exactly before. The solver now takes BETSE's first step exactly (`solver.march`, argument `seen`). With that it also follows five of December's BETSE runs from their edited states to within 0.0001 mV, and check a was repeated with the new start: again 53 of 53.
+
+- **December's BETSE runs carried this detail too.** It comes from how we edit a saved state, not from the tissue.
+- **It is small, and it can still matter for a while.** It shifts the Anion by about 0.003 mmol/L. In two of the three check runs that grew to a 6 mV difference in mid-run, and both still ended in the same state as without it.
+- **Added to the study for that reason, before any run:** each of the six single runs of every pattern is also made with the change taking effect at once, 198 runs in all. They show how often so small a difference decides where a tissue ends. They are reported apart and enter no count.
+
+Check d compares the integrator with BETSE's own steps started in the same exact way.
 
 ### Details fixed with the scripts
 
@@ -149,7 +157,7 @@ Settled on 2026-12-25 while writing `run.py` and `analyze.py`, before check b an
 | Design | No | This page |
 | The disturbances, the run script and the analysis, with tests | No | Done 2026-12-25 |
 | Checks a and c | No | Done 2026-12-25, both passed |
-| Check b | Yes, three runs | Not started |
+| Check b | Yes, three runs | Done 2026-12-25: failed, fixed and passed |
 | Timing trial on seeds outside the study | No | Done 2026-12-25, below |
 | The 5,478 runs, with check d | No | Not started |
 | RESULTS.md and the studies report | No | Not started |

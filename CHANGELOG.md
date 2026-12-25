@@ -27,8 +27,11 @@ All notable changes to this project will be documented in this file.
     starts it finds 33 stable patterns, and an estimated chance of 0.25 %
     that another start would find one more. The erasure result of the
     second-tissue perturbation study now holds on its harsher reading too.
-  - `studies/perturbation_direct`: design for disturbing and erasing all 33
-    patterns with the direct solver (2026-12-25). No code yet.
+  - `studies/perturbation_direct`: design, scripts and checks for disturbing
+    and erasing all 33 patterns with the direct solver (2026-12-25). Its
+    check against three new BETSE runs failed at first and led to one fix:
+    the solver now copies the first time step BETSE takes from an edited
+    saved state, in which the K+ leak still sees the Anion as it was.
   - `docs/RELATED_WORK.md`: reading notes on work that bears on the studies,
     and what each suggests doing next.
   - ### Fixed (2026-12-23)

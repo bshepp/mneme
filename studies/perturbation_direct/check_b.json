@@ -1,0 +1,60 @@
+{
+ "erase_pol": {
+  "samples": 199,
+  "first_sample_mV": 6.938893903907228e-15,
+  "worst_mV": 4.5334238814309646e-05,
+  "last_sample_mV": 1.8596235662471372e-11,
+  "worst_anion": 6.314204297197534e-06,
+  "passed": true,
+  "change_at_once": {
+   "first_sample_mV": 0.041792175531449316,
+   "worst_mV": 6.351666404162848,
+   "last_sample_mV": 2.485619904346592e-07,
+   "worst_anion": 0.608380486622007
+  },
+  "anion_at_start": [
+   0.5430084649559933,
+   4.997759741177971
+  ],
+  "moved_over_run_mV": 33.541595191181514
+ },
+ "noise_s2p0_r1": {
+  "samples": 199,
+  "first_sample_mV": 2.0816681711721685e-14,
+  "worst_mV": 2.711627149903917e-05,
+  "last_sample_mV": 7.45931094670027e-12,
+  "worst_anion": 2.6914367019514884e-06,
+  "passed": true,
+  "change_at_once": {
+   "first_sample_mV": 0.13644236838331048,
+   "worst_mV": 0.1803387857199079,
+   "last_sample_mV": 1.2717951691776364e-09,
+   "worst_anion": 0.03849415247500865
+  },
+  "anion_at_start": [
+   0.0008144429745195272,
+   300.94247207225646
+  ],
+  "moved_over_run_mV": 38.962911872164185
+ },
+ "erase_depol_scatter_r1": {
+  "samples": 199,
+  "first_sample_mV": 1.3877787807814457e-14,
+  "worst_mV": 6.941513275987576e-05,
+  "last_sample_mV": 1.5901451683175694e-07,
+  "worst_anion": 8.608161891299204e-06,
+  "passed": true,
+  "change_at_once": {
+   "first_sample_mV": 0.04802122906853723,
+   "worst_mV": 6.539527296012496,
+   "last_sample_mV": 0.006380305276894316,
+   "worst_anion": 0.44953857465362357
+  },
+  "anion_at_start": [
+   0.0867991652976196,
+   0.5565986676874628
+  ],
+  "moved_over_run_mV": 21.6347127906978
+ },
+ "passed": true
+}
