@@ -1,0 +1,185 @@
+{
+ "T1_L25_r1185": {
+  "tissue": "T1",
+  "length": 25,
+  "seed": 1185,
+  "samples_in_betse": 999,
+  "samples_compared": 333,
+  "seconds": 29910.00997000332,
+  "tissue_arrays_that_differ": [],
+  "port_first_sample_mV": 1.8560829123659417e-06,
+  "port_worst_mV": 3.7237764677344742e-06,
+  "port_follows_betse": true,
+  "betse": {
+   "swing_mV": 0.0,
+   "swing_before_mV": 3.725290298461914e-06,
+   "swing_ratio": 0.0,
+   "cells_over_1mV": 0,
+   "cell": 0,
+   "period_s": null,
+   "oscillates": false
+  },
+  "solver_continuous": {
+   "swing_mV": 19.39283607349121,
+   "swing_before_mV": 19.405955821806103,
+   "swing_ratio": 0.999323931867342,
+   "cells_over_1mV": 235,
+   "cell": 64,
+   "period_s": 2358.878338818613,
+   "oscillates": true
+  }
+ },
+ "T1_L100_r2606": {
+  "tissue": "T1",
+  "length": 100,
+  "seed": 2606,
+  "samples_in_betse": 999,
+  "samples_compared": 333,
+  "seconds": 29910.00997000332,
+  "tissue_arrays_that_differ": [],
+  "port_first_sample_mV": 1.846458985710342e-06,
+  "port_worst_mV": 3.7120629903242275e-06,
+  "port_follows_betse": true,
+  "betse": {
+   "swing_mV": 0.0,
+   "swing_before_mV": 0.0,
+   "swing_ratio": NaN,
+   "cells_over_1mV": 0,
+   "cell": 0,
+   "period_s": null,
+   "oscillates": false
+  },
+  "solver_continuous": {
+   "swing_mV": 19.377436402540113,
+   "swing_before_mV": 19.347096509969774,
+   "swing_ratio": 1.0015681884129075,
+   "cells_over_1mV": 234,
+   "cell": 64,
+   "period_s": 2352.207291395388,
+   "oscillates": true
+  }
+ },
+ "T3_L25_r1049": {
+  "tissue": "T3",
+  "length": 25,
+  "seed": 1049,
+  "samples_in_betse": 999,
+  "samples_compared": 333,
+  "seconds": 29910.00997000332,
+  "tissue_arrays_that_differ": [],
+  "port_first_sample_mV": 1.84798564645261e-06,
+  "port_worst_mV": 3.725054681380513e-06,
+  "port_follows_betse": true,
+  "betse": {
+   "swing_mV": 13.037864118814468,
+   "swing_before_mV": 13.024494051933289,
+   "swing_ratio": 1.001026532533845,
+   "cells_over_1mV": 140,
+   "cell": 182,
+   "period_s": 2197.2003794499037,
+   "oscillates": true
+  },
+  "solver_continuous": {
+   "swing_mV": 12.221972765310866,
+   "swing_before_mV": 12.242663759582626,
+   "swing_ratio": 0.9983099270977229,
+   "cells_over_1mV": 136,
+   "cell": 182,
+   "period_s": 2162.00562514721,
+   "oscillates": true
+  }
+ },
+ "T3_L100_r2008": {
+  "tissue": "T3",
+  "length": 100,
+  "seed": 2008,
+  "samples_in_betse": 999,
+  "samples_compared": 333,
+  "seconds": 29910.00997000332,
+  "tissue_arrays_that_differ": [],
+  "port_first_sample_mV": 1.8582309649350925e-06,
+  "port_worst_mV": 3.7239252931309252e-06,
+  "port_follows_betse": true,
+  "betse": {
+   "swing_mV": 12.857828289270401,
+   "swing_before_mV": 12.862149626016617,
+   "swing_ratio": 0.9996640268639485,
+   "cells_over_1mV": 171,
+   "cell": 194,
+   "period_s": 1188.5120811401728,
+   "oscillates": true
+  },
+  "solver_continuous": {
+   "swing_mV": 12.789470995853378,
+   "swing_before_mV": 12.788983528003648,
+   "swing_ratio": 1.0000381162309468,
+   "cells_over_1mV": 171,
+   "cell": 194,
+   "period_s": 1184.8914569471062,
+   "oscillates": true
+  }
+ },
+ "T5_L25_r1442": {
+  "tissue": "T5",
+  "length": 25,
+  "seed": 1442,
+  "samples_in_betse": 999,
+  "samples_compared": 333,
+  "seconds": 29910.00997000332,
+  "tissue_arrays_that_differ": [],
+  "port_first_sample_mV": 1.8516590066797178e-06,
+  "port_worst_mV": 3.7248433504277756e-06,
+  "port_follows_betse": true,
+  "betse": {
+   "swing_mV": 16.62888377904892,
+   "swing_before_mV": 16.61759242415428,
+   "swing_ratio": 1.000679481997538,
+   "cells_over_1mV": 203,
+   "cell": 56,
+   "period_s": 2428.1321698467095,
+   "oscillates": true
+  },
+  "solver_continuous": {
+   "swing_mV": 16.4058943367149,
+   "swing_before_mV": 16.405994427797154,
+   "swing_ratio": 0.9999938991151867,
+   "cells_over_1mV": 203,
+   "cell": 56,
+   "period_s": 2385.4203301384937,
+   "oscillates": true
+  }
+ },
+ "T5_L100_r2325": {
+  "tissue": "T5",
+  "length": 100,
+  "seed": 2325,
+  "samples_in_betse": 999,
+  "samples_compared": 333,
+  "seconds": 29910.00997000332,
+  "tissue_arrays_that_differ": [],
+  "port_first_sample_mV": 1.8478940044808212e-06,
+  "port_worst_mV": 3.7233228167288246e-06,
+  "port_follows_betse": true,
+  "betse": {
+   "swing_mV": 16.63554087281227,
+   "swing_before_mV": 16.63408800959587,
+   "swing_ratio": 1.0000873425231105,
+   "cells_over_1mV": 203,
+   "cell": 56,
+   "period_s": 2427.8926537688403,
+   "oscillates": true
+  },
+  "solver_continuous": {
+   "swing_mV": 16.406165414378997,
+   "swing_before_mV": 16.40605554265509,
+   "swing_ratio": 1.000006697022549,
+   "cells_over_1mV": 203,
+   "cell": 56,
+   "period_s": 2385.8456396263814,
+   "oscillates": true
+  }
+ },
+ "port_follows_betse_in_all": true,
+ "betse_oscillates_in": 4,
+ "runs": 6
+}
