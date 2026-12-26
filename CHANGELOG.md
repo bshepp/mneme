@@ -49,12 +49,13 @@ All notable changes to this project will be documented in this file.
     of the five tissues some random starts end in a sustained oscillation,
     up to 203 of 2,000. BETSE was run on six such starts and oscillates on
     four of them.
-  - `studies/direct_steady_states/solver.py`: `Tissue(path, lead=dt)` gives
-    the equations in the form BETSE steps them, in which the Anion flux is
-    computed after the step's production and decay; `follow()` returns a
-    run's end state with each cell's lowest and highest voltage; and
-    `integrate()` keeps no steps unless sample times are asked for. The
-    committed results of the two direct-solver studies are unchanged.
+  - `studies/direct_steady_states/solver.py`: `follow()` returns a run's
+    end state with each cell's lowest and highest voltage and keeps no
+    steps; `integrate()` keeps none unless sample times are asked for; and
+    `march(..., carry=True)` lets a march be taken in parts. A path that
+    never settles takes millions of steps, and keeping them ran a job out
+    of memory. The committed results of the two direct-solver studies are
+    unchanged.
   - `docs/RELATED_WORK.md`: reading notes on work that bears on the studies,
     and what each suggests doing next.
   - ### Fixed (2026-12-23)
