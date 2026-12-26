@@ -285,6 +285,7 @@ def alike(a, b, where="results"):
         for k, (x, y) in enumerate(zip(a, b)):
             alike(x, y, f"{where}[{k}]")
     elif isinstance(a, float) or isinstance(b, float):
+        assert all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in (a, b)), where
         assert a == pytest.approx(b, rel=1e-9, abs=1e-12), where
     else:
         assert a == b, where
