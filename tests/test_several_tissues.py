@@ -191,10 +191,33 @@ def test_committed_results_give_the_verdicts_of_the_results_page(results):
     assert results["september"]["criteria"] == {r: True for r in an.RESULTS}
 
 
+def alike(a, b, where="results"):
+    """Equal in structure, text and whole numbers; other numbers to nine digits, since machines round differently."""
+    if isinstance(a, dict):
+        assert isinstance(b, dict) and a.keys() == b.keys(), where
+        for k in a:
+            alike(a[k], b[k], f"{where}[{k!r}]")
+    elif isinstance(a, list):
+        assert isinstance(b, list) and len(a) == len(b), where
+        for k, (x, y) in enumerate(zip(a, b)):
+            alike(x, y, f"{where}[{k}]")
+    elif isinstance(a, float) or isinstance(b, float):
+        assert a == pytest.approx(b, rel=1e-9, abs=1e-12), where
+    else:
+        assert a == b, where
+
+
+def test_alike_tells_a_real_difference_from_rounding():
+    alike({"a": [1, 0.1 + 0.2, "x", None, True]}, {"a": [1, 0.3, "x", None, True]})
+    for other in ({"a": [1, 0.3001]}, {"a": [2, 0.3]}, {"b": [1, 0.3]}, {"a": [1, 0.3, 0]}, {"a": [1, None]}):
+        with pytest.raises(AssertionError):
+            alike({"a": [1, 0.3]}, other)
+
+
 def test_committed_results_are_those_of_a_committed_run_file(results):
     # T2 is the tissue with the most patterns; its file gives the committed numbers again.
     again = json.loads(json.dumps(an.tissue(an.load(STUDY / "runs" / "T2.npz"))))
-    assert again == results["tissues"]["T2"]
+    alike(again, results["tissues"]["T2"])
 
 
 def test_counting_unsettled_runs_as_not_returned_changes_no_criterion(results):
