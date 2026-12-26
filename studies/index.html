@@ -1975,7 +1975,7 @@
   <span class="md-ellipsis">
     
   
-    Topology
+    Direct Sweep
   
 
     
@@ -1988,6 +1988,121 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_14_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Direct Sweep
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sweep_direct/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sweep_direct/RESULTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_15" id="__nav_4_15_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_15">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3440,7 +3555,7 @@
 
 <h1 id="simulation-studies">Simulation Studies<a class="headerlink" href="#simulation-studies" title="Permanent link">&para;</a></h1>
 <p>The results currently asserted by this project are the simulation studies below. Each is one tissue shape and one parameter set, run in BETSE 1.5.0, or with a solver checked against it, under the <a href="../MULTISTABILITY_PROTOCOL/">multistability protocol</a>, with the criterion for "settled" and the same-state threshold fixed before the runs were analysed. Each study has a design page (what was run and why, with the baseline every claim must beat) and a results page (the numbers, and what they do and do not show). The configs, analysis scripts and result files are in the repository under <a href="https://github.com/bshepp/mneme/tree/main/studies"><code>studies/</code></a>.</p>
-<p>The eleven are written up as one account, with figures, in the <a href="../STUDIES_REPORT/">BETSE Studies Report</a>.</p>
+<p>The twelve are written up as one account, with figures, in the <a href="../STUDIES_REPORT/">BETSE Studies Report</a>.</p>
 <table>
 <thead>
 <tr>
@@ -3508,8 +3623,14 @@
 <tr>
 <td>Sweep (2026-11)</td>
 <td>Does the pattern count change with gap-junction coupling?</td>
-<td>Yes, with the Anion's diffusion constant: none at a tenth of the paper's value, two at 2e-14, at least eight at the paper's value, one at three times it. Tenfold weaker ionic coupling kept two.</td>
+<td>Yes, with the Anion's diffusion constant: none at a tenth of the paper's value, two at 2e-14, at least eight at the paper's value, one at three times it. Tenfold weaker ionic coupling kept two. Each value had two starts, and the single pattern at three times did not hold with more.</td>
 <td><a href="sweep/">Design</a> · <a href="sweep/RESULTS/">Results</a></td>
+</tr>
+<tr>
+<td>Direct sweep (2026-12)</td>
+<td>How does the pattern count depend on the two couplings, with 500 starts per value on six tissues?</td>
+<td>The Anion's coupling has a threshold and no window: no pattern at 0.2 times the paper's value and below, the first few near 0.35 times, just below the point where the uniform state loses stability, and 24 to 71 from 0.4 to 4 times. The ionic coupling decides more: every start ends uniform at three and ten times the studies' value, and nearly every start has a pattern of its own at a tenth. Of 54,000 starts, 1,565 end in an oscillation.</td>
+<td><a href="sweep_direct/">Design</a> · <a href="sweep_direct/RESULTS/">Results</a></td>
 </tr>
 <tr>
 <td>Topology (2026-11)</td>

@@ -1,0 +1,1122 @@
+[
+ {
+  "tissue": "september",
+  "kind": "D",
+  "factor": 1.5,
+  "length": 25,
+  "seed": 1155,
+  "swing_mV": 16.081990154366483
+ },
+ {
+  "tissue": "september",
+  "kind": "D",
+  "factor": 1.5,
+  "length": 25,
+  "seed": 1165,
+  "swing_mV": 16.08212324073284
+ },
+ {
+  "tissue": "september",
+  "kind": "D",
+  "factor": 1.5,
+  "length": 100,
+  "seed": 2227,
+  "swing_mV": 16.082018967693102
+ },
+ {
+  "tissue": "september",
+  "kind": "D",
+  "factor": 1.5,
+  "length": 100,
+  "seed": 2250,
+  "swing_mV": 16.082028687227087
+ },
+ {
+  "tissue": "september",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1012,
+  "swing_mV": 12.807241640707769
+ },
+ {
+  "tissue": "september",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1020,
+  "swing_mV": 31.2121983382559
+ },
+ {
+  "tissue": "september",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1021,
+  "swing_mV": 12.80725146199678
+ },
+ {
+  "tissue": "september",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1027,
+  "swing_mV": 7.0376611631027615
+ },
+ {
+  "tissue": "september",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1028,
+  "swing_mV": 12.807166298226507
+ },
+ {
+  "tissue": "september",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1031,
+  "swing_mV": 20.40107027540592
+ },
+ {
+  "tissue": "september",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1048,
+  "swing_mV": 20.401116222077796
+ },
+ {
+  "tissue": "september",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1064,
+  "swing_mV": 12.631447053366156
+ },
+ {
+  "tissue": "september",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1093,
+  "swing_mV": 12.631383158037982
+ },
+ {
+  "tissue": "september",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1131,
+  "swing_mV": 12.631414768420196
+ },
+ {
+  "tissue": "september",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1006,
+  "swing_mV": 30.06415611361825
+ },
+ {
+  "tissue": "september",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1007,
+  "swing_mV": 19.58009634562694
+ },
+ {
+  "tissue": "september",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1010,
+  "swing_mV": 9.107729748334563
+ },
+ {
+  "tissue": "september",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1019,
+  "swing_mV": 7.91068957689181
+ },
+ {
+  "tissue": "september",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1021,
+  "swing_mV": 25.990424914497343
+ },
+ {
+  "tissue": "T1",
+  "kind": "D",
+  "factor": 1.0,
+  "length": 25,
+  "seed": 1185,
+  "swing_mV": 19.395449072901936
+ },
+ {
+  "tissue": "T1",
+  "kind": "D",
+  "factor": 2.0,
+  "length": 25,
+  "seed": 1144,
+  "swing_mV": 6.354511868310077
+ },
+ {
+  "tissue": "T1",
+  "kind": "D",
+  "factor": 2.0,
+  "length": 25,
+  "seed": 1184,
+  "swing_mV": 6.354429295493458
+ },
+ {
+  "tissue": "T1",
+  "kind": "D",
+  "factor": 2.0,
+  "length": 100,
+  "seed": 2065,
+  "swing_mV": 6.354233821522941
+ },
+ {
+  "tissue": "T1",
+  "kind": "D",
+  "factor": 2.0,
+  "length": 100,
+  "seed": 2125,
+  "swing_mV": 6.354709121824585
+ },
+ {
+  "tissue": "T1",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1001,
+  "swing_mV": 7.918046093565591
+ },
+ {
+  "tissue": "T1",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1005,
+  "swing_mV": 25.700543105538397
+ },
+ {
+  "tissue": "T1",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1009,
+  "swing_mV": 25.700636554838187
+ },
+ {
+  "tissue": "T1",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1052,
+  "swing_mV": 7.756544032498924
+ },
+ {
+  "tissue": "T1",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1053,
+  "swing_mV": 25.700562004174294
+ },
+ {
+  "tissue": "T1",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1005,
+  "swing_mV": 24.932084075213155
+ },
+ {
+  "tissue": "T1",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1012,
+  "swing_mV": 19.151751663664555
+ },
+ {
+  "tissue": "T1",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1023,
+  "swing_mV": 22.294228866674537
+ },
+ {
+  "tissue": "T1",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1101,
+  "swing_mV": 19.151681699915567
+ },
+ {
+  "tissue": "T1",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1117,
+  "swing_mV": 19.151871684534548
+ },
+ {
+  "tissue": "T1",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1002,
+  "swing_mV": 11.465489884895527
+ },
+ {
+  "tissue": "T1",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1004,
+  "swing_mV": 10.172398938264049
+ },
+ {
+  "tissue": "T1",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1005,
+  "swing_mV": 16.365074337141294
+ },
+ {
+  "tissue": "T1",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1007,
+  "swing_mV": 19.256068942325232
+ },
+ {
+  "tissue": "T1",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1011,
+  "swing_mV": 3.2148348695082083
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 0.5,
+  "length": 25,
+  "seed": 1014,
+  "swing_mV": 14.083450020101292
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 0.5,
+  "length": 25,
+  "seed": 1099,
+  "swing_mV": 14.083621409732642
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 0.8,
+  "length": 25,
+  "seed": 1138,
+  "swing_mV": 8.845756343526432
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 0.8,
+  "length": 100,
+  "seed": 2015,
+  "swing_mV": 8.844831779414433
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 0.8,
+  "length": 100,
+  "seed": 2097,
+  "swing_mV": 8.84525017784675
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 0.8,
+  "length": 100,
+  "seed": 2101,
+  "swing_mV": 8.843190657155873
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 0.8,
+  "length": 100,
+  "seed": 2184,
+  "swing_mV": 8.844897508551712
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 1.5,
+  "length": 25,
+  "seed": 1147,
+  "swing_mV": 6.216564445488667
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 1.5,
+  "length": 25,
+  "seed": 1233,
+  "swing_mV": 6.2164186651120845
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 1.5,
+  "length": 25,
+  "seed": 1250,
+  "swing_mV": 6.216478555309532
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 1.5,
+  "length": 100,
+  "seed": 2105,
+  "swing_mV": 6.2164725288032585
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 1.5,
+  "length": 100,
+  "seed": 2141,
+  "swing_mV": 6.216508270052302
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 2.0,
+  "length": 25,
+  "seed": 1038,
+  "swing_mV": 15.890864041993142
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 2.0,
+  "length": 25,
+  "seed": 1085,
+  "swing_mV": 15.89083040657717
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 2.0,
+  "length": 25,
+  "seed": 1089,
+  "swing_mV": 15.890833941502015
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 2.0,
+  "length": 25,
+  "seed": 1104,
+  "swing_mV": 15.89076403803575
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 2.0,
+  "length": 25,
+  "seed": 1116,
+  "swing_mV": 15.890927534959118
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1003,
+  "swing_mV": 12.690334885300324
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1022,
+  "swing_mV": 19.820950521620805
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1028,
+  "swing_mV": 34.525955013107534
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1040,
+  "swing_mV": 19.97302394082754
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1065,
+  "swing_mV": 10.058014369077668
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1012,
+  "swing_mV": 20.094079920251694
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1028,
+  "swing_mV": 20.094125179016363
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1029,
+  "swing_mV": 20.09408854703644
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1045,
+  "swing_mV": 20.09405357925099
+ },
+ {
+  "tissue": "T2",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1049,
+  "swing_mV": 16.928710425053957
+ },
+ {
+  "tissue": "T2",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1008,
+  "swing_mV": 5.79465637425311
+ },
+ {
+  "tissue": "T2",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1010,
+  "swing_mV": 1.800811956135337
+ },
+ {
+  "tissue": "T2",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1014,
+  "swing_mV": 31.10759841747935
+ },
+ {
+  "tissue": "T2",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1019,
+  "swing_mV": 36.44625394557973
+ },
+ {
+  "tissue": "T2",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1025,
+  "swing_mV": 19.97041513482533
+ },
+ {
+  "tissue": "T3",
+  "kind": "D",
+  "factor": 1.0,
+  "length": 25,
+  "seed": 1049,
+  "swing_mV": 12.284351103840073
+ },
+ {
+  "tissue": "T3",
+  "kind": "D",
+  "factor": 1.0,
+  "length": 25,
+  "seed": 1068,
+  "swing_mV": 12.791128676397326
+ },
+ {
+  "tissue": "T3",
+  "kind": "D",
+  "factor": 1.0,
+  "length": 25,
+  "seed": 1091,
+  "swing_mV": 12.284439080915366
+ },
+ {
+  "tissue": "T3",
+  "kind": "D",
+  "factor": 1.0,
+  "length": 25,
+  "seed": 1135,
+  "swing_mV": 12.79107746766911
+ },
+ {
+  "tissue": "T3",
+  "kind": "D",
+  "factor": 1.0,
+  "length": 25,
+  "seed": 1185,
+  "swing_mV": 12.790991686162885
+ },
+ {
+  "tissue": "T3",
+  "kind": "D",
+  "factor": 1.5,
+  "length": 25,
+  "seed": 1203,
+  "swing_mV": 3.96742574860353
+ },
+ {
+  "tissue": "T3",
+  "kind": "D",
+  "factor": 1.5,
+  "length": 100,
+  "seed": 2157,
+  "swing_mV": 10.220606129573248
+ },
+ {
+  "tissue": "T3",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1220,
+  "swing_mV": 13.048434002957652
+ },
+ {
+  "tissue": "T3",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 100,
+  "seed": 2011,
+  "swing_mV": 1.828578523478376
+ },
+ {
+  "tissue": "T3",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 100,
+  "seed": 2022,
+  "swing_mV": 13.048613215835475
+ },
+ {
+  "tissue": "T3",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 100,
+  "seed": 2034,
+  "swing_mV": 13.048485543269102
+ },
+ {
+  "tissue": "T3",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 100,
+  "seed": 2039,
+  "swing_mV": 17.97736946541515
+ },
+ {
+  "tissue": "T3",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1021,
+  "swing_mV": 21.53774048057585
+ },
+ {
+  "tissue": "T3",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1041,
+  "swing_mV": 21.53772478503839
+ },
+ {
+  "tissue": "T3",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1042,
+  "swing_mV": 13.268461887551812
+ },
+ {
+  "tissue": "T3",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1061,
+  "swing_mV": 21.537699260301952
+ },
+ {
+  "tissue": "T3",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1065,
+  "swing_mV": 21.537734666633895
+ },
+ {
+  "tissue": "T3",
+  "kind": "G",
+  "factor": 0.1,
+  "length": 25,
+  "seed": 1022,
+  "swing_mV": 3.349514140040609
+ },
+ {
+  "tissue": "T3",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1004,
+  "swing_mV": 7.456054229232491
+ },
+ {
+  "tissue": "T3",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1006,
+  "swing_mV": 10.723317986746292
+ },
+ {
+  "tissue": "T3",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1010,
+  "swing_mV": 4.3526421148988925
+ },
+ {
+  "tissue": "T3",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1018,
+  "swing_mV": 35.02756587278685
+ },
+ {
+  "tissue": "T3",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1021,
+  "swing_mV": 10.492269940188821
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 0.5,
+  "length": 25,
+  "seed": 1003,
+  "swing_mV": 19.924267442471283
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 0.5,
+  "length": 25,
+  "seed": 1047,
+  "swing_mV": 19.92112990843161
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 0.5,
+  "length": 25,
+  "seed": 1074,
+  "swing_mV": 19.920065147354066
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 0.5,
+  "length": 25,
+  "seed": 1109,
+  "swing_mV": 19.924202863510764
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 0.5,
+  "length": 25,
+  "seed": 1130,
+  "swing_mV": 19.924303855597994
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 1.0,
+  "length": 25,
+  "seed": 1025,
+  "swing_mV": 21.066735008243082
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 1.0,
+  "length": 25,
+  "seed": 1063,
+  "swing_mV": 21.06674311968581
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 1.0,
+  "length": 25,
+  "seed": 1066,
+  "swing_mV": 9.060505508658723
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 1.0,
+  "length": 25,
+  "seed": 1068,
+  "swing_mV": 21.06675852876378
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 1.0,
+  "length": 25,
+  "seed": 1080,
+  "swing_mV": 21.066620975019926
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 2.0,
+  "length": 25,
+  "seed": 1009,
+  "swing_mV": 12.244877808020089
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 2.0,
+  "length": 25,
+  "seed": 1012,
+  "swing_mV": 12.244856017126764
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 2.0,
+  "length": 25,
+  "seed": 1014,
+  "swing_mV": 12.244686118454466
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 2.0,
+  "length": 25,
+  "seed": 1025,
+  "swing_mV": 12.24464632893637
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 2.0,
+  "length": 25,
+  "seed": 1029,
+  "swing_mV": 24.502319970771534
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1005,
+  "swing_mV": 8.67720915708336
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1007,
+  "swing_mV": 8.677109359894956
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1017,
+  "swing_mV": 8.677173805205996
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1021,
+  "swing_mV": 8.677048304250977
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1022,
+  "swing_mV": 8.677290229565267
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1009,
+  "swing_mV": 5.961030463892299
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1015,
+  "swing_mV": 5.96078243707647
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1017,
+  "swing_mV": 5.960815793567977
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1019,
+  "swing_mV": 5.96076687811236
+ },
+ {
+  "tissue": "T4",
+  "kind": "D",
+  "factor": 4.0,
+  "length": 25,
+  "seed": 1020,
+  "swing_mV": 14.137576720289369
+ },
+ {
+  "tissue": "T4",
+  "kind": "G",
+  "factor": 0.1,
+  "length": 100,
+  "seed": 2030,
+  "swing_mV": 2.124371069015904
+ },
+ {
+  "tissue": "T4",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1004,
+  "swing_mV": 7.11745712558811
+ },
+ {
+  "tissue": "T4",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1006,
+  "swing_mV": 19.891692911685308
+ },
+ {
+  "tissue": "T4",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1007,
+  "swing_mV": 11.269330924817126
+ },
+ {
+  "tissue": "T4",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1011,
+  "swing_mV": 10.268769048442664
+ },
+ {
+  "tissue": "T4",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1012,
+  "swing_mV": 12.409992984581189
+ },
+ {
+  "tissue": "T5",
+  "kind": "D",
+  "factor": 1.5,
+  "length": 25,
+  "seed": 1015,
+  "swing_mV": 18.103865655208697
+ },
+ {
+  "tissue": "T5",
+  "kind": "D",
+  "factor": 1.5,
+  "length": 25,
+  "seed": 1117,
+  "swing_mV": 18.103870974134058
+ },
+ {
+  "tissue": "T5",
+  "kind": "D",
+  "factor": 1.5,
+  "length": 25,
+  "seed": 1122,
+  "swing_mV": 19.431541469944108
+ },
+ {
+  "tissue": "T5",
+  "kind": "D",
+  "factor": 1.5,
+  "length": 25,
+  "seed": 1124,
+  "swing_mV": 18.103620976266015
+ },
+ {
+  "tissue": "T5",
+  "kind": "D",
+  "factor": 1.5,
+  "length": 25,
+  "seed": 1144,
+  "swing_mV": 18.103747739236855
+ },
+ {
+  "tissue": "T5",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1065,
+  "swing_mV": 5.845572478715824
+ },
+ {
+  "tissue": "T5",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1159,
+  "swing_mV": 5.845804788791327
+ },
+ {
+  "tissue": "T5",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1182,
+  "swing_mV": 5.845989066279728
+ },
+ {
+  "tissue": "T5",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1195,
+  "swing_mV": 5.8455500239371005
+ },
+ {
+  "tissue": "T5",
+  "kind": "D",
+  "factor": 3.0,
+  "length": 25,
+  "seed": 1233,
+  "swing_mV": 5.845663172805847
+ },
+ {
+  "tissue": "T5",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1001,
+  "swing_mV": 13.09503442856421
+ },
+ {
+  "tissue": "T5",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1004,
+  "swing_mV": 5.191881046488482
+ },
+ {
+  "tissue": "T5",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1005,
+  "swing_mV": 4.536443665585102
+ },
+ {
+  "tissue": "T5",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1009,
+  "swing_mV": 4.502535659046979
+ },
+ {
+  "tissue": "T5",
+  "kind": "G",
+  "factor": 0.3,
+  "length": 25,
+  "seed": 1013,
+  "swing_mV": 16.396785842068663
+ }
+]
