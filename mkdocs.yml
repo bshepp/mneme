@@ -106,6 +106,9 @@ nav:
     - Sweep:
       - Design: studies/sweep/README.md
       - Results: studies/sweep/RESULTS.md
+    - Direct Sweep:
+      - Design: studies/sweep_direct/README.md
+      - Results: studies/sweep_direct/RESULTS.md
     - Topology:
       - Design: studies/topology/README.md
       - Results: studies/topology/RESULTS.md

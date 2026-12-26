@@ -1,0 +1,42 @@
+{
+ "D0.4": {
+  "kind": "D",
+  "factor": 0.4,
+  "samples": 199,
+  "first_sample_mV": 1.861062595698293e-06,
+  "worst_mV": 1.3444399621365122e-05,
+  "anion_last_sample": 9.173128923123386e-11,
+  "constant_relative_difference": 0.0,
+  "other_constants_that_differ": [],
+  "voltage_range_at_end_mV": 21.05909213423729,
+  "moved_in_last_sample_mV": 3.3527612686157227e-05,
+  "passed": true
+ },
+ "D3": {
+  "kind": "D",
+  "factor": 3.0,
+  "samples": 199,
+  "first_sample_mV": 3.6358386162893552e-06,
+  "worst_mV": 9.128727344875909e-05,
+  "anion_last_sample": 2.708944180085382e-14,
+  "constant_relative_difference": 0.0,
+  "other_constants_that_differ": [],
+  "voltage_range_at_end_mV": 41.505882516503334,
+  "moved_in_last_sample_mV": 0.0,
+  "passed": true
+ },
+ "G0.1": {
+  "kind": "G",
+  "factor": 0.1,
+  "samples": 199,
+  "first_sample_mV": 3.7176678124861695e-06,
+  "worst_mV": 0.0011582799487735995,
+  "anion_last_sample": 9.769962616701378e-15,
+  "constant_relative_difference": 2.220446049250313e-16,
+  "other_constants_that_differ": [],
+  "voltage_range_at_end_mV": 36.349132657051086,
+  "moved_in_last_sample_mV": 0.0,
+  "passed": true
+ },
+ "passed": true
+}
