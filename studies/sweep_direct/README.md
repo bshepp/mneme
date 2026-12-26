@@ -144,6 +144,6 @@ Written after the counts of the runs were seen and after the six BETSE runs of t
 | Check a | Yes, three runs as a cloud job | Done 2026-12-25, passed |
 | The runs, with check d | No | First attempt 2026-12-25 failed: see "Starts that oscillate". Second attempt the same day as 18 jobs, three per tissue (commit `bde0799`): all 18 back, each verified by its hash, no start failed |
 | RESULTS.md | No | Done 2026-12-25: [RESULTS.md](RESULTS.md) |
-| The studies report and the other project pages | No | Not started: they wait for the several-tissues study, which this branch builds on |
+| The studies report and the other project pages | No | Done 2026-12-26, after the several-tissues study was written up |
 
 **Cost.** Not measured. At the paper's value a start takes about 6 s of one processor core. Runs near the onset settle slowly and may take several times longer. One cloud job per tissue, each with a limit of eight hours. In the first attempt the values up to twice the Anion's constant took 0.7 to 3.1 hours per tissue on eight processors, and the values above did not finish.

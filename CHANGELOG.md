@@ -49,6 +49,15 @@ All notable changes to this project will be documented in this file.
     of the five tissues some random starts end in a sustained oscillation,
     up to 203 of 2,000. BETSE was run on six such starts and oscillates on
     four of them.
+  - `studies/sweep_direct`: the coupling sweep made again with the direct
+    solver (2026-12-25): 500 starts at each of 18 coupling values on six
+    tissues, 54,000 starts, with three findings of the first sweep as
+    criteria fixed before the runs. No pattern at a tenth of the paper's
+    value of the Anion's coupling holds in all six tissues. The single
+    pattern at three times does not: there are 46 to 64. Patterns begin
+    near 0.36 times the paper's value. A threefold stronger ionic coupling
+    leaves no pattern, and a tenfold weaker one gives nearly every start a
+    pattern of its own. 1,565 starts end in an oscillation.
   - `studies/direct_steady_states/solver.py`: `follow()` returns a run's
     end state with each cell's lowest and highest voltage and keeps no
     steps; `integrate()` keeps none unless sample times are asked for; and
