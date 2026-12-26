@@ -38,6 +38,24 @@ All notable changes to this project will be documented in this file.
     check against three new BETSE runs failed at first and led to one fix:
     the solver now copies the first time step BETSE takes from an edited
     saved state, in which the K+ leak still sees the Anion as it was.
+  - `studies/several_tissues`: the two direct-solver studies repeated on
+    five new tissues of the same shape and parameters (2026-12-25 and 26),
+    with the criteria fixed before the runs. Six of seven results repeat:
+    49 to 88 patterns per tissue, regrowth after erasure far above chance,
+    the untouched cells as its carrier, the junctions carrying nothing, and
+    the two links between how often a pattern is reached and how hard it is
+    to lose. One is mixed: that the weakest noise removes only rarely
+    reached patterns holds in three tissues of five. Not foreseen: in four
+    of the five tissues some random starts end in a sustained oscillation,
+    up to 203 of 2,000. BETSE was run on six such starts and oscillates on
+    four of them.
+  - `studies/direct_steady_states/solver.py`: `follow()` returns a run's
+    end state with each cell's lowest and highest voltage and keeps no
+    steps; `integrate()` keeps none unless sample times are asked for; and
+    `march(..., carry=True)` lets a march be taken in parts. A path that
+    never settles takes millions of steps, and keeping them ran a job out
+    of memory. The committed results of the two direct-solver studies are
+    unchanged.
   - `docs/RELATED_WORK.md`: reading notes on work that bears on the studies,
     and what each suggests doing next.
   - ### Fixed (2026-12-23)

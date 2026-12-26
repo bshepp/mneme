@@ -8,7 +8,7 @@ installed and gives the same numbers without it.
 from pathlib import Path
 
 import numpy as np
-from scipy.integrate import solve_ivp
+from scipy.integrate import BDF, solve_ivp
 from scipy.sparse import coo_matrix, csc_matrix
 from threadpoolctl import ThreadpoolController
 
@@ -199,13 +199,37 @@ def eigenvalues(t, y):
 
 # ---- paths ----
 
+def _tolerances(t):
+    return np.r_[np.full(t.n, 1e-8), np.full(t.n, 1e-7), np.full(t.m, 1e-7)]
+
+
+def follow(t, y, seconds, rtol=1e-6):
+    """The state after `seconds`, and the lowest and highest voltage each cell had on the way.
+
+    The steps are those solve_ivp would take, kept nowhere: a path that never
+    settles takes millions. The extremes are read at the steps, start included.
+    """
+    s = BDF(lambda _, x: rhs(t, x), 0.0, y, seconds, rtol=rtol, atol=_tolerances(t), jac=lambda _, x: jacobian(t, x))
+    low, high, message = y[:t.n].copy(), y[:t.n].copy(), None
+    while s.status == "running":
+        message = s.step()
+        np.minimum(low, s.y[:t.n], out=low)
+        np.maximum(high, s.y[:t.n], out=high)
+    if s.status != "finished":
+        raise RuntimeError(f"integration failed: {message}")
+    return s.y, low, high
+
+
 def integrate(t, y, seconds, t_eval=None, rtol=1e-6):
-    atol = np.r_[np.full(t.n, 1e-8), np.full(t.n, 1e-7), np.full(t.m, 1e-7)]
+    """The state after `seconds`, or with t_eval the states at those times (one row each)."""
+    if t_eval is None:
+        return follow(t, y, seconds, rtol)[0]
+    atol = _tolerances(t)
     s = solve_ivp(lambda _, x: rhs(t, x), (0.0, seconds), y, method="BDF", rtol=rtol, atol=atol,
                   jac=lambda _, x: jacobian(t, x), t_eval=t_eval)
     if not s.success:
         raise RuntimeError(f"integration failed: {s.message}")
-    return s.y.T if t_eval is not None else s.y[:, -1]
+    return s.y.T
 
 
 def settle(t, y, close=1e-5, limit=1e6):
@@ -253,10 +277,10 @@ def _march(v, c, g, dv, seen, steps, i, j, rate, volume, kappa, G_gj, G_K, G_L, 
         b = b / (1 + 50 * b)
         g = (g + ms * (a + b * gmin)) / (1 + a * ms + b * ms)
         v = v + dt / cm * (G_gj * pull - leak)
-    return v, c, g
+    return v, c, g, dv
 
 
-def march(t, y, steps, dv=None, seen=None):
+def march(t, y, steps, dv=None, seen=None, carry=False):
     """Take BETSE's own steps.
 
     Two things BETSE carries into the first step of a phase can be given, to
@@ -265,14 +289,20 @@ def march(t, y, steps, dv=None, seen=None):
     by default y's own. seen is the Anion field the K+ leak still sees: BETSE
     keeps a copy of the Anion at the membranes, which an edit of the saved
     state does not reach until the first step is under way; by default y's own.
+
+    With carry, returns (state, dv): pass that dv to the next call and a march
+    taken in parts is the same as one taken whole. Without it each part begins
+    with y's own voltage difference, one step newer than BETSE would use.
     """
     v, c, g = (x.copy() for x in split(t, y))
     dv = v[t.j] - v[t.i] if dv is None else np.array(dv, dtype=float)
     seen = c.copy() if seen is None else np.array(seen, dtype=float)
-    return np.concatenate(_march(
+    v, c, g, dv = _march(
         v, c, g, dv, seen, steps, t.i, t.j, t.rate, t.volume, t.kappa, t.G_gj, t.G_K, t.G_L, t.E_K,
         t.E_L, t.K_half, t.cm, t.dt, t.production, t.decay, t.gj_lamb, t.gj_a1, t.gj_a2,
-        t.gj_vth, t.gj_min))
+        t.gj_vth, t.gj_min)
+    state = np.concatenate((v, c, g))
+    return (state, dv) if carry else state
 
 
 # ---- starts ----

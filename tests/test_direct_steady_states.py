@@ -119,6 +119,25 @@ def test_march_and_integrator_agree(tissue):
     assert np.abs(stepped - smooth)[tissue.n:2 * tissue.n].max() < 0.01
 
 
+def test_integrate_keeps_no_steps_and_ends_where_solve_ivp_does(tissue):
+    """Without sample times the steps are taken one by one and dropped; the end is solve_ivp's, bit for bit."""
+    from scipy.integrate import solve_ivp
+
+    start = random_state(tissue, 8)
+    atol = np.r_[np.full(tissue.n, 1e-8), np.full(tissue.n, 1e-7), np.full(tissue.m, 1e-7)]
+    kept = solve_ivp(lambda _, x: solver.rhs(tissue, x), (0.0, 400.0), start, method="BDF", rtol=1e-6, atol=atol,
+                     jac=lambda _, x: solver.jacobian(tissue, x))
+    assert kept.success and kept.y.shape[1] > 50
+    assert np.array_equal(solver.integrate(tissue, start, 400.0), kept.y[:, -1])
+    sampled = solver.integrate(tissue, start, 400.0, t_eval=[200.0, 400.0])
+    assert sampled.shape == (2, len(start))
+    assert np.abs(sampled[-1] - kept.y[:, -1]).max() < 1e-12
+    # follow reports the extremes of each cell's voltage over those same steps
+    end, low, high = solver.follow(tissue, start, 400.0)
+    assert np.array_equal(end, kept.y[:, -1])
+    assert np.array_equal(low, kept.y[:tissue.n].min(axis=1)) and np.array_equal(high, kept.y[:tissue.n].max(axis=1))
+
+
 def test_first_step_can_carry_what_betse_carries(tissue):
     """With `seen`, the leak of the first step uses that Anion field; later steps do not."""
     t = tissue
