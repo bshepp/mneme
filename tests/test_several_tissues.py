@@ -202,6 +202,7 @@ def alike(a, b, where="results"):
         for k, (x, y) in enumerate(zip(a, b)):
             alike(x, y, f"{where}[{k}]")
     elif isinstance(a, float) or isinstance(b, float):
+        assert all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in (a, b)), where
         assert a == pytest.approx(b, rel=1e-9, abs=1e-12), where
     else:
         assert a == b, where
@@ -209,7 +210,8 @@ def alike(a, b, where="results"):
 
 def test_alike_tells_a_real_difference_from_rounding():
     alike({"a": [1, 0.1 + 0.2, "x", None, True]}, {"a": [1, 0.3, "x", None, True]})
-    for other in ({"a": [1, 0.3001]}, {"a": [2, 0.3]}, {"b": [1, 0.3]}, {"a": [1, 0.3, 0]}, {"a": [1, None]}):
+    for other in ({"a": [1, 0.3001]}, {"a": [2, 0.3]}, {"b": [1, 0.3]}, {"a": [1, 0.3, 0]}, {"a": [1, None]},
+                  {"a": [1, "0.3"]}, {"a": [1, True]}, {"a": [1, [0.3]]}):
         with pytest.raises(AssertionError):
             alike({"a": [1, 0.3]}, other)
 
