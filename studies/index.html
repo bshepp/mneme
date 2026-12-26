@@ -1745,7 +1745,7 @@
   <span class="md-ellipsis">
     
   
-    Sweep
+    Several Tissues
   
 
     
@@ -1758,6 +1758,121 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_12_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Several Tissues
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="several_tissues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="several_tissues/RESULTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_13" id="__nav_4_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sweep
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_13">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1850,10 +1965,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_13" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_14" >
         
           
-          <label class="md-nav__link" for="__nav_4_13" id="__nav_4_13_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_14" id="__nav_4_14_label" tabindex="0">
             
   
   
@@ -1871,8 +1986,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_13_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_13">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_14">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3324,8 +3439,8 @@
 
 
 <h1 id="simulation-studies">Simulation Studies<a class="headerlink" href="#simulation-studies" title="Permanent link">&para;</a></h1>
-<p>The results currently asserted by this project are the simulation studies below. Each is one tissue geometry and one parameter set, run in BETSE 1.5.0, or with a solver checked against it, under the <a href="../MULTISTABILITY_PROTOCOL/">multistability protocol</a>, with the criterion for "settled" and the same-state threshold fixed before the runs were analysed. Each study has a design page (what was run and why, with the baseline every claim must beat) and a results page (the numbers, and what they do and do not show). The configs, analysis scripts and result files are in the repository under <a href="https://github.com/bshepp/mneme/tree/main/studies"><code>studies/</code></a>.</p>
-<p>The ten are written up as one account, with figures, in the <a href="../STUDIES_REPORT/">BETSE Studies Report</a>.</p>
+<p>The results currently asserted by this project are the simulation studies below. Each is one tissue shape and one parameter set, run in BETSE 1.5.0, or with a solver checked against it, under the <a href="../MULTISTABILITY_PROTOCOL/">multistability protocol</a>, with the criterion for "settled" and the same-state threshold fixed before the runs were analysed. Each study has a design page (what was run and why, with the baseline every claim must beat) and a results page (the numbers, and what they do and do not show). The configs, analysis scripts and result files are in the repository under <a href="https://github.com/bshepp/mneme/tree/main/studies"><code>studies/</code></a>.</p>
+<p>The eleven are written up as one account, with figures, in the <a href="../STUDIES_REPORT/">BETSE Studies Report</a>.</p>
 <table>
 <thead>
 <tr>
@@ -3385,6 +3500,12 @@
 <td><a href="perturbation_direct/">Design</a> · <a href="perturbation_direct/RESULTS/">Results</a></td>
 </tr>
 <tr>
+<td>Several tissues (2026-12)</td>
+<td>Do the results of the two direct-solver studies hold on other tissues of the same shape and parameters?</td>
+<td>Six of seven do, in at least four of five new tissues: 49 to 88 patterns each, regrowth after erasure of the depolarised region far above chance (162 of 339, where the harsher chance level expects 48), carried by the arrangement among the untouched cells and not by the junctions. That the weakest noise removes only rarely reached patterns holds in three of five. Not in the design: in four of the five tissues some random starts end in a sustained oscillation, up to 203 of 2,000. BETSE itself, run on six such starts from three tissues, oscillates on the four from two of them and comes to rest on the two from the third.</td>
+<td><a href="several_tissues/">Design</a> · <a href="several_tissues/RESULTS/">Results</a></td>
+</tr>
+<tr>
 <td>Sweep (2026-11)</td>
 <td>Does the pattern count change with gap-junction coupling?</td>
 <td>Yes, with the Anion's diffusion constant: none at a tenth of the paper's value, two at 2e-14, at least eight at the paper's value, one at three times it. Tenfold weaker ionic coupling kept two.</td>
@@ -3401,7 +3522,7 @@
 <h2 id="how-to-read-them">How to read them<a class="headerlink" href="#how-to-read-them" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Simulation results only.</strong> Nothing here is a statement about real tissue. The gene-network tissue is a published BETSE model; the patterns found are properties of that model at one parameter set.</li>
-<li><strong>One geometry, one parameter set.</strong> The gene-network results come from two seeded worlds of the same shape and parameters: 246 cells (multistability, the two second-tissue studies and the two direct-solver studies) and 254 cells (the rest). Nothing says how general the behaviour is beyond them.</li>
+<li><strong>One shape, one parameter set.</strong> The gene-network results come from seeded worlds of the same shape and parameters, which differ in where the cells lie: one of 246 cells (multistability, the two second-tissue studies and the two direct-solver studies), one of 254 cells (the rest), and the five of 250 to 253 cells of the several-tissues study. Nothing says how general the behaviour is beyond that shape and those parameters.</li>
 <li><strong>Baselines.</strong> Replicate noise is 0 mV: BETSE reproduces a repeated run exactly. Two states count as different when the largest per-cell voltage difference between them exceeds 1.0 mV; the eight patterns found in the 254-cell tissue are 14 to 36 mV apart (24 to 36 mV among the first six), and the 35 in the 246-cell tissue at least 18.8 mV. Topology is judged against the mean voltage, and against a per-cell comparison that knows cell identities.</li>
 <li><strong>Core-tier code only.</strong> The analyses use BETSE loading, the settling criterion, and (for the topology study) cubical persistent homology with the Wasserstein distance. None uses the frozen or experimental components.</li>
 <li><strong>Rules for claims</strong> are in the <a href="../SCOPE/">scope document</a>: a result is reported only beside a null model or baseline, only from core-tier output, only inside a method's measured operating range, and only with replication.</li>

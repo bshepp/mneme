@@ -1,0 +1,68 @@
+{
+ "T1": {
+  "cells": 252,
+  "junctions": 669,
+  "samples": 199,
+  "first_sample_mV": 1.8621549233155399e-06,
+  "worst_mV": 2.855484915881279e-05,
+  "anion_first_sample": 1.3322676295501878e-15,
+  "anion_last_sample": 2.559198337692692e-07,
+  "start_uniform_voltage": true,
+  "voltage_range_at_end_mV": 34.14816036820412,
+  "moved_in_last_sample_mV": 0.039536505937576294,
+  "passed": true
+ },
+ "T2": {
+  "cells": 253,
+  "junctions": 670,
+  "samples": 199,
+  "first_sample_mV": 1.8607491797384412e-06,
+  "worst_mV": 2.200390732814972e-05,
+  "anion_first_sample": 1.3322676295501878e-15,
+  "anion_last_sample": 1.0284439966312675e-11,
+  "start_uniform_voltage": true,
+  "voltage_range_at_end_mV": 34.12904031574726,
+  "moved_in_last_sample_mV": 3.725290298461914e-06,
+  "passed": true
+ },
+ "T3": {
+  "cells": 253,
+  "junctions": 671,
+  "samples": 199,
+  "first_sample_mV": 1.8567814855097176e-06,
+  "worst_mV": 2.2049291933945447e-05,
+  "anion_first_sample": 1.5543122344752192e-15,
+  "anion_last_sample": 5.455857987612944e-12,
+  "start_uniform_voltage": true,
+  "voltage_range_at_end_mV": 34.225933253765106,
+  "moved_in_last_sample_mV": 3.725290298461914e-06,
+  "passed": true
+ },
+ "T4": {
+  "cells": 252,
+  "junctions": 670,
+  "samples": 199,
+  "first_sample_mV": 1.8585525896064325e-06,
+  "worst_mV": 1.877821439316696e-05,
+  "anion_first_sample": 1.7763568394002505e-15,
+  "anion_last_sample": 2.05613304160579e-13,
+  "start_uniform_voltage": true,
+  "voltage_range_at_end_mV": 35.33048927783966,
+  "moved_in_last_sample_mV": 0.0,
+  "passed": true
+ },
+ "T5": {
+  "cells": 250,
+  "junctions": 663,
+  "samples": 199,
+  "first_sample_mV": 1.8595589304504223e-06,
+  "worst_mV": 3.4912169467882226e-05,
+  "anion_first_sample": 1.9984014443252818e-15,
+  "anion_last_sample": 6.10178574333986e-13,
+  "start_uniform_voltage": true,
+  "voltage_range_at_end_mV": 35.29718518257141,
+  "moved_in_last_sample_mV": 3.725290298461914e-06,
+  "passed": true
+ },
+ "passed": true
+}
