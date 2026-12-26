@@ -113,6 +113,44 @@ Written on 2026-12-25, with four tissues' runs back and before the BETSE runs be
 
 `oscillation.py classify` measures what each start that did not settle does in the solver.
 
+**Outcome of the BETSE runs** (2026-12-25, `oscillation_betse.json`), by the two criteria above.
+
+- *The solver's port follows BETSE:* in all six runs. The largest difference at any compared sample is 0.000004 mV, which is the rounding of the voltages carried home, and every array of BETSE's tissues equals the committed one.
+- *BETSE oscillates:* on all four starts of T3 and T5, and on neither start of T1.
+
+| Start | BETSE: largest swing (mV) | against the quarter before | period (s) | cells over 1 mV | Solver's equations: swing (mV) | period (s) | cells over 1 mV |
+|---|---|---|---|---|---|---|---|
+| T1, 25 µm, seed 1185 | 0.00 | – | – | 0 | 19.39 | 2,359 | 235 |
+| T1, 100 µm, seed 2606 | 0.00 | – | – | 0 | 19.38 | 2,352 | 234 |
+| T3, 25 µm, seed 1049 | 13.04 | 1.0010 | 2,197 | 140 | 12.22 | 2,162 | 136 |
+| T3, 100 µm, seed 2008 | 12.86 | 0.9997 | 1,189 | 171 | 12.79 | 1,185 | 171 |
+| T5, 25 µm, seed 1442 | 16.63 | 1.0007 | 2,428 | 203 | 16.41 | 2,385 | 203 |
+| T5, 100 µm, seed 2325 | 16.64 | 1.0001 | 2,428 | 203 | 16.41 | 2,386 | 203 |
+
+On T3 and T5 the oscillation is BETSE's own, with a swing 0.5 to 7 % larger and a period 0.3 to 1.8 % longer than the solver's equations give. On T1 BETSE comes to rest: no cell moves by more than 0.001 mV after 15,000 s, and the state it rests in is one of T1's patterns (p30, which 18 of the 2,000 starts reach). So on T1 the solver's equations and BETSE end differently, as the note above allowed for.
+
+**What was looked at next, and what was then fixed** (the same day, after the outcome above, so not blind).
+
+- BETSE's time step enters its equations: it computes the Anion flux from concentrations to which the step's production and decay were already applied (`lead` in `solver.py`). The earlier studies found that this moves resting states by up to 0.24 mV and can decide a close call. Tried on five of the six starts above, the equations with that term, integrated, come to rest on T1 and oscillate on T3 and T5 with BETSE's swing and period to within 0.3 %.
+- Started on the cycle that the solver's equations have on T1, BETSE's own time steps leave it and come to rest within 7,500 s.
+
+`classify --betse` now measures this for every start that did not settle, four ways: BETSE's form of the equations integrated from the start, BETSE's own time steps marched from the start for the 30,000 s of the BETSE runs, and both again from the state the solver's path ends in, which lies on the cycle where there is one. A path *oscillates* by the criterion above. A marched path is *at rest at a pattern* if in its last quarter no cell moves by more than 0.01 mV and it ends within 1 mV, in the worst cell, of one of the tissue's patterns. For the six starts BETSE ran, the marched path must give BETSE's own swing and period.
+
+**Outcome of the classification** (`oscillation.json`; T1, T2, T3 and T5 on 2026-12-25, T4 on 2026-12-26 when its runs were back). The table is on the [results page](RESULTS.md#starts-that-do-not-settle).
+
+- *The solver's equations:* all 265 starts that did not settle end in a sustained oscillation: 4, 0, 49, 203 and 9 on T1 to T5.
+- *BETSE's own time steps, from the start:* 258 oscillate and 7 come to rest at a pattern of their tissue (the 4 of T1 at p30, 2 of T3 at p09, 1 of T5 at p08). None does neither.
+- *BETSE's own time steps, begun on the cycle:* still oscillating in 261. The four that leave it are those of T1.
+- *BETSE's form of the equations* agrees with BETSE's steps on all 265, both from the start and from the cycle.
+- *The six starts BETSE ran:* the marched path gives BETSE's swing to 0.001 mV and its period to 0.01 s on the four that oscillate, and rests at p30 on the two of T1, as BETSE does.
+- T4's runs came back after the BETSE runs were chosen, so none of its 203 starts was run in BETSE itself. What is said of them rests on BETSE's steps as the solver takes them, which matched BETSE on the six runs above.
+
+## Added after the runs: the runs left out, counted
+
+Written on 2026-12-26, with all five tissues' runs back. It is not part of the design above and changes none of its criteria or answers.
+
+The design leaves out a disturbance run that does not settle. It expected few: September had none. T4 has 692, which is 8.0 % of its disturbance runs, and T3 has 164. So the analysis is also made a second time, with each such run counted as a run that did not return (`unsettled_as_not_returned` in `analyze.py` and in `results.json`). The answers of the study are those of the design's rule. The second reading is reported beside them, to show whether the rule decides any of them.
+
 ## Order of work
 
 | Step | Needs BETSE? | Status |
@@ -121,7 +159,7 @@ Written on 2026-12-25, with four tissues' runs back and before the BETSE runs be
 | Seeding the five worlds, and their check runs | Yes | Done 2026-12-25 as a cloud job: 250 to 253 cells |
 | The scripts and the analysis, with tests (checks b and c) | No | Done 2026-12-25, both passed |
 | Check a | No, once the runs are exported | Done 2026-12-25, passed |
-| The runs, with check d | No | T1, T2, T3 and T5 back 2026-12-25. T4 was too slow for its eight-hour limit and was started again with 24 hours |
-| RESULTS.md and the studies report | No | Not started |
+| The runs, with check d | No | Done 2026-12-26. T1, T2, T3 and T5 came back on 2026-12-25. T4 was too slow for its eight-hour limit, was started again with 24 hours and took 17 |
+| RESULTS.md and the studies report | No | Done 2026-12-26: [RESULTS.md](RESULTS.md) |
 
-**Cost.** Not measured. The September tissue took about 21 minutes for its starts and 67 for its disturbances on eight processors. A new tissue of the same size should take about as long if it has about as many patterns, and the disturbances grow in step with the pattern count. One cloud job per tissue, each with a limit of eight hours. As it turned out, the four tissues that finished took 3.5 to 5.4 hours, and T4, whose starts alone took 3.9 hours, needs about 13.
+**Cost.** Not measured. The September tissue took about 21 minutes for its starts and 67 for its disturbances on eight processors. A new tissue of the same size should take about as long if it has about as many patterns, and the disturbances grow in step with the pattern count. One cloud job per tissue, each with a limit of eight hours. As it turned out, four tissues took 3.5 to 5.4 hours and T4 took 17.0. A start or run that does not settle is followed for the full 1,000,000 s, which takes about eight processor-minutes against five to thirteen seconds for one that settles, and T4 has 895 of them.

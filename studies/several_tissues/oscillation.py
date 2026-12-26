@@ -9,13 +9,18 @@ usage (Python of the BETSE install, from the run directory, after
     oscillation.py bundle <out.npz>           # after the runs: tissues and voltages, one file
 usage (any Python):
     oscillation.py compare <bundle.npz> [--out oscillation_betse.json]
-    oscillation.py classify <dir with T1.npz ...> [--out oscillation.json] [--jobs N]
+    oscillation.py classify <dir with T1.npz ...> [--out oscillation.json] [--jobs N] [--betse] [--only T4] [--part 1/4]
+    oscillation.py join <oscillation.json> <record.json> [<record.json> ...]
 
 `compare` follows each BETSE run with BETSE's own time steps in the solver, as
 check a does, and measures the swing and period of BETSE's own voltages.
 `classify` takes every start of the study that did not settle and measures
-what the solver's path does after 40,000 s. in_job_oscillation.sh runs the
-BETSE part as a cloud job.
+what the solver's path does after 40,000 s. With --betse it does so as well for
+BETSE's form of the equations (its time step in the Anion flux, `lead` in
+solver.py), and follows the start with BETSE's own time steps for the 30,000 s
+of the BETSE runs; and both again from where the solver's path ended, which is
+on the cycle if there is one. in_job_oscillation.sh runs the BETSE part as a
+cloud job, cloud_classify.sh runs `classify --betse` as one.
 """
 import argparse
 import json
@@ -40,6 +45,7 @@ LIMIT_MV = 0.01                                 # the port against BETSE, as in 
 SWING_MV, STEADY = 1.0, 0.9                     # oscillating: more than 1 mV, and not shrinking
 SAME_CONSTANT = 1e-12                           # relative
 LEAD_S, WATCH_S, EVERY_S = 40000.0, 12000.0, 25.0      # classify
+STILL_MV, SAME_MV = 0.01, 1.0                   # stepped: at rest, and at one of the tissue's patterns
 
 
 def cycle(time, v):
@@ -141,32 +147,67 @@ def compare(a):
     print(json.dumps(record, indent=1))
 
 
-def classify_one(tissue_file, tissue, length, seed):
+def watched(t, y):
+    """The state the solver's path from y ends in, and its `cycle` after LEAD_S."""
+    import solver
+
+    y = solver.integrate(t, y, LEAD_S)
+    time = np.arange(EVERY_S, 2 * WATCH_S + 1e-9, EVERY_S)     # `cycle` reads the second half
+    path = solver.integrate(t, y, 2 * WATCH_S, t_eval=time)
+    return path[-1], cycle(time, path[:, :t.n] * 1e3)
+
+
+def stepped_path(t, y):
+    """Voltages (mV) and times along BETSE's own steps from y, at the samples a BETSE run carries home."""
+    import solver
+
+    every = int(round(SAMPLE_S / t.dt))
+    samples = int(round(RUN_S / SAMPLE_S)) // KEEP
+    y, dv = solver.march(t, y, every + 1, carry=True)           # BETSE's first sample follows step 3001
+    v = [y[:t.n] * 1e3]
+    for _ in range(samples - 1):
+        y, dv = solver.march(t, y, every * KEEP, dv=dv, carry=True)
+        v.append(y[:t.n] * 1e3)
+    return t.dt * (every + 1 + every * KEEP * np.arange(samples)), np.array(v)
+
+
+def at_rest(time, v, patterns, names):
+    """Whether the last quarter of a path is still, and the tissue's pattern nearest to its end."""
+    last = time > time[0] + 0.75 * (time[-1] - time[0])
+    swing = float(np.ptp(v[last], axis=0).max())
+    gap = np.abs(patterns - v[-1]).max(axis=1)
+    k = int(gap.argmin())
+    return dict(last_quarter_swing_mV=swing, still=bool(swing <= STILL_MV), nearest_pattern=str(names[k]),
+                nearest_worst_cell_mV=float(gap[k]), at_a_pattern=bool(swing <= STILL_MV and gap[k] < SAME_MV))
+
+
+def stepped(t, y, patterns, names):
+    time, v = stepped_path(t, y)
+    return dict(followed_s=float(time[-1]), **cycle(time, v), **at_rest(time, v, patterns, names))
+
+
+def classify_one(tissue_file, tissue, length, seed, results_file=None):
+    """What one start does in the solver; given the tissue's results, also in BETSE's form and by its steps."""
     import solver
     from checks import random_red
 
     t = solver.Tissue(tissue_file)
-    y = solver.begin(t, solver.anion_from_image(t, random_red(length, seed)))
-    y = solver.integrate(t, y, LEAD_S)
-    time = np.arange(EVERY_S, 2 * WATCH_S + 1e-9, EVERY_S)     # `cycle` reads the second half
-    v = solver.integrate(t, y, 2 * WATCH_S, t_eval=time)[:, :t.n] * 1e3
-    return dict(tissue=tissue, length=length, seed=seed, **cycle(time, v))
+    start = solver.begin(t, solver.anion_from_image(t, random_red(length, seed)))
+    end, found = watched(t, start)
+    row = dict(tissue=tissue, length=length, seed=seed, **found)
+    if results_file is not None:
+        with np.load(results_file) as f:
+            patterns, names = f["pattern_v"], f["pattern_names"]
+        form = solver.Tissue(tissue_file, lead=t.dt)        # BETSE's time step in the Anion flux
+        row["betse_form"] = watched(form, start)[1]
+        row["betse_form_from_the_end"] = watched(form, end)[1]
+        row["betse_steps"] = stepped(t, start, patterns, names)
+        row["betse_steps_from_the_end"] = stepped(t, end, patterns, names)
+    return row
 
 
-def classify(a):
-    from concurrent.futures import ProcessPoolExecutor
-
-    plan, starts = [], {}
-    for k in TISSUES:
-        if not (a.folder / f"{k}.npz").exists():
-            continue
-        with np.load(a.folder / f"{k}.npz") as f:
-            unsettled = np.isnan(f["start_slowest"]) & ~f["start_failed"]
-            starts[k] = int(len(unsettled))
-            plan += [(HERE / "tissues" / f"{k}.npz", k, int(length), int(seed))
-                     for length, seed in zip(f["start_length"][unsettled], f["start_seed"][unsettled])]
-    with ProcessPoolExecutor(a.jobs) as pool:
-        rows = list(pool.map(classify_one, *zip(*plan))) if plan else []
+def summarise(rows, starts, betse):
+    """The record of `classify`: every start's row, and each tissue's counts. starts: {tissue: starts it had}."""
     record = dict(followed_s=LEAD_S + 2 * WATCH_S, watched_s=WATCH_S, sampled_every_s=EVERY_S, tissues={}, starts=rows)
     for k, total in starts.items():
         mine = [r for r in rows if r["tissue"] == k]
@@ -176,8 +217,57 @@ def classify(a):
             swing_mV=[min(swings), max(swings)] if mine else None,
             period_s=[min(periods), max(periods)] if periods else None,
             by_length={str(L): sum(r["length"] == L for r in mine) for L in (25, 100)})
+        if betse:
+            steps = [r["betse_steps"] for r in mine]
+            record["tissues"][k]["betse"] = dict(
+                steps_oscillating=sum(r["oscillates"] for r in steps),
+                steps_at_rest_at_a_pattern=sum(r["at_a_pattern"] and not r["oscillates"] for r in steps),
+                steps_neither=sum(not r["at_a_pattern"] and not r["oscillates"] for r in steps),
+                patterns_reached=sorted({r["nearest_pattern"] for r in steps if r["at_a_pattern"] and not r["oscillates"]}),
+                steps_from_the_end_oscillating=sum(r["betse_steps_from_the_end"]["oscillates"] for r in mine),
+                form_oscillating=sum(r["betse_form"]["oscillates"] for r in mine),
+                form_from_the_end_oscillating=sum(r["betse_form_from_the_end"]["oscillates"] for r in mine),
+                form_agrees_with_steps=sum(r["betse_form"]["oscillates"] == r["betse_steps"]["oscillates"] for r in mine))
+    return record
+
+
+def classify(a):
+    from concurrent.futures import ProcessPoolExecutor
+
+    part, parts = (int(x) for x in a.part.split("/"))
+    plan, starts = [], {}
+    for k in ([a.only] if a.only else TISSUES):
+        if not (a.folder / f"{k}.npz").exists():
+            continue
+        with np.load(a.folder / f"{k}.npz") as f:
+            unsettled = np.isnan(f["start_slowest"]) & ~f["start_failed"]
+            starts[k] = int(len(unsettled))
+            plan += [(HERE / "tissues" / f"{k}.npz", k, int(length), int(seed), a.folder / f"{k}.npz" if a.betse else None)
+                     for length, seed in zip(f["start_length"][unsettled], f["start_seed"][unsettled])]
+    plan = plan[part - 1::parts]                # every `parts`-th start, so that the parts take about as long
+    with ProcessPoolExecutor(a.jobs) as pool:
+        rows = list(pool.map(classify_one, *zip(*plan))) if plan else []
+    record = summarise(rows, starts, a.betse)
     if a.out:
         a.out.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps(record["tissues"], indent=1))
+
+
+def join(a):
+    """One record from several: the parts of a tissue run as separate jobs, and tissues run at different times."""
+    records = [json.loads(p.read_text(encoding="utf-8")) for p in a.records]
+    rows = [r for x in records for r in x["starts"]]
+    keys = [(r["tissue"], r["length"], r["seed"]) for r in rows]
+    if len(keys) != len(set(keys)):
+        raise SystemExit("a start is in more than one record")
+    starts = {}
+    for x in records:
+        for k, t in x["tissues"].items():
+            if starts.setdefault(k, t["starts"]) != t["starts"]:
+                raise SystemExit(f"the records disagree on the starts of {k}")
+    rows.sort(key=lambda r: (r["tissue"], r["length"], r["seed"]))
+    record = summarise(rows, {k: starts[k] for k in TISSUES if k in starts}, all("betse_steps" in r for r in rows))
+    a.out.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(record["tissues"], indent=1))
 
 
@@ -197,7 +287,14 @@ def main():
     d.add_argument("folder", type=Path)
     d.add_argument("--out", type=Path)
     d.add_argument("--jobs", type=int, default=4)
+    d.add_argument("--betse", action="store_true", help="also BETSE's form of the equations, and its own steps")
+    d.add_argument("--only", choices=TISSUES, help="one tissue instead of all whose results are in the folder")
+    d.add_argument("--part", default="1/1", help="k/n: the k-th of n parts of the starts, for several jobs")
     d.set_defaults(do=classify)
+    j = sub.add_parser("join")
+    j.add_argument("out", type=Path)
+    j.add_argument("records", type=Path, nargs="+")
+    j.set_defaults(do=join)
     a = ap.parse_args()
     a.do(a)
 

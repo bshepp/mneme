@@ -5,6 +5,11 @@ usage: analyze.py <dir with T1.npz ... written by run.py> [--out results.json]
 Written and committed before the runs. Each tissue is analysed by the
 functions of the two September studies; this script adds the criteria R1 to
 R7 and the rule for when a result repeats.
+
+Added 2026-12-26, after the runs: the same analysis with every disturbance run
+that did not settle counted as not returned (`unsettled_as_not_returned`). The
+design leaves such runs out, and the answers above it are unchanged; the second
+reading shows how much hangs on that rule.
 """
 import argparse
 import importlib.util
@@ -115,6 +120,31 @@ def tissue(data):
         integrator_check=runs["integrator_check"], table=runs["table"])
 
 
+def unsettled_as_not_returned(data):
+    """The same runs, with each one that did not settle ending in a state that is no pattern.
+
+    The design leaves such a run out of every count. Here it is counted, as a run that did not return.
+    """
+    data = dict(data)
+    cells = data["pattern_v"].shape[1]
+    nowhere = data["pattern_v"].min() - 100.0 - 100.0 * (np.arange(cells) % 2)   # far from every pattern, and not uniform
+    data["states_v"] = np.vstack([data["states_v"], nowhere])
+    data["state"] = np.where((data["state"] < 0) & ~data["failed"], len(data["states_v"]) - 1, data["state"])
+    return data
+
+
+def where_unsettled(data):
+    """How many study runs of each kind did not settle: noise, plain erasure, and the two dealings."""
+    labels = [str(x) for x in data["labels"]]
+    kind = {"noise": 0, "erasure": 0, "dealt out among the untouched cells": 0, "dealt out over the tissue": 0}
+    for x, state, failed in zip(data["run_label"], data["state"], data["failed"]):
+        if state < 0 and not failed and not labels[x].endswith(disturbed.CLEAN):
+            c = disturbed.condition(labels[x])
+            kind["noise" if c.startswith("noise") else "dealt out among the untouched cells" if c.endswith("shuffle")
+                 else "dealt out over the tissue" if c.endswith("scatter") else "erasure"] += 1
+    return kind
+
+
 def september():
     """The September tissue in the form run.py writes, from the committed files of the two studies."""
     data = load(PERTURB / "runs.npz")
@@ -171,13 +201,19 @@ def main():
     ap.add_argument("folder", type=Path)
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
-    by_tissue = {k: tissue(load(a.folder / f"{k}.npz")) for k in TISSUES}
-    result = dict(summary=summary(by_tissue), tissues=by_tissue, september=tissue(september()))
+    data = {k: load(a.folder / f"{k}.npz") for k in TISSUES}
+    by_tissue = {k: tissue(data[k]) for k in TISSUES}
+    counted = {k: tissue(unsettled_as_not_returned(data[k])) for k in TISSUES}
+    result = dict(summary=summary(by_tissue), tissues=by_tissue, september=tissue(september()),
+                  unsettled_as_not_returned=dict(
+                      summary=summary(counted), where={k: where_unsettled(data[k]) for k in TISSUES},
+                      tissues={k: {x: v for x, v in t.items() if x != "table"} for k, t in counted.items()}))
     if a.out:
         a.out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     brief = {k: {x: v for x, v in t.items() if x != "table"} for k, t in by_tissue.items()}
     print(json.dumps(dict(summary=result["summary"], tissues=brief,
-                          september_criteria=result["september"]["criteria"]), indent=1))
+                          september_criteria=result["september"]["criteria"],
+                          unsettled_as_not_returned=result["unsettled_as_not_returned"]["summary"]["results"]), indent=1))
 
 
 if __name__ == "__main__":

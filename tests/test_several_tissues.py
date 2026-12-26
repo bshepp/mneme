@@ -174,6 +174,82 @@ def test_compact_and_uniform_starts_are_handled():
     assert s["integrator_check"]["different"] == 1 and s["seen_once"] == 1
 
 
+# ---- the committed results ----
+
+@pytest.fixture(scope="module")
+def results():
+    return json.loads((STUDY / "results.json").read_text(encoding="utf-8"))
+
+
+def test_committed_results_give_the_verdicts_of_the_results_page(results):
+    verdicts = {r: (x["holds"], x["verdict"]) for r, x in results["summary"]["results"].items()}
+    assert verdicts == {"R1": (5, "repeats"), "R2": (5, "repeats"), "R3": (5, "repeats"), "R4": (5, "repeats"),
+                        "R5": (5, "repeats"), "R6": (4, "repeats"), "R7": (3, "mixed")}
+    assert [results["tissues"][k]["starts"]["patterns"] for k in an.TISSUES] == [78, 88, 49, 52, 75]
+    assert [results["tissues"][k]["starts"]["unresolved"] for k in an.TISSUES] == [4, 0, 49, 203, 9]
+    assert all(t["left_out"]["failed"] == 0 and not t["control_failed"] for t in results["tissues"].values())
+    assert results["september"]["criteria"] == {r: True for r in an.RESULTS}
+
+
+def test_committed_results_are_those_of_a_committed_run_file(results):
+    # T2 is the tissue with the most patterns; its file gives the committed numbers again.
+    again = json.loads(json.dumps(an.tissue(an.load(STUDY / "runs" / "T2.npz"))))
+    assert again == results["tissues"]["T2"]
+
+
+def test_counting_unsettled_runs_as_not_returned_changes_no_criterion(results):
+    other = results["unsettled_as_not_returned"]
+    for k in an.TISSUES:
+        assert other["tissues"][k]["criteria"] == results["tissues"][k]["criteria"], k
+        assert other["tissues"][k]["left_out"]["unresolved"] == 0
+        assert sum(other["where"][k].values()) == results["tissues"][k]["left_out"]["unresolved"]
+
+
+def test_unsettled_as_not_returned_counts_the_run_and_does_not_call_it_a_return():
+    data = dict(labels=np.array(["ctrl", "erase_depol"]), pattern_names=np.array(["p01"]),
+                pattern_v=np.array([[-60.0, -20.0, -40.0]]), states_v=np.array([[-60.0, -20.0, -40.0]]),
+                run_pattern=np.array([0, 0]), run_label=np.array([0, 1]), state=np.array([0, -1]),
+                failed=np.array([False, False]))
+    assert an.disturbed.outcomes(data) == ["returned", "unresolved"]
+    counted = an.unsettled_as_not_returned(data)
+    out = an.disturbed.outcomes(counted)
+    assert out[0] == "returned" and out[1].startswith("new")
+    assert list(data["state"]) == [0, -1] and len(data["states_v"]) == 1          # the run file's arrays are left alone
+    assert an.where_unsettled(data) == {"noise": 0, "erasure": 1, "dealt out among the untouched cells": 0,
+                                        "dealt out over the tissue": 0}
+    failed = dict(data, failed=np.array([False, True]))
+    assert an.disturbed.outcomes(an.unsettled_as_not_returned(failed))[1] == "failed"
+
+
+def test_committed_classification_covers_every_start_that_did_not_settle(results):
+    record = json.loads((STUDY / "oscillation.json").read_text(encoding="utf-8"))
+    for k in an.TISSUES:
+        x = record["tissues"][k]
+        assert x["not_settled"] == results["tissues"][k]["starts"]["unresolved"] == x["oscillating"]
+        b = x["betse"]
+        assert b["steps_oscillating"] + b["steps_at_rest_at_a_pattern"] == x["not_settled"] and b["steps_neither"] == 0
+        assert b["form_agrees_with_steps"] == x["not_settled"]
+        with np.load(STUDY / "runs" / f"{k}.npz") as f:              # the starts are those of the run file
+            unsettled = np.isnan(f["start_slowest"]) & ~f["start_failed"]
+            expected = sorted(zip(f["start_length"][unsettled].tolist(), f["start_seed"][unsettled].tolist()))
+        assert sorted((s["length"], s["seed"]) for s in record["starts"] if s["tissue"] == k) == expected
+    by_steps = {k: x["betse"]["steps_oscillating"] for k, x in record["tissues"].items()}
+    assert by_steps == {"T1": 0, "T2": 0, "T3": 47, "T4": 203, "T5": 8}
+    # For the six starts BETSE itself ran, BETSE's steps in the solver give BETSE's swing and period.
+    betse = json.loads((STUDY / "oscillation_betse.json").read_text(encoding="utf-8"))
+    marched = {(s["tissue"], s["length"], s["seed"]): s["betse_steps"] for s in record["starts"]}
+    ran = [v for v in betse.values() if isinstance(v, dict)]
+    assert len(ran) == 6
+    for v in ran:
+        m = marched[v["tissue"], v["length"], v["seed"]]
+        assert m["oscillates"] == v["betse"]["oscillates"]
+        assert m["swing_mV"] == pytest.approx(v["betse"]["swing_mV"], abs=1e-3)
+        if m["oscillates"]:
+            assert m["period_s"] == pytest.approx(v["betse"]["period_s"], abs=0.01)
+        else:
+            assert m["at_a_pattern"]
+
+
 # ---- the unplanned oscillation check ----
 
 osc = by_path("oscillation")
@@ -207,3 +283,51 @@ def test_a_march_in_parts_with_carry_is_the_march_taken_whole():
     y, dv = solver.march(t, y, 550, dv=dv, carry=True)
     assert np.array_equal(y, whole)
     assert not np.array_equal(solver.march(t, solver.march(t, start, 350), 550), whole)   # what carry is for
+
+
+def test_at_rest_names_the_pattern_a_still_path_ends_at():
+    time = np.arange(90.0, 30000.0, 90.0)
+    patterns, names = np.array([[-60.0, -20.0, -60.0], [-20.0, -60.0, -60.0]]), np.array(["p1", "p2"])
+    still = np.tile(patterns[1] + [0.2, -0.3, 0.0], (len(time), 1))
+    found = osc.at_rest(time, still, patterns, names)
+    assert found["still"] and found["at_a_pattern"] and found["nearest_pattern"] == "p2"
+    assert found["nearest_worst_cell_mV"] == pytest.approx(0.3)
+    far = osc.at_rest(time, still + [0.0, 2.0, 0.0], patterns, names)
+    assert far["still"] and not far["at_a_pattern"]                     # at rest, but at none of the patterns
+    moving = still + np.outer(0.02 * np.sin(2 * np.pi * time / 2000.0), [1.0, 0.0, 0.0])
+    found = osc.at_rest(time, moving, patterns, names)
+    assert not found["still"] and not found["at_a_pattern"] and found["nearest_pattern"] == "p2"
+
+
+def test_stepped_path_samples_where_a_betse_run_does(monkeypatch):
+    solver = run.solver
+    t = solver.Tissue(STUDY / "tissues" / "T3.npz")
+    start = solver.begin(t, solver.anion_from_image(t, run.random_red(25, 1049)))
+    monkeypatch.setattr(osc, "RUN_S", 270.0)                            # three samples carried home
+    time, v = osc.stepped_path(t, start)
+    assert time == pytest.approx(t.dt * np.array([3001, 12001, 21001]))
+    assert np.array_equal(v[0], solver.march(t, start, 3001)[:t.n] * 1e3)
+    assert np.array_equal(v[2], solver.march(t, start, 21001)[:t.n] * 1e3)
+
+
+def test_join_puts_records_together_and_refuses_a_start_twice(tmp_path):
+    def start(tissue, seed, swing):
+        return dict(tissue=tissue, length=25, seed=seed, swing_mV=swing, swing_before_mV=swing, swing_ratio=1.0,
+                    cells_over_1mV=100, cell=3, period_s=2000.0, oscillates=swing > 1.0)
+
+    parts = [osc.summarise([start("T1", 1185, 19.4)], {"T1": 2000}, False),
+             osc.summarise([start("T4", 1002, 21.0)], {"T4": 2000}, False),
+             osc.summarise([start("T4", 1001, 0.2)], {"T4": 2000}, False)]
+    files = []
+    for k, record in enumerate(parts):
+        files.append(tmp_path / f"part{k}.json")
+        files[-1].write_text(json.dumps(record), encoding="utf-8")
+    out = tmp_path / "all.json"
+    osc.join(type("A", (), dict(out=out, records=files)))
+    joined = json.loads(out.read_text(encoding="utf-8"))
+    assert [(r["tissue"], r["seed"]) for r in joined["starts"]] == [("T1", 1185), ("T4", 1001), ("T4", 1002)]
+    assert joined["tissues"]["T4"] == osc.summarise(joined["starts"], {"T4": 2000}, False)["tissues"]["T4"]
+    assert (joined["tissues"]["T4"]["not_settled"], joined["tissues"]["T4"]["oscillating"]) == (2, 1)
+    assert joined["tissues"]["T1"]["starts"] == 2000 and "betse" not in joined["tissues"]["T1"]
+    with pytest.raises(SystemExit):
+        osc.join(type("A", (), dict(out=out, records=[files[1], files[1]])))
