@@ -274,6 +274,22 @@ def test_betse_form_counts_what_the_sampled_starts_do():
 
 # ---- the committed results ----
 
+def alike(a, b, where="results"):
+    """Equal in structure, text and whole numbers; other numbers to nine digits, since machines round differently."""
+    if isinstance(a, dict):
+        assert isinstance(b, dict) and a.keys() == b.keys(), where
+        for k in a:
+            alike(a[k], b[k], f"{where}[{k!r}]")
+    elif isinstance(a, list):
+        assert isinstance(b, list) and len(a) == len(b), where
+        for k, (x, y) in enumerate(zip(a, b)):
+            alike(x, y, f"{where}[{k}]")
+    elif isinstance(a, float) or isinstance(b, float):
+        assert a == pytest.approx(b, rel=1e-9, abs=1e-12), where
+    else:
+        assert a == b, where
+
+
 def test_the_committed_results_say_what_the_results_page_says():
     d = json.loads((STUDY / "results.json").read_text(encoding="utf-8"))
     assert {k: d["summary"][k]["verdict"] for k in an.RESULTS} == \
@@ -288,7 +304,7 @@ def test_the_committed_results_say_what_the_results_page_says():
     form = d["betse_form"]["all"]
     assert (form["sampled"], form["oscillating"], form["settled_in_a_pattern"]) == (140, 137, 3)
     with np.load(STUDY / "betse_form.npz") as f:
-        assert an.betse_form({k: f[k] for k in f.files}) == d["betse_form"]
+        alike(json.loads(json.dumps(an.betse_form({k: f[k] for k in f.files}))), d["betse_form"])
 
 
 def test_the_committed_run_files_are_the_ones_the_results_came_from():
